@@ -510,9 +510,11 @@ Window
     property date nowDateTime: new Date()
     readonly property string weatherIconName: root.cleanText(valenzBridge ? valenzBridge.weatherIconName : "weather-severe-alert")
     readonly property string weatherTemperature: root.cleanText(valenzBridge ? valenzBridge.weatherTemperature : "--°C")
+    readonly property int weatherTemperatureTrend: valenzBridge ? valenzBridge.weatherTemperatureTrend : 0
     readonly property string weatherLocationName: root.cleanText(valenzBridge ? valenzBridge.weatherLocationName : "")
     readonly property string clockText: Qt.formatTime(nowDateTime, "hh:mm")
-    readonly property string dateText: Qt.formatDate(nowDateTime, "ddd, MMM d")
+    readonly property string clockPeriodText: Qt.formatTime(nowDateTime, "AP")
+    readonly property string dateText: Qt.formatDate(nowDateTime, "ddd • MMM d")
     readonly property bool mprisModuleVisible: valenzBridge ? (valenzBridge.mprisAlwaysVisible || valenzBridge.mprisVisible) : true
     readonly property string controlCenterVolumePercentageText: root.cleanText(valenzBridge ? valenzBridge.controlCenterVolumePercentage : "")
     readonly property bool controlCenterBatteryCharging: valenzBridge ? valenzBridge.controlCenterBatteryCharging : false
@@ -1012,9 +1014,11 @@ Window
                             id: _weatherClock
                             checked: _calendarPopup.visible
                             clockText: root.clockText
+                            clockPeriodText: root.clockPeriodText
                             dateText: root.dateText
                             weatherIconName: root.weatherIconName
                             weatherTemperature: root.weatherTemperature
+                            weatherTemperatureTrend: root.weatherTemperatureTrend
                             weatherLocationName: root.weatherLocationName
                             onClicked: root.openCalendarPopup()
                         }

@@ -9,10 +9,12 @@ ToolButton
     id: weatherClock
 
     property string clockText: ""
+    property string clockPeriodText: ""
     property string dateText: ""
     property string weatherIconName: "weather-clear"
     property string weatherTemperature: ""
     property string weatherLocationName: ""
+    property int weatherTemperatureTrend: 0
     property Item popupAnchorMarker: _popupAnchorMarker
 
     padding: 0
@@ -44,15 +46,31 @@ ToolButton
         columnSpacing: Maui.Style.space.small
         rowSpacing: 0
 
-        Label
+        RowLayout
         {
             Layout.row: 0
             Layout.column: 0
-            text: weatherClock.clockText
-            color: weatherClock.icon.color
-            font.weight: Font.DemiBold
-            font.pointSize: Maui.Style.fontSizes.big
-            horizontalAlignment: Text.AlignLeft
+            Layout.fillWidth: true
+            spacing: Maui.Style.space.tiny / 2
+
+            Label
+            {
+                Layout.fillWidth: true
+                text: weatherClock.clockText
+                color: weatherClock.icon.color
+                font.weight: Font.DemiBold
+                font.pointSize: Maui.Style.fontSizes.big
+                horizontalAlignment: Text.AlignLeft
+            }
+
+            Label
+            {
+                text: weatherClock.clockPeriodText
+                color: weatherClock.icon.color
+                font.weight: Font.DemiBold
+                font.pointSize: Maui.Style.fontSizes.big
+                horizontalAlignment: Text.AlignRight
+            }
         }
 
         Label
@@ -62,7 +80,8 @@ ToolButton
             text: weatherClock.dateText
             color: weatherClock.down || weatherClock.checked ? weatherClock.icon.color : Maui.Theme.disabledTextColor
             font.pointSize: Maui.Style.fontSizes.tiny
-            horizontalAlignment: Text.AlignLeft
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignRight
         }
 
         RowLayout
@@ -72,7 +91,7 @@ ToolButton
             Layout.row: 0
             Layout.column: 1
             Layout.alignment: Qt.AlignVCenter
-            spacing: Maui.Style.space.tiny
+            spacing: Maui.Style.space.tiny / 2
 
             Label
             {
@@ -82,6 +101,19 @@ ToolButton
                 color: weatherClock.icon.color
                 font.weight: Font.DemiBold
                 font.pointSize: Maui.Style.fontSizes.big
+            }
+
+            Label
+            {
+                Layout.alignment: Qt.AlignVCenter
+                Layout.fillWidth: true
+                text: weatherClock.weatherTemperatureTrend > 0 ? "↑" : weatherClock.weatherTemperatureTrend < 0 ? "↓" : ""
+                horizontalAlignment: Text.AlignHCenter
+                color: weatherClock.weatherTemperatureTrend > 0
+                       ? Qt.rgba(Maui.Theme.highlightColor.r, Maui.Theme.highlightColor.g, Maui.Theme.highlightColor.b, 1)
+                       : weatherClock.weatherTemperatureTrend < 0
+                         ? Qt.rgba(Maui.Theme.positiveBackgroundColor.r, Maui.Theme.positiveBackgroundColor.g, Maui.Theme.positiveBackgroundColor.b, 1)
+                         : weatherClock.icon.color
             }
 
             Maui.Icon

@@ -99,6 +99,7 @@ class ValenzBridge : public QObject
     Q_PROPERTY(QVariantList agendaEvents READ agendaEvents NOTIFY agendaEventsChanged FINAL)
     Q_PROPERTY(QString weatherIconName READ weatherIconName WRITE setWeatherIconName NOTIFY weatherIconNameChanged FINAL)
     Q_PROPERTY(QString weatherTemperature READ weatherTemperature WRITE setWeatherTemperature NOTIFY weatherTemperatureChanged FINAL)
+    Q_PROPERTY(int weatherTemperatureTrend READ weatherTemperatureTrend NOTIFY weatherTemperatureTrendChanged FINAL)
     Q_PROPERTY(QString weatherConditionLabel READ weatherConditionLabel WRITE setWeatherConditionLabel NOTIFY weatherConditionLabelChanged FINAL)
     Q_PROPERTY(QString weatherLocationName READ weatherLocationName NOTIFY weatherLocationNameChanged FINAL)
     Q_PROPERTY(QString weatherFeelsLike READ weatherFeelsLike NOTIFY weatherFeelsLikeChanged FINAL)
@@ -243,6 +244,8 @@ public:
     void setWeatherIconName(const QString &iconName);
     QString weatherTemperature() const;
     void setWeatherTemperature(const QString &temperature);
+    int weatherTemperatureTrend() const;
+    void setWeatherTemperatureTrend(int trend);
     QString weatherConditionLabel() const;
     void setWeatherConditionLabel(const QString &label);
     QString weatherLocationName() const;
@@ -364,6 +367,7 @@ Q_SIGNALS:
     void agendaEventsChanged();
     void weatherIconNameChanged(const QString &iconName);
     void weatherTemperatureChanged(const QString &temperature);
+    void weatherTemperatureTrendChanged(int trend);
     void weatherConditionLabelChanged(const QString &label);
     void weatherLocationNameChanged(const QString &locationName);
     void weatherFeelsLikeChanged(const QString &value);
@@ -539,6 +543,7 @@ private:
     bool m_agendaUiHandoffPending = false;
     QString m_weatherIconName = QStringLiteral("weather-severe-alert");
     QString m_weatherTemperature = QStringLiteral("--°C");
+    int m_weatherTemperatureTrend = 0;
     QString m_weatherConditionLabel;
     QString m_weatherLocationName;
     QString m_weatherFeelsLike;

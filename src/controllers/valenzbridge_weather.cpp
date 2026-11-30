@@ -4,6 +4,7 @@
 #include "valenzbridge.h"
 #include "valenzbridge_p.h"
 
+#include <QDateTime>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -37,6 +38,8 @@ void ValenzBridge::refreshWeather()
     query.addQueryItem(QStringLiteral("latitude"), QString::number(m_weatherLatitude, 'f', 4));
     query.addQueryItem(QStringLiteral("longitude"), QString::number(m_weatherLongitude, 'f', 4));
     query.addQueryItem(QStringLiteral("current"), QStringLiteral("temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,uv_index,wind_speed_10m"));
+    query.addQueryItem(QStringLiteral("hourly"), QStringLiteral("temperature_2m"));
+    query.addQueryItem(QStringLiteral("past_hours"), QStringLiteral("2"));
     query.addQueryItem(QStringLiteral("daily"), QStringLiteral("weather_code,temperature_2m_max,temperature_2m_min"));
     query.addQueryItem(QStringLiteral("temperature_unit"), m_weatherTemperatureUnit);
     query.addQueryItem(QStringLiteral("wind_speed_unit"), QStringLiteral("kmh"));
@@ -93,6 +96,35 @@ void ValenzBridge::onWeatherReplyFinished(QNetworkReply *reply)
         return;
 
     const double temperature = current.value(QStringLiteral("temperature_2m")).toDouble();
+    int temperatureTrend = 0;
+    const QDateTime currentTime = QDateTime::fromString(current.value(QStringLiteral("time")).toString(), Qt::ISODate);
+    const QJsonObject hourly = root.value(QStringLiteral("hourly")).toObject();
+    const QJsonArray hourlyTimes = hourly.value(QStringLiteral("time")).toArray();
+    const QJsonArray hourlyTemperatures = hourly.value(QStringLiteral("temperature_2m")).toArray();
+    QDateTime previousTime;
+    double previousTemperature = 0.0;
+
+    if (currentTime.isValid())
+    {
+        for (qsizetype i = 0; i < qMin(hourlyTimes.size(), hourlyTemperatures.size()); ++i)
+        {
+            const QDateTime sampleTime = QDateTime::fromString(hourlyTimes.at(i).toString(), Qt::ISODate);
+            if (!sampleTime.isValid() || sampleTime >= currentTime || !hourlyTemperatures.at(i).isDouble())
+                continue;
+
+            if (!previousTime.isValid() || sampleTime > previousTime)
+            {
+                previousTime = sampleTime;
+                previousTemperature = hourlyTemperatures.at(i).toDouble();
+            }
+        }
+    }
+
+    if (previousTime.isValid())
+        temperatureTrend = temperature > previousTemperature ? 1 : temperature < previousTemperature ? -1 : 0;
+
+    setWeatherTemperatureTrend(temperatureTrend);
+
     const int weatherCode = current.value(QStringLiteral("weather_code")).toInt(-1);
     const bool isDay = current.value(QStringLiteral("is_day")).toInt(1) > 0;
 

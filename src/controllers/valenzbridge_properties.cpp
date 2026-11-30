@@ -464,6 +464,21 @@ void ValenzBridge::setWeatherTemperature(const QString &temperature)
     Q_EMIT weatherTemperatureChanged(m_weatherTemperature);
 }
 
+int ValenzBridge::weatherTemperatureTrend() const
+{
+    return m_weatherTemperatureTrend;
+}
+
+void ValenzBridge::setWeatherTemperatureTrend(int trend)
+{
+    const int normalized = trend > 0 ? 1 : trend < 0 ? -1 : 0;
+    if (m_weatherTemperatureTrend == normalized)
+        return;
+
+    m_weatherTemperatureTrend = normalized;
+    Q_EMIT weatherTemperatureTrendChanged(m_weatherTemperatureTrend);
+}
+
 QString ValenzBridge::weatherConditionLabel() const
 {
     return m_weatherConditionLabel;
