@@ -842,7 +842,7 @@ Window
                                     const details = []
                                     if (modelData.location) details.push(modelData.location)
                                     if (modelData.description) details.push(modelData.description)
-                                    return details.join(" · ")
+                                    return details.join(" • ")
                                 }
 
                                 readonly property bool _isForSelectedDate: dateKey === calendarPopup._dateKey(calendarPopup.selectedDate)
