@@ -1678,6 +1678,8 @@ Window
 
                             RowLayout
                             {
+                                enabled: controlCenter.bridge && (controlCenter.bridge.controlCenterGpuPercentage >= 0 || controlCenter.bridge.controlCenterGpuTemperature >= 0)
+                                opacity: enabled ? 1.0 : 0.55
                                 Layout.fillWidth: true
                                 spacing: Maui.Style.space.small
                                 Maui.IconLabel
@@ -1695,7 +1697,19 @@ Window
                                     color: Maui.Theme.textColor
                                 }
                                 Label { text: i18n("GPU"); color: Maui.Theme.textColor; font.weight: Font.DemiBold }
-                                Label { text: (controlCenter.bridge && controlCenter.bridge.controlCenterGpuPercentage >= 0 ? controlCenter.bridge.controlCenterGpuPercentage + "%" : i18n("N/A")) + " • " + controlCenter._temperatureText(controlCenter.bridge ? controlCenter.bridge.controlCenterGpuTemperature : -1); color: Maui.Theme.disabledTextColor }
+                                Label
+                                {
+                                    text:
+                                    {
+                                        const readings = []
+                                        if (controlCenter.bridge && controlCenter.bridge.controlCenterGpuPercentage >= 0)
+                                            readings.push(controlCenter.bridge.controlCenterGpuPercentage + "%")
+                                        if (controlCenter.bridge && controlCenter.bridge.controlCenterGpuTemperature >= 0)
+                                            readings.push(controlCenter._temperatureText(controlCenter.bridge.controlCenterGpuTemperature))
+                                        return readings.join(" • ")
+                                    }
+                                    color: Maui.Theme.disabledTextColor
+                                }
                             }
                             ProgressBar
                             {
@@ -1704,6 +1718,38 @@ Window
                                 to: 100
                                 value: controlCenter.bridge ? Math.max(0, controlCenter.bridge.controlCenterGpuPercentage) : 0
                                 enabled: controlCenter.bridge && controlCenter.bridge.controlCenterGpuPercentage >= 0
+                            }
+
+                            RowLayout
+                            {
+                                enabled: controlCenter.bridge && controlCenter.bridge.controlCenterVramPercentage >= 0
+                                opacity: enabled ? 1.0 : 0.55
+                                Layout.fillWidth: true
+                                spacing: Maui.Style.space.small
+                                Maui.IconLabel
+                                {
+                                    Layout.minimumWidth: controlCenter._iconSlotSize
+                                    Layout.preferredWidth: controlCenter._iconSlotSize
+                                    Layout.maximumWidth: controlCenter._iconSlotSize
+                                    Layout.minimumHeight: controlCenter._iconSlotSize
+                                    Layout.preferredHeight: controlCenter._iconSlotSize
+                                    Layout.maximumHeight: controlCenter._iconSlotSize
+                                    icon: ({name: controlCenter.useSystemThemeIcons ? "memory" : "", source: "", width: controlCenter._iconSlotSize, height: controlCenter._iconSlotSize, color: Maui.Theme.textColor})
+                                    text: "\uefc5"
+                                    font.family: controlCenter._nerdFontFamily
+                                    font.pointSize: Math.max(9, Math.round(controlCenter._glyphSize * 0.75))
+                                    color: Maui.Theme.textColor
+                                }
+                                Label { text: i18n("VRAM"); color: Maui.Theme.textColor; font.weight: Font.DemiBold }
+                                Label { text: controlCenter.bridge && controlCenter.bridge.controlCenterVramPercentage >= 0 ? controlCenter.bridge.controlCenterVramPercentage + "%" : ""; color: Maui.Theme.disabledTextColor }
+                            }
+                            ProgressBar
+                            {
+                                Layout.fillWidth: true
+                                from: 0
+                                to: 100
+                                value: controlCenter.bridge ? Math.max(0, controlCenter.bridge.controlCenterVramPercentage) : 0
+                                enabled: controlCenter.bridge && controlCenter.bridge.controlCenterVramPercentage >= 0
                             }
 
                             RowLayout

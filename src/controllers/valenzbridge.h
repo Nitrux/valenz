@@ -62,6 +62,7 @@ class ValenzBridge : public QObject
     Q_PROPERTY(int controlCenterCpuTemperature READ controlCenterCpuTemperature NOTIFY controlCenterHardwareMetricsChanged FINAL)
     Q_PROPERTY(int controlCenterGpuPercentage READ controlCenterGpuPercentage NOTIFY controlCenterHardwareMetricsChanged FINAL)
     Q_PROPERTY(int controlCenterGpuTemperature READ controlCenterGpuTemperature NOTIFY controlCenterHardwareMetricsChanged FINAL)
+    Q_PROPERTY(int controlCenterVramPercentage READ controlCenterVramPercentage NOTIFY controlCenterHardwareMetricsChanged FINAL)
     Q_PROPERTY(int controlCenterRamPercentage READ controlCenterRamPercentage WRITE setControlCenterRamPercentage NOTIFY controlCenterRamPercentageChanged FINAL)
     Q_PROPERTY(int controlCenterDiskUsagePercentage READ controlCenterDiskUsagePercentage WRITE setControlCenterDiskUsagePercentage NOTIFY controlCenterDiskUsagePercentageChanged FINAL)
     Q_PROPERTY(QString controlCenterDiskUsageText READ controlCenterDiskUsageText WRITE setControlCenterDiskUsageText NOTIFY controlCenterDiskUsageTextChanged FINAL)
@@ -181,6 +182,7 @@ public:
     int controlCenterCpuTemperature() const { return m_controlCenterCpuTemperature; }
     int controlCenterGpuPercentage() const { return m_controlCenterGpuPercentage; }
     int controlCenterGpuTemperature() const { return m_controlCenterGpuTemperature; }
+    int controlCenterVramPercentage() const { return m_controlCenterVramPercentage; }
     int controlCenterRamPercentage() const;
     void setControlCenterRamPercentage(int percent);
     int controlCenterDiskUsagePercentage() const;
@@ -497,6 +499,7 @@ private:
     int m_controlCenterCpuTemperature = -1;
     int m_controlCenterGpuPercentage = -1;
     int m_controlCenterGpuTemperature = -1;
+    int m_controlCenterVramPercentage = -1;
     int m_controlCenterRamPercentage = 0;
     int m_controlCenterDiskUsagePercentage = 0;
     QString m_controlCenterDiskUsageText;

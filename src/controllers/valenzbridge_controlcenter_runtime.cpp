@@ -316,6 +316,7 @@ struct ControlCenterSystemResourcesSnapshot
     int cpuTemperature = -1;
     int gpuPercentage = -1;
     int gpuTemperature = -1;
+    int vramPercentage = -1;
     bool ramValid = false;
     int ramPercentage = 0;
     QString diskText;
@@ -353,7 +354,7 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
             snapshot->cpuTemperature = qMax(snapshot->cpuTemperature, readSensorValue(sensor.filePath(input), 1000));
     }
 
-    // Use one GPU consistently for both readings; prefer the boot display device.
+    // Use one GPU consistently for all readings; prefer the boot display device.
     const QDir drm(QStringLiteral("/sys/class/drm"));
     QStringList devices;
     for (const QString &card : drm.entryList({QStringLiteral("card*")}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
@@ -371,15 +372,14 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
     if (devices.isEmpty())
         return;
 
-    const QString usageDevice = devices.first();
-    QString temperatureDevice = usageDevice;
+    QString selectedDevice = devices.first();
     if (!gpuTemperatureDevice.isEmpty())
     {
         for (const QString &candidate : devices)
         {
             if (QDir(candidate).canonicalPath().section(QLatin1Char('/'), -1) == gpuTemperatureDevice)
             {
-                temperatureDevice = candidate;
+                selectedDevice = candidate;
                 break;
             }
         }
@@ -404,19 +404,44 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
     };
 
     int usage = -1;
-    if (readNvidiaMetric(usageDevice, QStringLiteral("utilization.gpu"), &usage))
+    if (readNvidiaMetric(selectedDevice, QStringLiteral("utilization.gpu"), &usage))
         snapshot->gpuPercentage = usage;
-    else if (readSensorText(usageDevice + QStringLiteral("/vendor")) != QStringLiteral("0x10de"))
+    else if (readSensorText(selectedDevice + QStringLiteral("/vendor")) != QStringLiteral("0x10de"))
     {
-        usage = readSensorValue(usageDevice + QStringLiteral("/gpu_busy_percent"));
+        usage = readSensorValue(selectedDevice + QStringLiteral("/gpu_busy_percent"));
         if (usage <= 100)
             snapshot->gpuPercentage = usage;
     }
 
-    if (readNvidiaMetric(temperatureDevice, QStringLiteral("temperature.gpu"), &snapshot->gpuTemperature))
+    quint64 vramUsed = 0;
+    quint64 vramTotal = 0;
+    if (readSensorText(selectedDevice + QStringLiteral("/vendor")) == QStringLiteral("0x10de"))
+    {
+        int used = -1;
+        int total = -1;
+        if (readNvidiaMetric(selectedDevice, QStringLiteral("memory.used"), &used)
+            && readNvidiaMetric(selectedDevice, QStringLiteral("memory.total"), &total))
+        {
+            vramUsed = used;
+            vramTotal = total;
+        }
+    }
+    else
+    {
+        bool usedOk = false;
+        bool totalOk = false;
+        vramUsed = readSensorText(selectedDevice + QStringLiteral("/mem_info_vram_used")).toULongLong(&usedOk);
+        vramTotal = readSensorText(selectedDevice + QStringLiteral("/mem_info_vram_total")).toULongLong(&totalOk);
+        if (!usedOk || !totalOk)
+            vramTotal = 0;
+    }
+    if (vramTotal > 0)
+        snapshot->vramPercentage = qRound(qBound(0.0, 100.0 * double(vramUsed) / double(vramTotal), 100.0));
+
+    if (readNvidiaMetric(selectedDevice, QStringLiteral("temperature.gpu"), &snapshot->gpuTemperature))
         return;
 
-    const QDir gpuHwmon(temperatureDevice + QStringLiteral("/hwmon"));
+    const QDir gpuHwmon(selectedDevice + QStringLiteral("/hwmon"));
     int fallbackTemperature = -1;
     for (const QString &entry : gpuHwmon.entryList({QStringLiteral("hwmon*")}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
     {
@@ -941,11 +966,13 @@ void ValenzBridge::refreshControlCenterSystemResources()
             bridge->m_controlCenterSystemResourcesRefreshInFlight = false;
             if (bridge->m_controlCenterCpuTemperature != snapshot.cpuTemperature
                 || bridge->m_controlCenterGpuPercentage != snapshot.gpuPercentage
-                || bridge->m_controlCenterGpuTemperature != snapshot.gpuTemperature)
+                || bridge->m_controlCenterGpuTemperature != snapshot.gpuTemperature
+                || bridge->m_controlCenterVramPercentage != snapshot.vramPercentage)
             {
                 bridge->m_controlCenterCpuTemperature = snapshot.cpuTemperature;
                 bridge->m_controlCenterGpuPercentage = snapshot.gpuPercentage;
                 bridge->m_controlCenterGpuTemperature = snapshot.gpuTemperature;
+                bridge->m_controlCenterVramPercentage = snapshot.vramPercentage;
                 Q_EMIT bridge->controlCenterHardwareMetricsChanged();
             }
             if (snapshot.cpuValid)

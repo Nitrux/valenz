@@ -1,0 +1,596 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the valenz package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: valenz\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/valenz/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: TolkTolk\n"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["08fa595d5f2147f8bc3fe1d0dafc3fc6df24a7a8ea5702d46e0ca41899673334",
+# "contextual:542b93005a907645cc5e1c2dcd0db8ffb1cbfad36890157697485d96bfe0ddd2"]]
+#: src/modules/NotificationsBubble.qml:294
+msgid "(No details)"
+msgstr "(无详细信息)"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8784fa4bfd968b4b64976f05838c09ded3635824fee12262d6202911a5825ad8",
+# "contextual:42fe478f7fa58ec06419e38548027959711f14c661886a92441d92152b2f81ff"]]
+#: src/modules/NotificationsCenter.qml:778
+msgid "1 notification"
+msgstr "1条通知"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0b97c851e4a7738669ccb55fda702ea8744a8eacf6a9e07c691532ababd263d2",
+# "contextual:a57a62829b6ee5067bcfdc61492338ce69618f5a416cd8534c18ef50508825f7"]]
+#: src/modules/CalendarPopup.qml:60 src/modules/CalendarPopup.qml:64
+#: src/modules/CalendarPopup.qml:840
+msgid "All day"
+msgstr "全天"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7eb336e42cb5076b0eac0305418ecd8ff2833ad84645aedbe0d315ac017c798b",
+# "contextual:23d8596d90cd923f823000aab68e4721b7a5b9e70aafd39c4d786a6e552a4e59"]]
+#: src/modules/ControlCenter.qml:1255
+msgid "Automatic"
+msgstr "自动"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["df544e46aa4d5c17445343043798011e4c2a16b40cbc1db047535feae3ea9546",
+# "contextual:9497452eda063314f6e4bfad8f3321ffcc5b3cf272bfea23f2c9dc5db5c4b21b"]]
+#: src/modules/ControlCenter.qml:218
+msgid "Balanced"
+msgstr "平衡"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["aa86faacd6fee3e4888164cb5407e5c3d9d3468e0e44271dd72385535ac5f40c",
+# "contextual:b77d58c0471ae28ea2634270a12abdcb4923df5a9d47ff77e4b573a8daa81c35"]]
+#: src/modules/ControlCenter.qml:922 src/modules/MprisSourcesPopup.qml:100
+#: src/modules/MprisSourcesPopup.qml:102
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["db9a4c7d4c195ebf80068dd04120accce1cbfbef342bb43a53cbd651eb96e37b",
+# "contextual:66a060af982ea4597c4171c7c4bd8a27a05b79814d78ec0796e3e0e400fac704"]]
+#: src/modules/ControlCenter.qml:1668
+msgid "CPU"
+msgstr "CPU"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fac308fbabb82692a5b19347d74bc25c6a8f49fec6d5e53e25d3504597332ca1",
+# "contextual:169df1d2a5a6161ff60eee65c57e7e6c047d7c49400d288e2dcc11093b424aa4"]]
+#: src/modules/ControlCenter.qml:1052
+msgid "Camera"
+msgstr "摄像头"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3b655f951d9fa78011cd708324031396095475f7eb2fc562ba69f33d2cdc56bd",
+# "contextual:6a23fad1b6480409f6baf85ef61fb3692ab6412881cc1d52cb904efe24bdabd4"]]
+#: src/modules/ScreenCapturePopup.qml:465
+msgid "Capture full screen"
+msgstr "全屏截图"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0c091d4e12600c294ded1c3def1844a1e9a6dfc7c73f76ba7849c869c2b2f5d5",
+# "contextual:2dcffbdf2da0f5e39f965796a34eb479d2be83d2c65a39ff8fc6c61f3de8cb72"]]
+#: src/modules/ScreenCapturePopup.qml:466
+msgid "Capture region"
+msgstr "选择区域截图"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["eaa4c7d04b6c448b6fc305ac73de14ee84634b17267b18e9cc26b94c544e6dfd",
+# "contextual:3d9c8a7c0f15a7f7006918509b078ee1ecdd2759da05920a6beca35b210fe4d9"]]
+#: src/modules/ScreenCapturePopup.qml:467
+msgid "Capture window"
+msgstr "窗口截图"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b245d49211095a83d04e16667a3da1124f54cdec2610d3ebc43105e78be99cc6",
+# "contextual:c69c70857abb337aa961af4955a6d8400385ae463ebe012fa87f5e5146d153e2"]]
+#: src/modules/ScreenCapturePopup.qml:453
+msgid "Capture your screen as an image."
+msgstr "将屏幕截图为图片"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["55f1033fab69984267136ea40166c5b9c59286af0d1de3ca8e98300816fd2337",
+# "contextual:3236a368f7acb9eb44109076f905d4fc590872aee875d8f3da391302267efe39"]]
+#: src/modules/NotificationsCenter.qml:569
+msgid "Clear All"
+msgstr "清除全部"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a5574109f0208e899feb6b620feb3f1f686aded4ec939631420afc1bec51c400",
+# "contextual:82b14b04b6b7a16b91c17e73b28df4998427fe861aa90b50ec3a4e5d413c7d3e"]]
+#: src/modules/ControlCenter.qml:243
+msgid "Connected"
+msgstr "连接"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["94d2bd014dfd31ba968bae76b0bf833f1fa384006313bfec84fec82d0f625d08",
+# "contextual:932adfee10be4e35b7606de92ab51e148324bb6959f7d29153f5943505f52046"]]
+#: src/modules/ControlCenter.qml:990
+msgid "Dark mode"
+msgstr "深色模式"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["38084d301e3f1a31f3d1b97e95454b22615eeb3fd9d79713a8a3e64099d24f9e",
+# "contextual:11eb51ae3e6158e8b7727045d9e89cbf258d0aa4cfb558fad506445556272bc2"]]
+#: src/main.cpp:198
+msgid "Developer"
+msgstr "开发者"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a33f3804768e68eeb00fb5e9d5a17b810fce12463cdbb49c6448091695e49171",
+# "contextual:b0de2cb46b59b6c4ad1f602688c68387c32e8960af625f724141f131cf9c0ed1"]]
+#: src/modules/ControlCenter.qml:245
+msgid "Disconnected"
+msgstr "断开连接"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["de7b72a3f8525fbad077604fbbc788d9d75e2f5e80ddba3109ddcc28c2cdc961",
+# "contextual:a64429b8aba74914fcae4322fbaf6b5008f8eedcb38686a06f926c49e88a5b43"]]
+#: src/modules/ControlCenter.qml:1802
+msgid "Disk"
+msgstr "磁盘"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f241f9d7f446cc9c330adaf2bc2748efde67f57f8be70d40ebee259f7cb094e8",
+# "contextual:b65726ba24763a6784a2be4a2b42a0e576996538053a6483645256b676b48838"]]
+#: src/modules/ControlCenter.qml:1173
+msgid "Do Not Disturb"
+msgstr "请勿打扰"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9e9bead81498b8980af6092ce91f0161f6b1eea4d1836b3fdc1338e140b7a481",
+# "contextual:72f4f06c6a4ac83cc39499243436bd306ea9b96da1fdc5b263a50f76be291e82"]]
+#: src/modules/CalendarPopup.qml:788
+msgid "Events"
+msgstr "活动"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["280d8bfba9a689cdff44aa959850c239423acef2e78db23f22374c7fd9fff265",
+# "contextual:6d61bae1992b1f39fff2a493cf7c6c0f4315a9412cb53391cdc167ee58d2f04f"]]
+#: src/modules/CalendarPopup.qml:71
+msgid "Feels like"
+msgstr "体感温度"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ea49523d744c40bc900b4462c43132d1c8a8de5216fa8436cc0e8b3e89dddbe3",
+# "contextual:15f6987966138abd9b9cd57874f1f49e2590945e7e214d9957aab0ccc1c3e214"]]
+#: src/modules/ControlCenter.qml:1699
+msgid "GPU"
+msgstr "GPU"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["145219e726b87790e7b498ab08dc15f50d1261ce1be942999aa42a87b8bc79df",
+# "contextual:92366b7a4819c65317710a8bf61ef6953ac56fc8888a15ee915a6422e1232ed7"]]
+#: src/modules/NotificationsCenter.qml:1002
+msgid "Hide"
+msgstr "隐藏"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["82213712d6ae0bcf9b8e61a60c8c6b1297adcc66a3107a1a3046efc12c9ccf99",
+# "contextual:6d61bae1992b1f39fff2a493cf7c6c0f4315a9412cb53391cdc167ee58d2f04f"]]
+#: src/modules/CalendarPopup.qml:71
+msgid "Humidity"
+msgstr "湿度"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5c427c6e1e1264844e9306637df3b9198836b051671e97bd9b10c9ec24fae429",
+# "contextual:a8b5de6effab3e9d04b0d9d23262477dcbc700f6310a4ff6ca997de1eb223909"]]
+#: src/modules/WindowTitle.qml:144
+msgid "Move to workspace"
+msgstr "移动到工作区"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2746d995801b1cc88d3b666d149c5ff80330c98c00348a186125253c012084e7",
+# "contextual:aec1469dd3b7981f1ef0f6420721d12cda18dc60d85703dd9e77e1582ec52fb1"]]
+#: src/modules/ControlCenter.qml:309
+msgid "N/A"
+msgstr "不适用"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["97b31b5d63f57e51964311eee059bd96a40940e6bfee053d496135cc78d853a0",
+# "contextual:12e2578cef12fe4710ecd3c0622ff3a1611f236e86626f002d7831989591d1c6"]]
+#: src/modules/ControlCenter.qml:1844
+msgid "Network"
+msgstr "网络"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c79aee35a96ff7fe21640080019765a74e81ff147015ba0ec394045fc5526c11",
+# "contextual:6489e88840ba93b98d37ce58b6d99f6093aa27756d9440f2a3d5fce86b150b55"]]
+#: src/modules/ControlCenter.qml:1114
+msgid "Night Light"
+msgstr "夜间灯"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["616a10113c70e7086d3b37abd895663b8849a0c8bb6f2bd6c23e597a4294e339",
+# "contextual:997899285b76a109a62b9814b0af84fbfc1251b92d2d91c6c942480dc8ef5af1"]]
+#: src/modules/CalendarPopup.qml:821
+msgid "No events scheduled for this day."
+msgstr "今天没有安排活动。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fa4b3b48d33efd4dfe044f4ca21b46e8c558baa753263ac64fafd33b09199eda",
+# "contextual:7f4f6bf0b3be0bc3daeba3a12147768bfddab7152e6d027da8a66206f5935e5d"]]
+#: src/modules/MprisSourcesPopup.qml:521
+msgid "No media sources"
+msgstr "没有媒体资源"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5541bc88bc87316a33a61fde62991038ff3a0f0ce9bce9603dc77b29b5a21889",
+# "contextual:2da19f84e9fc183614af3a70c8d4a0b215df499065a5e97cd0efc64cfbeb65aa"]]
+#: src/modules/NotificationsCenter.qml:601
+msgid "No notifications"
+msgstr "没有通知"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["460b3574e4bdb8ca1d4605109904168e010d6a9b81d9bb6960b28fc14b046c83",
+# "contextual:a0cc8559bca7853ab0bbedc52170c12c6a661e55b408cff8a179714a6f45e853"]]
+#: src/modules/ControlCenter.qml:237
+msgid "Not Available"
+msgstr "不可用"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4b6ded8a7f181397121cbfa64c684d5d183160a83cfd03b01dfa434337fc08e0",
+# "contextual:9dd4ea19de4cba19d47a82faeb43ee402618cbdce58ba81eec601ec9dd99bafc"]]
+#: src/modules/NotificationsBubble.qml:292
+msgid "Notification"
+msgstr "通知"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4b6ded8a7f181397121cbfa64c684d5d183160a83cfd03b01dfa434337fc08e0",
+# "contextual:971821f64958660af0b7b1cbd8830c2a73a6c21bb088e805e98ea199781eaa47"]]
+#: src/modules/NotificationsCenter.qml:543
+msgid "Notifications"
+msgstr "通知"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["43584f37c1f4932ff09f95daf231e5d3caa45e6e05dfa751f6b0b33a01c830c5",
+# "contextual:a5e7d1289b4bf055eae0bfdf8000dfd6f27417e5d5fa9568c574e9dd109fd7ab"]]
+#: src/modules/NotificationsBubble.qml:26
+#: src/modules/NotificationsBubble.qml:296
+msgid "Now"
+msgstr "现在"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3fd47edce45b3603d4192f61dbf3e51162589b0951042a18d244132ac92e7bb7",
+# "contextual:974a11c1aa8777371b65cfcbde0e2e4c508365835897799e68674527de4f91d4"]]
+#: src/modules/ControlCenter.qml:239 src/modules/ControlCenter.qml:991
+#: src/modules/ControlCenter.qml:1053
+msgid "Off"
+msgstr "关闭"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8da97ddda990e7c4a3388944ecb73ebf5b5b5f88c68ee7b78b80f77ec69e22b0",
+# "contextual:974a11c1aa8777371b65cfcbde0e2e4c508365835897799e68674527de4f91d4"]]
+#: src/modules/ControlCenter.qml:246 src/modules/ControlCenter.qml:991
+#: src/modules/ControlCenter.qml:1053
+msgid "On"
+msgstr "开启"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2a429a24ee581678c37e47eccb89b402004a1a644f6914f23ec65e7abab1f405",
+# "contextual:4b393ea8fb4684ee8974874b1e0399fea777c774f666d8a6734ecb4a03ea90d3"]]
+#: src/modules/CalendarPopup.qml:904
+msgid "Open Agenda"
+msgstr "打开日程"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3b1ef565e60927b80c2c997d0cb38a32d385b4fe849fb68a85d57fc01dd24c3b",
+# "contextual:c6dfa1d5110b2482cae56a61463f22410ce6ad2a70b59c0097a1dcb6a1dc9d38"]]
+#: src/modules/ControlCenter.qml:219
+msgid "Performance"
+msgstr "性能"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0419e26963aa908431535ee7b7913f100141c424a2d079cc4b9fa8057a032e11",
+# "contextual:8b3b13688a6f369ebee8c2b5097b5db4214c3251585d77682897adfc2c25f42e"]]
+#: src/modules/ControlCenter.qml:1237
+msgid "Power Profile"
+msgstr "电源模式"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fa7bbdfa9e36a2e9551432a692838299633b2c6c5846a6e8e1e13ea1ef5fe07f",
+# "contextual:5a46fa8a0c12b94ef4b4a158f600a8e6ca23dd92099a92713e6e3e1a55d01404"]]
+#: src/modules/ControlCenter.qml:217
+msgid "Power Saver"
+msgstr "节能模式"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b1e08df7edbb57f2b9b1a33179a82c79292c580c09b3169de09fa42a2a8e575e",
+# "contextual:09dd80cca80d29ae76b2b87ff014f990551070887db93e00d40c5c4f70249774"]]
+#: src/modules/ControlCenter.qml:1773
+msgid "RAM"
+msgstr "内存使用量"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d64171632c36dff525cacd6018aac421c01c3b543004f3c539201c1a75a89841",
+# "contextual:3c86751d3707663558aa773b97d393d5e78d29e04882ca02fe0e4ba36821a4e3"]]
+#: src/modules/NotificationsCenter.qml:550
+msgid "Recent activity"
+msgstr "近期活动"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0716fe7b889357d1a8687b9f0decc30cbc190edc22f7c15c5387c7533dcea62f",
+# "contextual:84be7dae9a365445fa349c158ef6b856ff34b13636eb8ccf4442629822cb4fed"]]
+#: src/modules/ScreenCapturePopup.qml:518
+msgid "Record full screen"
+msgstr "全屏录制"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d5b25ddf63d1d74a19ae7a064493d7d1d820caaeb9760ffb65168d3a524e2e96",
+# "contextual:d29a0059d37b2de2765e45c097d21d1782fdf0ace07f5a21b54b7cd8a0c60fbb"]]
+#: src/modules/ScreenCapturePopup.qml:519
+msgid "Record region"
+msgstr "选择区域录制"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1028fefc74ec817a7363ca27e2aadc82960b955173d4e6a3884713a2e9b4bf39",
+# "contextual:ed5fcd6cb26d5f4718faa7c2f53a80b3d55d6306ae785ab77e0835754679f4d0"]]
+#: src/modules/ScreenCapturePopup.qml:520
+msgid "Record window"
+msgstr "窗口录制"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2b48106073b74525bdcf8689bfbeb8da0e097f32a7ad238d91ef9e510c5e9ab2",
+# "contextual:1beb8dd0dd64cefc5b9db22c9317eed8691d3135e0d23ee58ab8a7e2927b2974"]]
+#: src/modules/ScreenCapturePopup.qml:506
+msgid "Record your screen as a video."
+msgstr "将屏幕录制为视频"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8f67c0380c6de519017dd6e8e8b74a26b14f07914c96e0e239beacf30dcda8f8",
+# "contextual:4ac720f29f369b5a18e70376b8e7d11b7294d57a13757e64eb0cd3a08fe2116b"]]
+#: src/main.qml:799
+msgid "Screen Capture"
+msgstr "屏幕截图"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["77dfb48bc7eacc0cbf51ee87b4bda36c6ba4204ddc24ddd73a1f9749f8bb0402",
+# "contextual:f4692fa1575fadf658ecbbc3cdf9d896d87b285194d7270883d64ace767fa156"]]
+#: src/modules/ScreenCapturePopup.qml:505
+msgid "Screen recording"
+msgstr "屏幕录制"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c95dc99afe57b28521c627c339a0580a760774823e47f8719a16e47063a6ba4b",
+# "contextual:c6c904d9e7786d48dfc6555570f1467fb6c08892d8f63661ec619a03fb029496"]]
+#: src/modules/ScreenCapturePopup.qml:452
+msgid "Screenshots"
+msgstr "截图"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3759aab3f25db1650a14e7e0bba42e1f335ede03095ad245245c5a35c391cb1f",
+# "contextual:0ef3effa283ad89e6f188f2a33832c3cf44bee16b2819eec4a7e40a5eed40fcd"]]
+#: src/modules/ControlCenter.qml:1254
+msgid "Select Profile"
+msgstr "选择电源模式"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["edecf0ae6e5144f9e297af730f9f6ce2ac17914f3368e72ead50c22aacd15db6",
+# "contextual:5df9b43bcd67d4b606df9cc1a1a832c8f2bb5e2973d06625cbe6ac6c5e87cb75"]]
+#: src/modules/NotificationsBubble.qml:803
+#: src/modules/NotificationsCenter.qml:971
+#: src/modules/NotificationsCenter.qml:1062
+msgid "Send"
+msgstr "发送"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["331af79f34e7a551441d0aa5c2a4eebaccea5f2a3db89f87bad09d66080fc384",
+# "contextual:92366b7a4819c65317710a8bf61ef6953ac56fc8888a15ee915a6422e1232ed7"]]
+#: src/modules/NotificationsCenter.qml:1002
+msgid "Show More"
+msgstr "显示更多"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5acf2082d7fd4f9e66c42f51fc4255add8c1fbcd9543ce7041292b717a91fa1b",
+# "contextual:e3961e313a22e88f2b6b885d11578e6f1f1dd6ba7eeaadd143ee8d054843c520"]]
+#: src/modules/ControlCenter.qml:797
+msgid "Shutdown"
+msgstr "关机"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ba7aacc11684645c60008dda8184bd8489f6258b2cfe71cb4c70e1ddad4c3f80",
+# "contextual:25b20f5ee7e4eab1f9d83cab855ec9cf400f3ec456b5642d2a2a1013a98dc379"]]
+#: src/main.cpp:192
+msgid "Status bar for Nitrux built with MauiKit."
+msgstr "专为Nitrux开发的基于MauiKit的状态栏"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["535ccc193f64db973fdf10e52fcf890638f86da1a0160c8465aee03b3822fba0",
+# "contextual:02707caa290fa3c4facd0f93f8cdbc456555f70acdb85a9d7bc7b014b9d974df"]]
+#: src/modules/NotificationsBubble.qml:796
+#: src/modules/NotificationsCenter.qml:957
+#: src/modules/NotificationsCenter.qml:1048
+msgid "Type a reply…"
+msgstr "输入回复..."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b61df5f10c81819b292cb9eb5e556860337cfaf1b7a011f6cc979fcce2f77241",
+# "contextual:6d61bae1992b1f39fff2a493cf7c6c0f4315a9412cb53391cdc167ee58d2f04f"]]
+#: src/modules/CalendarPopup.qml:71
+msgid "UV index"
+msgstr "紫外线指数"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["460b3574e4bdb8ca1d4605109904168e010d6a9b81d9bb6960b28fc14b046c83",
+# "contextual:974a11c1aa8777371b65cfcbde0e2e4c508365835897799e68674527de4f91d4"]]
+#: src/modules/ControlCenter.qml:1053
+msgid "Unavailable"
+msgstr "不可用"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4c02d62258e91bda6eb07c60a944d9e330a150ec17d16bb4d572a485556e54e0",
+# "contextual:ae6237e68afe353876264a0b1868921b1ff50e61afd9939ecd7f3c7a964ad67b"]]
+#: src/modules/CalendarPopup.qml:839
+msgid "Untitled event"
+msgstr "未命名事件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["96f9a220458c64174ffddb2a2c664ba2960c6b39bd00752e540b48761174ef85",
+# "contextual:f5f7725fed456609e4c67231dec3729c864e282decb0751dd7e8726060b6bce8"]]
+#: src/modules/WindowTitle.qml:132
+msgid "Untitled window"
+msgstr "未命名的窗口"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["88551f88fbf65b261c6d356efd433de25bb857e812e9136d44a06c2f6b0cd8d1",
+# "contextual:740e607402ef542a9a3a008ec4c4b5e1fa0f721bd07df49cd669dca09d9372cb"]]
+#: src/modules/ControlCenter.qml:1743
+msgid "VRAM"
+msgstr "显存"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["355ddc04188571255a6a4b4904d4a186349a18d45dcea1645db6836bfda8667a",
+# "contextual:49148c52c9c53f6771574fb4f1d2d81078daa371fb182adcfbf1a698e106573f"]]
+#: src/main.cpp:190 src/main.qml:54
+msgid "Valenz"
+msgstr "Valenz"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6fc4dd1c783a6d39b63e02ca2ddb3f25df8c3a5bce2e41e35d03bd3aaa164f85",
+# "contextual:f62f3fa9c154af46e5ddb3841f8dc0736a4c43c7272b7d44932cfe34153ba25f"]]
+#: src/main.qml:829
+msgid "Valenz Calendar"
+msgstr "Valenz日历"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f41f4a90ec85675df49a6ce28ef0a9e7cff300beb16773bd996d1303b2776cd9",
+# "contextual:315171e3a69869641d687ff066ff0d2e717c45f01101c58e06920d448d2b5ae5"]]
+#: src/main.qml:612
+msgid "Valenz Control Center"
+msgstr "Valenz控制中心"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c8cf8d2f15734037203e9963791b061e42a3d2ec4a8124d67e8e43bef12df896",
+# "contextual:0b8bba69a0ff16e5a84d1a1671d7d0aa513c332d0d67ca4da23ef5ba8c781cf7"]]
+#: src/main.qml:811
+msgid "Valenz MPRIS Controls"
+msgstr "Valenz MPRIS控制"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["10df5f541da7ec0b5600ac03d75610ccfc9dceb664210175269ff53156712c30",
+# "contextual:48a6fed74d0c95ac7f8381e72ce9dc55a1a051181102badb94613a01f4895b83"]]
+#: src/modules/ControlCenter.qml:226
+msgid "WiFi"
+msgstr "WiFi"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5080602df0bc018adc38b4fca10c6a7ad9e9b13a1b64a84b41ba0f58f3a1d01a",
+# "contextual:a6760e532cff33fdbbe54ca656d66e280c1614266bbdcc5b371c3c8745927b82"]]
+#: src/modules/ControlCenter.qml:241
+msgid "WiFi On - Wired Connected"
+msgstr "WiFi On - Wired Connected"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["be65bd5518aedced9763ef098bca00376ef4606cd1b3ac47b342d1f603471dc7",
+# "contextual:6d61bae1992b1f39fff2a493cf7c6c0f4315a9412cb53391cdc167ee58d2f04f"]]
+#: src/modules/CalendarPopup.qml:71
+msgid "Wind"
+msgstr "风"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["12e0ca117c9dc56acb4bd66471641d9efb9b9234c3e41acc73e6b22ca0e9226d",
+# "contextual:bc083181bb0c65c010e1006346d6668d87e54696a367037633b5f56990a125a8"]]
+#: src/modules/WorkspaceMovePopup.qml:387
+msgid "Workspace %1"
+msgstr "工作区 %1"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8a25e5a62bdf51ea43ca2013b0c2ac74346df62e2897b536d91ece427780dc62",
+# "contextual:e102acca3a20b6a2f3aef24e55d6434ff32eca08d6daf3740e57dbff9ca83005"]]
+#: src/modules/NotificationsCenter.qml:602
+msgid "You are all caught up."
+msgstr "您已查看完所有通知"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a880054b62857dc38a3d7e3d42e99a51886f9368f4c9cd2177b3f933934d99e1",
+# "contextual:5b65b6f118ded6feeb0105c33c0e0dcb6d8608ed836dca194b7ea1121dcf1f72"]]
+#: src/main.cpp:194
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr "© %1 Nitrux制作 | 使用MauiKit构建"

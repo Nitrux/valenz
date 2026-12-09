@@ -1,0 +1,310 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the valenz package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: valenz\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/valenz/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/modules/NotificationsBubble.qml:294
+msgid "(No details)"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:778
+msgid "1 notification"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:60 src/modules/CalendarPopup.qml:64
+#: src/modules/CalendarPopup.qml:840
+msgid "All day"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1255
+msgid "Automatic"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:218
+msgid "Balanced"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:922 src/modules/MprisSourcesPopup.qml:100
+#: src/modules/MprisSourcesPopup.qml:102
+msgid "Bluetooth"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1668
+msgid "CPU"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1052
+msgid "Camera"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:465
+msgid "Capture full screen"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:466
+msgid "Capture region"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:467
+msgid "Capture window"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:453
+msgid "Capture your screen as an image."
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:569
+msgid "Clear All"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:243
+msgid "Connected"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:990
+msgid "Dark mode"
+msgstr ""
+
+#: src/main.cpp:198
+msgid "Developer"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:245
+msgid "Disconnected"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1802
+msgid "Disk"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1173
+msgid "Do Not Disturb"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:788
+msgid "Events"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:71
+msgid "Feels like"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1699
+msgid "GPU"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:1002
+msgid "Hide"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:71
+msgid "Humidity"
+msgstr ""
+
+#: src/modules/WindowTitle.qml:144
+msgid "Move to workspace"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:309
+msgid "N/A"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1844
+msgid "Network"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1114
+msgid "Night Light"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:821
+msgid "No events scheduled for this day."
+msgstr ""
+
+#: src/modules/MprisSourcesPopup.qml:521
+msgid "No media sources"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:601
+msgid "No notifications"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:237
+msgid "Not Available"
+msgstr ""
+
+#: src/modules/NotificationsBubble.qml:292
+msgid "Notification"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:543
+msgid "Notifications"
+msgstr ""
+
+#: src/modules/NotificationsBubble.qml:26
+#: src/modules/NotificationsBubble.qml:296
+msgid "Now"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:239 src/modules/ControlCenter.qml:991
+#: src/modules/ControlCenter.qml:1053
+msgid "Off"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:246 src/modules/ControlCenter.qml:991
+#: src/modules/ControlCenter.qml:1053
+msgid "On"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:904
+msgid "Open Agenda"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:219
+msgid "Performance"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1237
+msgid "Power Profile"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:217
+msgid "Power Saver"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1773
+msgid "RAM"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:550
+msgid "Recent activity"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:518
+msgid "Record full screen"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:519
+msgid "Record region"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:520
+msgid "Record window"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:506
+msgid "Record your screen as a video."
+msgstr ""
+
+#: src/main.qml:799
+msgid "Screen Capture"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:505
+msgid "Screen recording"
+msgstr ""
+
+#: src/modules/ScreenCapturePopup.qml:452
+msgid "Screenshots"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1254
+msgid "Select Profile"
+msgstr ""
+
+#: src/modules/NotificationsBubble.qml:803
+#: src/modules/NotificationsCenter.qml:971
+#: src/modules/NotificationsCenter.qml:1062
+msgid "Send"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:1002
+msgid "Show More"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:797
+msgid "Shutdown"
+msgstr ""
+
+#: src/main.cpp:192
+msgid "Status bar for Nitrux built with MauiKit."
+msgstr ""
+
+#: src/modules/NotificationsBubble.qml:796
+#: src/modules/NotificationsCenter.qml:957
+#: src/modules/NotificationsCenter.qml:1048
+msgid "Type a reply…"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:71
+msgid "UV index"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1053
+msgid "Unavailable"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:839
+msgid "Untitled event"
+msgstr ""
+
+#: src/modules/WindowTitle.qml:132
+msgid "Untitled window"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:1743
+msgid "VRAM"
+msgstr ""
+
+#: src/main.cpp:190 src/main.qml:54
+msgid "Valenz"
+msgstr ""
+
+#: src/main.qml:829
+msgid "Valenz Calendar"
+msgstr ""
+
+#: src/main.qml:612
+msgid "Valenz Control Center"
+msgstr ""
+
+#: src/main.qml:811
+msgid "Valenz MPRIS Controls"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:226
+msgid "WiFi"
+msgstr ""
+
+#: src/modules/ControlCenter.qml:241
+msgid "WiFi On - Wired Connected"
+msgstr ""
+
+#: src/modules/CalendarPopup.qml:71
+msgid "Wind"
+msgstr ""
+
+#: src/modules/WorkspaceMovePopup.qml:387
+msgid "Workspace %1"
+msgstr ""
+
+#: src/modules/NotificationsCenter.qml:602
+msgid "You are all caught up."
+msgstr ""
+
+#: src/main.cpp:194
+msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr ""
