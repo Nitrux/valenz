@@ -133,8 +133,11 @@ ToolButton
         {
             Layout.row: 1
             Layout.column: 1
-            text: weatherClock.weatherLocationName
+            Layout.maximumWidth: _weatherValueRow.implicitWidth
+            text: weatherClock.weatherLocationName.length > 0
+                  ? i18n(weatherClock.weatherLocationName) : ""
             visible: text.length > 0
+            elide: Text.ElideRight
             color: weatherClock.down || weatherClock.checked ? weatherClock.icon.color : Maui.Theme.disabledTextColor
             font.pointSize: Maui.Style.fontSizes.tiny
             horizontalAlignment: Text.AlignLeft

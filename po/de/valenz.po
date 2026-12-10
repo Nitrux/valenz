@@ -21,7 +21,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f229705327945a6fad01a5271c54683a9f226a22c0c0655f354ad26bbbe7047f",
-# "contextual:ca8e94e99a32bcbd354dc9065928172cf7efcd7e60b3e0e8fbae0b61a6a02ede"]]
+# "contextual:90d3a396585bb5453087594446b64e0698a55ab51c8a4b0d1fe55189da171d23"]]
 #: src/modules/NotificationsBubble.qml:294
 msgid "(No details)"
 msgstr "(Keine Details)"
@@ -29,7 +29,7 @@ msgstr "(Keine Details)"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["33dc78f50f5cfdb574923642216c9f0dfa9afb72b7be792e3d6d8929d09889a1",
-# "contextual:65829e9442f5eb68f3a5b5c573b9be6e1ab6658f054c74710df010300d9d4574"]]
+# "contextual:e2bb6bf45da2a1b32407679dd9fd009610215e7e943714f43b6ccb76d9e55fb5"]]
 #: src/modules/NotificationsCenter.qml:778
 msgid "1 notification"
 msgstr "1 Benachrichtigung"
@@ -37,7 +37,7 @@ msgstr "1 Benachrichtigung"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["39afd9d0a662eb3390fd25a8088bf09e75175eb42c31a5c2b6fff623160e1d74",
-# "contextual:41485ba915e32423e354c11534b13f0e85bf126889810022393378d7a5d4b4c9"]]
+# "contextual:94908ccfd1ac134321ab042e81ebd53c8d8b7293a0631945736aa81cdb6db046"]]
 #: src/modules/CalendarPopup.qml:60 src/modules/CalendarPopup.qml:64
 #: src/modules/CalendarPopup.qml:840
 msgid "All day"
@@ -46,7 +46,7 @@ msgstr "Den ganzen Tag"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4c2a3993c15df5918ed140a3ea63cf8f45fb449cfe32254767dea894675c2cf4",
-# "contextual:ac1a9fc7d27ee7524a5fc5cd00b20ca950f91194f336acbc03728060af177879"]]
+# "contextual:856683bdee5c2a1bd4e05ed26b4153ac05b64df0e19a60d721753a89adf14d03"]]
 #: src/modules/ControlCenter.qml:1255
 msgid "Automatic"
 msgstr "Automatisch"
@@ -54,7 +54,7 @@ msgstr "Automatisch"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1df1acb73bed11322f8b8e63b03f60864ab7dda1aee6e54091976546035d6df8",
-# "contextual:a3581d4e957839f360a908bdfa477276def89ffbdbd5a0905d340a1c8e060333"]]
+# "contextual:ba4a0269bf4fabed9b6f9f36395d8bc1a75665976e68852bddd376e7049c394e"]]
 #: src/modules/ControlCenter.qml:218
 msgid "Balanced"
 msgstr "Ausgewogen"
@@ -62,7 +62,7 @@ msgstr "Ausgewogen"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["8bb29098b369bfcd0069eedd3e4606959b4fb1e567bbb632a58a77205036f3be",
-# "contextual:ddb026ec4d4f3dcfa4aa00c4f9f7da76eec686b2261d0d07f5c2437074e7ab92"]]
+# "contextual:43cb3752169d67bace84dc9118bf30a07cd5f2110f95f5bc481a886c3e27f948"]]
 #: src/modules/ControlCenter.qml:922 src/modules/MprisSourcesPopup.qml:100
 #: src/modules/MprisSourcesPopup.qml:102
 msgid "Bluetooth"
@@ -71,7 +71,7 @@ msgstr "Bluetooth"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["db9a4c7d4c195ebf80068dd04120accce1cbfbef342bb43a53cbd651eb96e37b",
-# "contextual:e2aec20654e4cbd4c82e717b2c6aa679db2524e4452be18db049cae5072a2b2b"]]
+# "contextual:0f9f35b1266c7358fa9526875074786324ac9831ca4c61c81198606a7c44b2fd"]]
 #: src/modules/ControlCenter.qml:1668
 msgid "CPU"
 msgstr "CPU"
@@ -79,71 +79,71 @@ msgstr "CPU"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["32edeecd77acbd635284621389df59f987d6073325dd10805f1bbe840d5f1ab3",
-# "contextual:a8827ecd4a6c18a5c609d3619a0e0e9d54a8bcc2d1aa65a5a9c739007bcab4dc"]]
+# "contextual:0e3c7f6b532cd37f90199f4d74bb076080900c81250c921e6c566930428f44f8"]]
 #: src/modules/ControlCenter.qml:1052
 msgid "Camera"
 msgstr "Kamera"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["63c4f5781668a3265876f212b4ea29152be8832c4009e369870925a96a84480f",
-# "contextual:9d1919458fc8ace8d444f03d57a9da023160a33d6c57215d84b36aec84f7bb50"]]
+# [["359359aa4493e7d80e19a22976fbc5365ee0c4b0cbd04027a145e66ed70ae0a6",
+# "contextual:2e9bbf226e69b812eb05595b280486f283c8e20603826bcd20a10983872c8b0e"]]
 #: src/modules/ScreenCapturePopup.qml:465
 msgid "Capture full screen"
-msgstr "Gesamtbildschirm aufnehmen"
+msgstr "Vollbild aufnehmen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["c459948b1429547eb64bd28b3e5bb5b53faf5816aa9a73f200da89839bb565f9",
-# "contextual:fc98e2c003a0de9c91a535ffd2c75f657d6c554d3168d20275182ef3bdfbfff0"]]
+# [["10f0dea61279ef0f7c93a4d8372f55a5ce12443bddc03445cdd9498f0e8d965e",
+# "contextual:ea91626d9c2af3d34418c0d2cd31aa93f3238eedde0427559973ccdb9c217e03"]]
 #: src/modules/ScreenCapturePopup.qml:466
 msgid "Capture region"
-msgstr "Bereich aufnehmen"
+msgstr "Bereich erfassen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["03f59455b43b0b3532b87feb300b4dd326eb6a1cb1f678504524c09d708637f9",
-# "contextual:353d6ad851ab57ba3994bae2a58fb296e72bfa2e65c906a9edf561cde8a50c3d"]]
+# [["d394b6a8cc191b700de08e3127ed02e201c2874f99e24b9b29c4c0f91795ba5b",
+# "contextual:1b7bf9e54f3036576ff325e6c1b6e8b37de3dde0f367d39381c5325029e5b7bc"]]
 #: src/modules/ScreenCapturePopup.qml:467
 msgid "Capture window"
-msgstr "Fenster aufnehmen"
+msgstr "Fenster erfassen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["7673bdf21f23294734bdddf0baa997ddf47b4fc50cfa9011895fa2fcbbb3c232",
-# "contextual:a7fa113a386d3db50dbea259dd089ef42de23980463cb60211189bf78131ddc7"]]
+# [["59a23b3a883aa7de2ef21671975f27a761e53eeb1da408e18d30342060898890",
+# "contextual:089a73dd4b7a32c07cde02912b0b8bedc4421ea8ada4041923b26fa82d684776"]]
 #: src/modules/ScreenCapturePopup.qml:453
 msgid "Capture your screen as an image."
-msgstr "Ihren Bildschirm als Bild aufnehmen"
+msgstr "Bildschirm als Bild erfassen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5b2c4e1f86ffba68a91fad4d946add7f28cdf35931a40678e65eecd445c9910d",
-# "contextual:e4e6af10dbdac09e91ee12e6b092007b35f06f31cba844df0d1a8b0f47aa66ec"]]
+# "contextual:052a5365efbf0f72225449588a10e70d0f8366fda8dbb832a9707dff78c6b989"]]
 #: src/modules/NotificationsCenter.qml:569
 msgid "Clear All"
 msgstr "Alles löschen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["0338189c985eee9c190291f07c97fdd16bff676256302cf45690b80bb6fcbb9a",
-# "contextual:7ac9b17ebe2d6829a090ca26c65a9dc346a788748c9c537a90f1893e1d6055cc"]]
+# [["0eefbbbcecf606d830f2e50876ce8f469c176210dad9b6bf7f9e9196bf60dd0f",
+# "contextual:d44cf98adf689873240615e74a34d178509089ffef965b60325656ef7f3ce6ce"]]
 #: src/modules/ControlCenter.qml:243
 msgid "Connected"
-msgstr "Verbunden"
+msgstr "Verbinden"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["84e42c5185e7b8464ec8dc80907c79d4cfa70ffdbe44e0489cb9b2ef08680927",
-# "contextual:2101ffa4af7678f956746d889567ea4dc7c13d0e4b0da18eea444df8ffbc5130"]]
+# [["5834717397ddd978ee8c22747698faaf69fcd841837cc96ac5e9aba2b62ae1c9",
+# "contextual:8fee14df4287d06cae3362a34ad84591b9647fa3cb5daa20747715ffa881a079"]]
 #: src/modules/ControlCenter.qml:990
 msgid "Dark mode"
-msgstr "Dunkle Modus"
+msgstr "Dunkles Modus"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["bc16e42843110a44bae8ed26867bc0d4549f86bb4755a0091ea4bb686cad43e4",
-# "contextual:9b98d82724bf36850469d36cbcdeae9bb455f36b607f6818078164d1adf4d07e"]]
+# "contextual:f38c1e0045aed512fd0ea5781288be182a79a79e64f36b19aec9b2a51639a51d"]]
 #: src/main.cpp:198
 msgid "Developer"
 msgstr "Entwickler"
@@ -151,23 +151,23 @@ msgstr "Entwickler"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b0caf73f46403f55076b6374e577e99bf261d53c3ce90ce0d1540be0b4078eed",
-# "contextual:26a59e6f31a11f956c6e4d753fd4fa34e72aff5eac6895da0a975e817a3779f8"]]
+# "contextual:2c91868c40bff3b5f83664e424f08f4fba6b9a2578a9390055904b4d86912bdf"]]
 #: src/modules/ControlCenter.qml:245
 msgid "Disconnected"
 msgstr "Getrennt"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["340e0cf3bfa8d23dad5fa37503e9491fd6e5e8c99cc801849be39cb10a44ad9f",
-# "contextual:e81ef299597e808d57f55ea26d27f5621ff3726fcb76da610e9ebabf8f3e48c6"]]
+# [["7c14d9e8d58a48dd7f29bfe80b0001fadb01cb861628d9f8de4e53eb42ec101c",
+# "contextual:e77eb1c2d792d1dd368bc2afbfd0cc4c2fa5ad8d1c3f5de95333239246a28d82"]]
 #: src/modules/ControlCenter.qml:1802
 msgid "Disk"
-msgstr "Disk"
+msgstr "Laufwerk"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["aff1036cabf555176b0b08c3abd2d2ac41cd43f854e8162199c3b53868460d3b",
-# "contextual:99ca636edc825d89ce160047cbcf37cd263ad5533ec86a7a81060bc4a083db21"]]
+# "contextual:75e72c44ce6be6bdf1f16c1c5d196af097c56fbdeb8f1a7e566cebfc30f5588f"]]
 #: src/modules/ControlCenter.qml:1173
 msgid "Do Not Disturb"
 msgstr "Nicht stören"
@@ -175,7 +175,7 @@ msgstr "Nicht stören"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["033f0d0b453846e66ab77fca5f42af3495991d139b9e304c17ebd0acf02aac52",
-# "contextual:314a98214ab4b5d6280f917505cf76d88529e93d63a201f1e81bba5f0eda9c23"]]
+# "contextual:1dd2e39f097acdab7c85261f351604e2a77feeaf0c5ac6420f490cd808a00ecd"]]
 #: src/modules/CalendarPopup.qml:788
 msgid "Events"
 msgstr "Veranstaltungen"
@@ -183,7 +183,7 @@ msgstr "Veranstaltungen"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0c9e78b02507d4c5175b53d5375ab111c7993ea35640f3368fda0de3b3b58ef2",
-# "contextual:ade6097930e416bf1153fa35e5576fb830ca423d43b43990dad4c54e6492299b"]]
+# "contextual:6d1eb5e50a7f7c80c81143099618443aaaea18f40a7c8235f82588843c5adf8a"]]
 #: src/modules/CalendarPopup.qml:71
 msgid "Feels like"
 msgstr "Wetterempfindung"
@@ -191,7 +191,7 @@ msgstr "Wetterempfindung"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ea49523d744c40bc900b4462c43132d1c8a8de5216fa8436cc0e8b3e89dddbe3",
-# "contextual:67829b4de4cbe8a46de601a42139e3e74f7dd18ec8f1f51776484668eafd8fb8"]]
+# "contextual:ec6badebfa95727f94add60273a9ffebbb7e1875f81c3036673b7540a9cc642a"]]
 #: src/modules/ControlCenter.qml:1699
 msgid "GPU"
 msgstr "GPU"
@@ -199,39 +199,40 @@ msgstr "GPU"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a710cb328fd477702f136508a8ae3ce01304391baff4e132e44a9c3bf6226d96",
-# "contextual:92796cebb24cf539b0ec1b49d5fa67bddedfce2747325d3a579f5301a20372d7"]]
+# "contextual:b079c6c1b7d9b6a2df5a2016ba3c9909c2a6151e0547412e07e4394555f8ce82"]]
 #: src/modules/NotificationsCenter.qml:1002
 msgid "Hide"
 msgstr "Verbergen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["16df4909f5b3135161433bf7bfe2952533c61cf3720dd7659400037677a45c1b",
-# "contextual:ade6097930e416bf1153fa35e5576fb830ca423d43b43990dad4c54e6492299b"]]
+# [["6b37cd92269037ec41decb602bac1d24942df495e265fc6a87219a80d7011b6a",
+# "contextual:6d1eb5e50a7f7c80c81143099618443aaaea18f40a7c8235f82588843c5adf8a"]]
 #: src/modules/CalendarPopup.qml:71
 msgid "Humidity"
-msgstr "Luftfeuchtigkeit"
+msgstr "Feuchtigkeit"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ed85e4ce89f18908b4c2a4471db6a5018bf4bb1ad09723a9b1e4edef5d2f99f1",
-# "contextual:f0ed1e34bca35bace1c93374eeb790f020a0da0f00ae7e9695f81e7721c66446"]]
+# [["cc0a944134039c3a9f87211f866cde72bfa17c787d488f4aecd851e29dc563d5",
+# "contextual:663a1b77204adab0b71c544a6bab9ca25d75d3ff5aa3752e668dbb27525fe4f2"]]
 #: src/modules/WindowTitle.qml:144
 msgid "Move to workspace"
-msgstr "Zu Arbeitsbereich verschieben"
+msgstr "Zu Arbeitsbereich wechseln"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e2f79e5b60330bba4c289962231b6ba2957d0b14e7deb3110417003c79dea635",
-# "contextual:2550c42e8a89a96b10cdfb037dbdd259d31fbee381bef4d26d5fae087f01cb39"]]
+# "contextual:14f35f66fd7dab15290d56ace1b54e01a07d0f4f462c8b9be7d09c5f94a1aae9"]]
 #: src/modules/ControlCenter.qml:309
+#, fuzzy
 msgid "N/A"
 msgstr "N/A"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7831c04124b640f8fe85ffeb9cdcfe30fd2156d1dc9ce1acccaadefb072b5c74",
-# "contextual:8a4c0b90ed9b2cde00de341aeb114cb10be7e94950b059e503588a59b17dfaa7"]]
+# "contextual:0ec5a56e7355bf3d16eb33a22a4d523679604df92f5ccc82d2ff72add0352029"]]
 #: src/modules/ControlCenter.qml:1844
 msgid "Network"
 msgstr "Netzwerk"
@@ -239,7 +240,7 @@ msgstr "Netzwerk"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9ca567455f8d6bc81f9f74cc5c6288622a91a82222c59b1155c1c5366485ed05",
-# "contextual:e5dc11ed68050f06bdc894458aaeebd7fc0bd46203bc45ab007e1c74e2efa64c"]]
+# "contextual:cf5032365c4f22cde8e17f57e4b0b0e893e195b2a750f01d7ed2b3da02deb751"]]
 #: src/modules/ControlCenter.qml:1114
 msgid "Night Light"
 msgstr "Nachttischlicht"
@@ -247,7 +248,7 @@ msgstr "Nachttischlicht"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4bced7fcce0434f94f2605fe12f5460d288c79eb3aad9f5f496ea62be9717f96",
-# "contextual:2f18cd86773dcdc71b56f7e860e74ecf22d5c13b591831bde8cf14986bdf7ecb"]]
+# "contextual:9d0f181c85ba2f63ac5123e1756af584395c5aebbda2b0b4f0dbc0155e888833"]]
 #: src/modules/CalendarPopup.qml:821
 msgid "No events scheduled for this day."
 msgstr "Für heute sind keine Veranstaltungen geplant."
@@ -255,7 +256,7 @@ msgstr "Für heute sind keine Veranstaltungen geplant."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["8e3dffce95ffc563e1c7d60523c487008b791cf3300ecb4927486a499cb67d68",
-# "contextual:f2baef23e852e4c6d4eaa095986c46199a2b55234c8c946a59507cdf4d19def9"]]
+# "contextual:62cd8b3783c20303512ed297b1c68c00aed76aa44c0fb6dbdb78df14fcae43af"]]
 #: src/modules/MprisSourcesPopup.qml:521
 msgid "No media sources"
 msgstr "Keine Medienquellen gefunden"
@@ -263,7 +264,7 @@ msgstr "Keine Medienquellen gefunden"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d4c242c5976cbe1fb8e30cd3f98500f064c009550728587ddd68159ef578372e",
-# "contextual:cf9cdc965d6c0bd15cd55213357b29ca2c4914be9c313f527f1e92bfe1a40806"]]
+# "contextual:1bc5c3e48f18c3bc51ef82b0970384785590d9d7360c603882b8b060f094d7fd"]]
 #: src/modules/NotificationsCenter.qml:601
 msgid "No notifications"
 msgstr "Keine Benachrichtigungen"
@@ -271,7 +272,7 @@ msgstr "Keine Benachrichtigungen"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5db96a2a9332950f534d76f2f5bcca55dd81afcfd73be8781f94f132e553b51d",
-# "contextual:bc4c9a9154b2246c9fbcbd187d161e5499b41acd44ae8b3c14ed9f43c8b63ad8"]]
+# "contextual:bd194ee30311b212145f9a534724f7b5c682c618b20a70aceac08d31b74129dc"]]
 #: src/modules/ControlCenter.qml:237
 msgid "Not Available"
 msgstr "Nicht verfügbar"
@@ -279,7 +280,7 @@ msgstr "Nicht verfügbar"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["846cc8a56688aaaa3eba311d79a474b036ad5733b3b52d5bf9371d268a7fee24",
-# "contextual:2b7a7e3520c1371bcf7d45607645d471b49f386c5ce1705f5d1c4c1ac4b9dd37"]]
+# "contextual:f4f4e045d5f3b7c2a15bbab8fe8dc5cb8d91516e79cb6a5197c39c589bb4d1e5"]]
 #: src/modules/NotificationsBubble.qml:292
 msgid "Notification"
 msgstr "Benachrichtigung"
@@ -287,7 +288,7 @@ msgstr "Benachrichtigung"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f7205df4f1e2d6bc2514c684348db63c717deef6640866da3585fdcacbba7d1f",
-# "contextual:2253ebd46cda5eb6d2caa8d2960ec3670c4c82103113f0ae4f1c9d4f2f709e47"]]
+# "contextual:640c59ea55099900d10a22e1aca7b31712ef0086d11ec53d53fab525e703df45"]]
 #: src/modules/NotificationsCenter.qml:543
 msgid "Notifications"
 msgstr "Benachrichtigungen"
@@ -295,7 +296,7 @@ msgstr "Benachrichtigungen"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["43c73f447cc54e1df95c0fb4b072b0ee05db01596e13a584db947bd601549006",
-# "contextual:351a6be45cbde3254006753b396e1c981b1152d1c33c02da6c183d7b4f2b3c18"]]
+# "contextual:720776c93bc06031b803f48de6e4ecd0c5053eb1346a4a942969176b1fd9c4a2"]]
 #: src/modules/NotificationsBubble.qml:26
 #: src/modules/NotificationsBubble.qml:296
 msgid "Now"
@@ -304,7 +305,7 @@ msgstr "Jetzt"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f0ce94502ed90ac3253eeb12f85f320eeb87b7c2d2be0a1a56f540b5603ead1b",
-# "contextual:96374de4bc1088d13d2860478520b53c6b8f5523a3e94b24ff47c4d9916c7bac"]]
+# "contextual:2125511ee61bc8475cb5d814c088c89fc7cdffaca7e3a85150e87d134eee5b0d"]]
 #: src/modules/ControlCenter.qml:239 src/modules/ControlCenter.qml:991
 #: src/modules/ControlCenter.qml:1053
 msgid "Off"
@@ -312,97 +313,97 @@ msgstr "Aus"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a64f4d09eac150cd9fffe65d8acbce16a33c2006cec5c412ea15c59c49d7fabf",
-# "contextual:96374de4bc1088d13d2860478520b53c6b8f5523a3e94b24ff47c4d9916c7bac"]]
+# [["58279f7276918021c03013b44fe12acf66ee15b118ac8c3158320b40fee37a65",
+# "contextual:2125511ee61bc8475cb5d814c088c89fc7cdffaca7e3a85150e87d134eee5b0d"]]
 #: src/modules/ControlCenter.qml:246 src/modules/ControlCenter.qml:991
 #: src/modules/ControlCenter.qml:1053
 msgid "On"
-msgstr "Einschalten"
+msgstr "Eingeschaltet"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["bf28ed6fcb5325166f2a29aae366d9566993c6eb6987801fae0a8f8d1f3e4559",
-# "contextual:012c3a9774bcb03f7965f592ec5a1d80974810b2c5c91b48ec087a054b67b6b5"]]
+# [["e411c950077df41a38a27b1c6a962b94cd376f5d74315a295dd2cc1c1c67441f",
+# "contextual:d823185c5cb57578999aa443b6dd561efbc2bf1b442c9ad4cb5f6fc21985653f"]]
 #: src/modules/CalendarPopup.qml:904
 msgid "Open Agenda"
-msgstr "Agenda öffnen"
+msgstr "Kalender öffnen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["798f2ab9992ffc75e8c9b7610d147cf5cb58b8e97878bf9c2be1cd9a85d6e3fd",
-# "contextual:23dba9b8e90d48a6eed6a5443356f75562bbf53f3ff78d552135e7330a758af1"]]
+# [["9e1dd51bd2597cd60a16c32cc038da25d3fdec06323881fbb786d0076985b97d",
+# "contextual:4d1c9cb95d95411c0eeb96cdd299f964b1745bb3c9f256c69b9d7a44ee86abdf"]]
 #: src/modules/ControlCenter.qml:219
 msgid "Performance"
-msgstr "Leistungsoptimierung"
+msgstr "Leistung"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a838ed8a70ee96ea8b3c16d9cda0b20880883c074129c2f1030da2572fb6aa1a",
-# "contextual:4eff84e22ccc3207f693db0202eddef00b3177192c8208df98e39ab1ac8a9f38"]]
+# [["3eddd3771034f73b9862a5390dcbc09ffe326ce12c9ea32f26f257938c3e0d5c",
+# "contextual:4999f21d598e789a737cfd84213e30868b397ca0e91d9b1b0613498c71605056"]]
 #: src/modules/ControlCenter.qml:1237
 msgid "Power Profile"
-msgstr "Stromsparemodus"
+msgstr "Energieprofil"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7b1e348c686375e4dba463aba13d1336d9c09aa071be352d6d08163b864f07ea",
+# "contextual:62d94690fecd96cef7efe8064e0b1b58564f2e7bc8e4a22ab01a9a82abe8a73d"]]
+#: src/modules/ControlCenter.qml:217
+msgid "Power Saver"
+msgstr "Energieeinsparmodus"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["bf4b0c03c646add9b518fc4f658deba189e5bc4918607186e4570472bf6cb19f",
-# "contextual:19b98154cd96aa4b46a8513acf6db882564103d43023127ba92717fb93a06d5b"]]
-#: src/modules/ControlCenter.qml:217
-msgid "Power Saver"
+# "contextual:59064d93edfe8ccaef065e7e577b7bde10c951c237dd6cb20f475bc539709b59"]]
+#: src/modules/ControlCenter.qml:1773
+msgid "RAM"
 msgstr "RAM"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["7fcceb4048dc81c9432a46f9ef7520d4af281df1599595354c358e9fa2e8e212",
-# "contextual:5076135c2a17f284f8c1620e527ca8fb77f408e0172c011b9b87f91dfe010551"]]
-#: src/modules/ControlCenter.qml:1773
-msgid "RAM"
-msgstr "Profil auswählen"
-
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["6f49250343ee2cdd4dbf44c9a03d2e3aba039d314d4a58ca2a77659067f0f0a5",
-# "contextual:2e326c80e96a5fc4a8fae3305aeefa8c28bb1a602e2a4d192e94dfcd0350ee9d"]]
+# [["8f9f263d87cf597ff24dbb63ec5787f4db43244a55431485b5f5f59f30556b60",
+# "contextual:cbe2eab1602d8714fea766ad93ea3ccff253cf1eb874d9b624816c8acef39196"]]
 #: src/modules/NotificationsCenter.qml:550
 msgid "Recent activity"
-msgstr "Aktivitäten"
+msgstr "Kürzliche Aktivitäten"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["936568819f634be9264e364fc31b222f116b21555699cbeac46299d68c6eeb7c",
-# "contextual:2bab03b626db21b3253596a8ac69a0b24468456e50191046465171ef7f12c980"]]
+# [["359359aa4493e7d80e19a22976fbc5365ee0c4b0cbd04027a145e66ed70ae0a6",
+# "contextual:9c92cbb1c26deb2a5cf309ba1737fe8a09436494be3b86291a58f6b1422cca62"]]
 #: src/modules/ScreenCapturePopup.qml:518
 msgid "Record full screen"
-msgstr "Gesamtbildschirm aufzeichnen"
+msgstr "Vollbild aufnehmen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["7ac65f7dd9fd7f907e627e3d1175c6f5a5dd6ba83752ca50f77bc4830467c056",
-# "contextual:b12afa4381c7438b91e1181b2958e7f1c517db20d3af147b80de08c6090048b4"]]
+# [["815f4402b2f3a39a8c0e26f898ad4e1b995d4cdb264940081540e1dc7498d80a",
+# "contextual:2ee05f7bd9a60b32495f8472bb59d4eb7e7ad8068bd4018ccd266e4c2936fe3f"]]
 #: src/modules/ScreenCapturePopup.qml:519
 msgid "Record region"
-msgstr "Bereich aufzeichnen"
+msgstr "Ausschnitt aufnehmen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["590413b174576f0fc2e286a97497bef664a8830067dba295d9c3ec4e7849e96e",
-# "contextual:5f53908040d189337e0a00f6abbd38aae6545e9556ba566d27133b6a06efb2de"]]
+# [["03f59455b43b0b3532b87feb300b4dd326eb6a1cb1f678504524c09d708637f9",
+# "contextual:55523d0a530adeba149d7471959f8e89f180be583513afa0cea137c3638fd4bf"]]
 #: src/modules/ScreenCapturePopup.qml:520
 msgid "Record window"
-msgstr "Fenster aufzeichnen"
+msgstr "Fenster aufnehmen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["eef7c088432c6f8d053214d94ca57cc0e736ca34ac32569717d1d462701d2815",
-# "contextual:5a20d79e28c581c8ac0f2ca919e978cc628ce780cffda7e63327f34144625346"]]
+# [["2bf9e93a8c6904fa5856f2d34a812ba80b65bb50392ae8d4a88d5de45c49d739",
+# "contextual:446c4f63019431f838f8eb0bdb4593f27073dc7dedeafad2eed8d16106f2223f"]]
 #: src/modules/ScreenCapturePopup.qml:506
 msgid "Record your screen as a video."
-msgstr "Ihren Bildschirm als Video aufzeichnen"
+msgstr "Betrachten Sie Ihren Bildschirm als Video aufnehmen."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["07bf0d932dbf20e72e11017ad7c29a7fdf679c1f4c704944994dabda362e91b8",
-# "contextual:abda646e361ab6163db5254dd7e22bdce1770b9bfa0ebae81ac2e2c8bd1911e2"]]
+# "contextual:9f96b38a04392c4cb056238000c9c758da868ea0b0788c263a02b721182d8c89"]]
 #: src/main.qml:799
 msgid "Screen Capture"
 msgstr "Bildschirmaufnahme"
@@ -410,31 +411,31 @@ msgstr "Bildschirmaufnahme"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["07bf0d932dbf20e72e11017ad7c29a7fdf679c1f4c704944994dabda362e91b8",
-# "contextual:feb54f76e67a495bf8b395fa3046917beb5dd593f251ba015127ff5e6d3cd8df"]]
+# "contextual:b918b3455c6d1e74634f29fe47c50f48853cd791921b0641801b1bfda8949fab"]]
 #: src/modules/ScreenCapturePopup.qml:505
 msgid "Screen recording"
 msgstr "Bildschirmaufnahme"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["c396dbe097ed636a83db6bc0eb3e56584d377ffd6444bdc90a32ef7cd2175126",
-# "contextual:23686a8068bb6392495b93b674731d2aad69e8a3df499002ee3e0a91b7b3dd1b"]]
+# [["1354a158b009cbaf07e1a44fb83cd5cad4d47e7ea170a6d6e1882e797faecef8",
+# "contextual:63694d8e3b6c6f44f9779c07704493b65cd05ad1ca57caac2d6b0e950e54fe3a"]]
 #: src/modules/ScreenCapturePopup.qml:452
 msgid "Screenshots"
-msgstr "Schnappschüsse"
+msgstr "Schnittbilder"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5a1bcec377c9c385502a81c2ba59fc293aa9909f5900fcccfcfb242283caade1",
-# "contextual:252e15bc23f9a2d63a46712a1cef8aa71b4f4f0f6d9ec43b9187ef3a31db8480"]]
+# [["7fcceb4048dc81c9432a46f9ef7520d4af281df1599595354c358e9fa2e8e212",
+# "contextual:42f2410d9a0fb2cfd9adf091c45e20d1d4c77343e0eb1c71144899d169c82352"]]
 #: src/modules/ControlCenter.qml:1254
 msgid "Select Profile"
-msgstr "Herunterfahren"
+msgstr "Profil auswählen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["079bef4e232ff78a9c6def1c06f7a059cf4ddd087271bd03892d7463947fdf96",
-# "contextual:91b1779beea56d16ab84005ce4882d786915e97706cbf5ae4241be9fa3ec9609"]]
+# "contextual:ebad3cae7ac0357b024cd70322066b7c06b3b904cb9c15b954403a7ebf463852"]]
 #: src/modules/NotificationsBubble.qml:803
 #: src/modules/NotificationsCenter.qml:971
 #: src/modules/NotificationsCenter.qml:1062
@@ -444,73 +445,73 @@ msgstr "Senden"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e66f3aea318ad8b9314a69131e70da7ac3160b78fd1c22a9da904c8daf4a8f42",
-# "contextual:92796cebb24cf539b0ec1b49d5fa67bddedfce2747325d3a579f5301a20372d7"]]
+# "contextual:b079c6c1b7d9b6a2df5a2016ba3c9909c2a6151e0547412e07e4394555f8ce82"]]
 #: src/modules/NotificationsCenter.qml:1002
 msgid "Show More"
 msgstr "Mehr anzeigen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5db96a2a9332950f534d76f2f5bcca55dd81afcfd73be8781f94f132e553b51d",
-# "contextual:9c3288db13d28e3ee7178cb07eaa3c8400f02ba6381e16370c4f5a61ed4ce9bc"]]
+# [["5a1bcec377c9c385502a81c2ba59fc293aa9909f5900fcccfcfb242283caade1",
+# "contextual:9685048e797017eb174d1b40f8fc16083ca336b1d48754b099c03d2ffcd23cfc"]]
 #: src/modules/ControlCenter.qml:797
 msgid "Shutdown"
-msgstr "Nicht verfügbar"
+msgstr "Herunterfahren"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["41194defc9d1e778c62d5d4da460916a106c35318f69aa192bb1b20f4e7d3ae2",
-# "contextual:ff47d59cd3460df2458bded91ae3c5d3461c09c0e0751200cd5271336002b980"]]
+# "contextual:3bfb4b24be4a855e3e0e58772f614ebcc6897ecfa15c84b621720a0fcab5ef51"]]
 #: src/main.cpp:192
 msgid "Status bar for Nitrux built with MauiKit."
 msgstr "Statusleiste für Nitrux, entwickelt mit MauiKit."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d89f0fdbe9c714c808cf1273b774b1aa842b57b437aa54e812043d4ca84b112b",
-# "contextual:d9b4571230be7336881aabdb2edcec33b8f311dcb886f0f8c64ab9862668f956"]]
+# [["7839c559c5a66cbf62773f3f6af3ac50cadedae414856e70af1cd7ba8f668a2c",
+# "contextual:d747de1e9ffcc1d457eab905522de2e3ddd6d17e224c4a83f42eb4d97b234898"]]
 #: src/modules/NotificationsBubble.qml:796
 #: src/modules/NotificationsCenter.qml:957
 #: src/modules/NotificationsCenter.qml:1048
 msgid "Type a reply…"
-msgstr "Geben Sie eine Antwort ein..."
+msgstr "Antworten Sie..."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0d013a87622834a68f762c725964cd59c45311cbaf1ef57180f716540460bc6b",
-# "contextual:ade6097930e416bf1153fa35e5576fb830ca423d43b43990dad4c54e6492299b"]]
+# "contextual:6d1eb5e50a7f7c80c81143099618443aaaea18f40a7c8235f82588843c5adf8a"]]
 #: src/modules/CalendarPopup.qml:71
 msgid "UV index"
 msgstr "UV-Index"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f0ce94502ed90ac3253eeb12f85f320eeb87b7c2d2be0a1a56f540b5603ead1b",
-# "contextual:96374de4bc1088d13d2860478520b53c6b8f5523a3e94b24ff47c4d9916c7bac"]]
+# [["5db96a2a9332950f534d76f2f5bcca55dd81afcfd73be8781f94f132e553b51d",
+# "contextual:2125511ee61bc8475cb5d814c088c89fc7cdffaca7e3a85150e87d134eee5b0d"]]
 #: src/modules/ControlCenter.qml:1053
 msgid "Unavailable"
-msgstr "Aus"
+msgstr "Nicht verfügbar"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["dff6e765deda373f9d25d103daeb5ece7dfd74c572685a1efc0559bc65d2e486",
-# "contextual:b7bf80f04c681692dcd8292149af5f4db3940c02c8763527caa5c222fb248c50"]]
+# [["c68812fe994274aa875f2e9076975351fc031375da5cd7c42e0bb50c5b0c70ff",
+# "contextual:5e3498f7d52c0f98e76df92327b4a7d249aeee85bc1a664d532fb91ff538dcfc"]]
 #: src/modules/CalendarPopup.qml:839
 msgid "Untitled event"
-msgstr "Unbenannte Veranstaltung"
+msgstr "Unbenanntes Ereignis"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e1783775985f3e56007843bf574b11923ac956827e0185b43d7471063b329a8f",
-# "contextual:ade1a49387a8f5a7c91ff68b6e2734fd9386cf7dcde207694ddc4327968b543f"]]
+# [["7db4919c25c086906d4c68d3bbc2c2ece6cdb1a5c0ab6e858b437f030ad10630",
+# "contextual:947fe1fa5dff14af86fee1156c92d1dcaeb7e260690cf3fd089227ab796c2606"]]
 #: src/modules/WindowTitle.qml:132
 msgid "Untitled window"
-msgstr "Unbenanntes Fenster"
+msgstr "Unbenannte Fenster"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["de956947095b0d2d6b37423c6783a06048aae630100ef9de7c35d353722cd08f",
-# "contextual:4ca302cbcc9b23b9cb821554a3db321bb62510b34c7b36f6430ba89362ba9a00"]]
+# "contextual:a44f108453c9687b8f7fea48e9a29981e7a18fe11f8884f1cb26c543d2ae6285"]]
 #: src/modules/ControlCenter.qml:1743
 msgid "VRAM"
 msgstr "VRAM"
@@ -518,55 +519,55 @@ msgstr "VRAM"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["355ddc04188571255a6a4b4904d4a186349a18d45dcea1645db6836bfda8667a",
-# "contextual:624cf7ac0c43d58c2fd3311c6853b80f0ec4d74d1b441a3d88350765be6db4f1"]]
+# "contextual:2dfd86b0f4595a2ee859f29ccd4c4e5d3a167aa58e400237182b8e7168c49de0"]]
 #: src/main.cpp:190 src/main.qml:54
 msgid "Valenz"
 msgstr "Valenz"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a792b39d67fea89a7ccfea41b8c717ad6ff39cf1575e34eb5f5a6ee4406e001b",
-# "contextual:57accc1279397b22d528851351333919f22d40081fff54789fc1872c00b02161"]]
+# [["643fdfe23cc1ef44486ddf9dc73321227ad61f3bb0dbc7d657f46baa90e06659",
+# "contextual:2bf945b2a48fc07159b1ca842c778c4583a738c42f854d36b705887997805ca4"]]
 #: src/main.qml:829
 msgid "Valenz Calendar"
-msgstr "Valenz Kalender"
+msgstr "Valenz-Kalender"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["938d91ef7a61ac713df6a0712c72adf15f004a021426615b15b63b514614ac44",
-# "contextual:e3eb90cf8ee001211c43a564a6c160b432a2db8087177a1dcd3c0d1c2c9f3eb6"]]
+# [["5167fe0590ab1fac5dae2ad525dbb5ea33d70a8a1e0ac77aa15c1fee5badba60",
+# "contextual:1c24dcc690d70a4096a5fc4a93a68561f02a6bc97e44a77d2f420676f8bffc85"]]
 #: src/main.qml:612
 msgid "Valenz Control Center"
-msgstr "Valenz Kontrollzentrum"
+msgstr "Valenz-Bedienzentrum"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ed9f38d16fc1480142a92adda090063ddceeb43fb576a10ee8b3230673e07158",
-# "contextual:d1349685d32005c4f08e7ac443477d85b7c6bd09da15c4ef9f9458a9732f171d"]]
+# [["7a7b5a5243115244c87429193096747be46cb9affdb6ef990010b07cfe498c40",
+# "contextual:f3ebefe73a376eefc13f4a7b79ca8e975a278e7a475c0cf4328d188789ee3fab"]]
 #: src/main.qml:811
 msgid "Valenz MPRIS Controls"
-msgstr "Valenz MPRIS Steuerung"
+msgstr "Valenz-MPRIS-Steuerungen"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["10df5f541da7ec0b5600ac03d75610ccfc9dceb664210175269ff53156712c30",
-# "contextual:cd702da52786a8af957733a0c8e977f50cbb6c720fc87381ca162bfd25eb82eb"]]
+# [["9d93ae05969191ed736325d332a72d7451431c2d388afa70bcc6078a7ca502b8",
+# "contextual:c28ddeba94b2fbdc828557bf0942e96d7b97bee790da402dc4a5f1017f0fe1fa"]]
 #: src/modules/ControlCenter.qml:226
 msgid "WiFi"
-msgstr "WiFi"
+msgstr "WLAN"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2b22afe6decd90e50e4b2b7ac8e33eeb2d33c13d4f50f18f65b6905b50ec5f2f",
-# "contextual:f40a3660707bbe99a1687e90e5e0bc971e6507b9875dc36427cf19ffaa7a882c"]]
+# [["2ebc23752fbdc96fea17d208f17ab9d3b81da086a84460591a87540000f4a22e",
+# "contextual:9fcbbe4dc83c01aff3b5a08f8014e73cb4581d6e39f2691fa9f208c2f8927e73"]]
 #: src/modules/ControlCenter.qml:241
 msgid "WiFi On - Wired Connected"
-msgstr "WiFi Eingeschaltet – Kabelverbindung"
+msgstr "WiFi eingeschaltet – Kabelverbindung"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d151346fe7eea3c6a0865199579ca6017487dbf981d59cdd1fcadadb03518dc8",
-# "contextual:ade6097930e416bf1153fa35e5576fb830ca423d43b43990dad4c54e6492299b"]]
+# "contextual:6d1eb5e50a7f7c80c81143099618443aaaea18f40a7c8235f82588843c5adf8a"]]
 #: src/modules/CalendarPopup.qml:71
 msgid "Wind"
 msgstr "Wind"
@@ -574,23 +575,76 @@ msgstr "Wind"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["905ca4d4094fde79a22bfb08f29e50bc670bc39cd873bceec238d158178228be",
-# "contextual:83f74b6831ec465d4b44c7cd51e042f4d1c3a56ccc821bb547416f0dfbbd674a"]]
+# "contextual:9653baefdd287ec444cec961f7d30620fb1a71e6ff25e49d0e0d36cbdaf272e8"]]
 #: src/modules/WorkspaceMovePopup.qml:387
 msgid "Workspace %1"
 msgstr "Arbeitsbereich %1"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a6fa5246774fb924f0d20fd2e09986c226da3425b2da4f60b8488ccb0c398921",
-# "contextual:b0142d29f65e7cb67fc1665cd49614c7e558e37b48930a9f234202ab777d076f"]]
+# [["0b05bd2a1d8e9a7b17b57a4f7837e357082c80c23101bc7b27c28489fad97e85",
+# "contextual:2f3e5abe64e1d9561e8e54891ccb573e29d0fd18f6b6725ba612962e792eb8bb"]]
 #: src/modules/NotificationsCenter.qml:602
 msgid "You are all caught up."
-msgstr "Sie sind auf dem neuesten Stand."
+msgstr "Sie haben alle aktuellen Benachrichtigungen erhalten."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["6f19e8718bfb9d95749ffee652fb5c734e86be990c0cf4051f88de355c329d11",
-# "contextual:48b4b3d17cbcee6dc5322f961a204e4099460b831308ba806a5af02a9feb27eb"]]
+# [["704fc0e991ddca39eef722ee0f9d1e6b3e09104e57aa6f23f4d45deb257342df",
+# "contextual:333c025fa2a9ea5773e500467a188b97d1932c39ae9148a582b6441af640c20e"]]
 #: src/main.cpp:194
 msgid "© %1 Made by Nitrux | Built with MauiKit"
-msgstr "© %1 Hergestellt von Nitrux | Entwickelt mit MauiKit."
+msgstr "© %1 Entwickelt von Nitrux | Erbaut mit MauiKit"
+
+msgid "Mexico City"
+msgstr "Mexiko-Stadt"
+
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgid "Clear"
+msgstr "Klar"
+
+msgid "Mainly clear"
+msgstr "Überwiegend klar"
+
+msgid "Partly cloudy"
+msgstr "Teilweise bewölkt"
+
+msgid "Overcast"
+msgstr "Bedeckt"
+
+msgid "Fog"
+msgstr "Nebel"
+
+msgid "Drizzle"
+msgstr "Nieselregen"
+
+msgid "Freezing drizzle"
+msgstr "Gefrierender Nieselregen"
+
+msgid "Rain"
+msgstr "Regen"
+
+msgid "Freezing rain"
+msgstr "Gefrierender Regen"
+
+msgid "Snow"
+msgstr "Schnee"
+
+msgid "Rain showers"
+msgstr "Regenschauer"
+
+msgid "Snow showers"
+msgstr "Schneeschauer"
+
+msgid "Thunderstorm"
+msgstr "Gewitter"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "%1 event"
+msgid_plural "%1 events"
+msgstr[0] "%1 Ereignis"
+msgstr[1] "%1 Ereignisse"

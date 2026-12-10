@@ -163,7 +163,7 @@ Window
             const dayOffset = ((firstDay - 1) + i) % 7
             const dayDate = new Date(mondayBaseDate)
             dayDate.setDate(mondayBaseDate.getDate() + dayOffset)
-            labels.push(Qt.formatDate(dayDate, "ddd").toLowerCase())
+            labels.push(dayDate.toLocaleDateString(locale, "ddd").toLowerCase())
         }
 
         return labels
@@ -297,13 +297,34 @@ Window
         }
     }
 
+    function _localizedWeatherCondition(label)
+    {
+        switch (String(label || ""))
+        {
+        case "Clear": return i18n("Clear")
+        case "Mainly clear": return i18n("Mainly clear")
+        case "Partly cloudy": return i18n("Partly cloudy")
+        case "Overcast": return i18n("Overcast")
+        case "Fog": return i18n("Fog")
+        case "Drizzle": return i18n("Drizzle")
+        case "Freezing drizzle": return i18n("Freezing drizzle")
+        case "Rain": return i18n("Rain")
+        case "Freezing rain": return i18n("Freezing rain")
+        case "Snow": return i18n("Snow")
+        case "Rain showers": return i18n("Rain showers")
+        case "Snow showers": return i18n("Snow showers")
+        case "Thunderstorm": return i18n("Thunderstorm")
+        default: return label
+        }
+    }
+
     function _weatherDayLabel(dateText)
     {
         const dateValue = new Date(String(dateText || "") + "T12:00:00")
         if (!isFinite(dateValue.getTime()))
             return ""
 
-        return Qt.formatDate(dateValue, "ddd")
+        return dateValue.toLocaleDateString(Qt.locale(), "ddd")
     }
 
     function toggleFromAnchor()
@@ -717,7 +738,7 @@ Window
                                 Layout.fillWidth: true
                                 horizontalAlignment: Text.AlignHCenter
                                 font.weight: Font.DemiBold
-                                text: Qt.formatDate(new Date(calendarPopup.displayYear, calendarPopup.displayMonth, 1), "MMMM yyyy")
+                                text: i18n("%1 %2", Qt.locale().monthName(calendarPopup.displayMonth, Locale.LongFormat), String(calendarPopup.displayYear))
                             }
 
                             ToolButton
@@ -791,7 +812,7 @@ Window
 
                                 Label
                                 {
-                                    text: Qt.formatDate(calendarPopup.selectedDate, "ddd, MMM d")
+                                    text: calendarPopup.selectedDate.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
                                     color: Qt.alpha(Maui.Theme.textColor, 0.72)
                                 }
                             }
@@ -804,7 +825,7 @@ Window
                             Label
                             {
                                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                                text: String(calendarPopup._eventsCount) + (calendarPopup._eventsCount === 1 ? " event" : " events")
+                                text: i18np("%1 event", "%1 events", calendarPopup._eventsCount).arg(calendarPopup._eventsCount)
                                 color: Qt.alpha(Maui.Theme.textColor, 0.72)
                             }
                         }
@@ -962,6 +983,16 @@ Window
                         Layout.fillWidth: true
                         spacing: Maui.Style.space.small
 
+                        Label
+                        {
+                            Layout.fillWidth: true
+                            text: calendarPopup.bridge && calendarPopup.bridge.weatherLocationName.length > 0
+                                  ? i18n(calendarPopup.bridge.weatherLocationName) : ""
+                            visible: text.length > 0
+                            color: Qt.alpha(Maui.Theme.textColor, 0.78)
+                            wrapMode: Text.WordWrap
+                        }
+
                         RowLayout
                         {
                             Layout.fillWidth: true
@@ -982,6 +1013,7 @@ Window
 
                             RowLayout
                             {
+                                Layout.fillWidth: true
                                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                                 spacing: Maui.Style.space.small
 
@@ -995,11 +1027,13 @@ Window
 
                                 Label
                                 {
-                                    text: calendarPopup.bridge ? calendarPopup.bridge.weatherConditionLabel : ""
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 0
+                                    text: calendarPopup.bridge ? calendarPopup._localizedWeatherCondition(calendarPopup.bridge.weatherConditionLabel) : ""
                                     horizontalAlignment: Text.AlignRight
                                     color: Qt.alpha(Maui.Theme.textColor, 0.82)
                                     font.pointSize: Math.max(17, calendarPopup._baseUnit * 0.8)
-                                    elide: Text.ElideRight
+                                    wrapMode: Text.WordWrap
                                 }
                             }
                         }

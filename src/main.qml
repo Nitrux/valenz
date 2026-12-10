@@ -514,7 +514,14 @@ Window
     readonly property string weatherLocationName: root.cleanText(valenzBridge ? valenzBridge.weatherLocationName : "")
     readonly property string clockText: Qt.formatTime(nowDateTime, "hh:mm")
     readonly property string clockPeriodText: Qt.formatTime(nowDateTime, "AP")
-    readonly property string dateText: Qt.formatDate(nowDateTime, "ddd • MMM d")
+    readonly property string dateText:
+    {
+        const locale = Qt.locale()
+        const weekday = locale.dayName(nowDateTime.getDay(), Locale.ShortFormat)
+        const month = locale.monthName(nowDateTime.getMonth(), Locale.ShortFormat)
+        return weekday.charAt(0).toUpperCase() + weekday.slice(1) + " • "
+                + month.charAt(0).toUpperCase() + month.slice(1) + " " + nowDateTime.getDate()
+    }
     readonly property bool mprisModuleVisible: valenzBridge ? (valenzBridge.mprisAlwaysVisible || valenzBridge.mprisVisible) : true
     readonly property string controlCenterVolumePercentageText: root.cleanText(valenzBridge ? valenzBridge.controlCenterVolumePercentage : "")
     readonly property bool controlCenterBatteryCharging: valenzBridge ? valenzBridge.controlCenterBatteryCharging : false

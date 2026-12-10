@@ -308,3 +308,56 @@ msgstr ""
 #: src/main.cpp:194
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr ""
+
+msgid "Mexico City"
+msgstr ""
+
+msgid "%1 %2"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Mainly clear"
+msgstr ""
+
+msgid "Partly cloudy"
+msgstr ""
+
+msgid "Overcast"
+msgstr ""
+
+msgid "Fog"
+msgstr ""
+
+msgid "Drizzle"
+msgstr ""
+
+msgid "Freezing drizzle"
+msgstr ""
+
+msgid "Rain"
+msgstr ""
+
+msgid "Freezing rain"
+msgstr ""
+
+msgid "Snow"
+msgstr ""
+
+msgid "Rain showers"
+msgstr ""
+
+msgid "Snow showers"
+msgstr ""
+
+msgid "Thunderstorm"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "%1 event"
+msgid_plural "%1 events"
+msgstr[0] ""
+msgstr[1] ""
