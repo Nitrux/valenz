@@ -983,14 +983,56 @@ Window
                         Layout.fillWidth: true
                         spacing: Maui.Style.space.small
 
-                        Label
+                        RowLayout
                         {
                             Layout.fillWidth: true
-                            text: calendarPopup.bridge && calendarPopup.bridge.weatherLocationName.length > 0
-                                  ? i18n(calendarPopup.bridge.weatherLocationName) : ""
-                            visible: text.length > 0
-                            color: Qt.alpha(Maui.Theme.textColor, 0.78)
-                            wrapMode: Text.WordWrap
+                            Layout.leftMargin: Maui.Style.space.medium
+                            Layout.rightMargin: Maui.Style.space.medium * 1.5
+                            spacing: Maui.Style.space.small
+                            visible: calendarPopup.bridge && calendarPopup.bridge.weatherLocationName.length > 0
+
+                            Canvas
+                            {
+                                Layout.alignment: Qt.AlignVCenter
+                                Layout.preferredWidth: Maui.Style.iconSizes.small
+                                Layout.preferredHeight: Maui.Style.iconSizes.small
+                                property color iconColor: Maui.Theme.textColor
+                                Component.onCompleted: requestPaint()
+                                onIconColorChanged: requestPaint()
+                                onWidthChanged: requestPaint()
+                                onHeightChanged: requestPaint()
+                                onPaint:
+                                {
+                                    const context = getContext("2d")
+                                    context.clearRect(0, 0, width, height)
+                                    context.strokeStyle = iconColor
+                                    context.lineWidth = Math.min(width, height) * 0.08
+                                    context.lineJoin = "round"
+                                    context.lineCap = "round"
+                                    context.beginPath()
+                                    context.moveTo(width * 0.5, height * 0.94)
+                                    context.bezierCurveTo(width * 0.37, height * 0.75, width * 0.18, height * 0.55, width * 0.18, height * 0.36)
+                                    context.arc(width * 0.5, height * 0.36, width * 0.32, Math.PI, 0, false)
+                                    context.bezierCurveTo(width * 0.82, height * 0.55, width * 0.63, height * 0.75, width * 0.5, height * 0.94)
+                                    context.stroke()
+                                    context.beginPath()
+                                    context.arc(width * 0.5, height * 0.36, width * 0.1, 0, Math.PI * 2)
+                                    context.stroke()
+                                }
+                            }
+
+                            Label
+                            {
+                                Layout.alignment: Qt.AlignVCenter
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                text: calendarPopup.bridge && calendarPopup.bridge.weatherLocationName.length > 0
+                                      ? i18n(calendarPopup.bridge.weatherLocationName) : ""
+                                visible: text.length > 0
+                                color: Maui.Theme.textColor
+                                font.pointSize: Math.max(17, calendarPopup._baseUnit * 0.8)
+                                wrapMode: Text.WordWrap
+                            }
                         }
 
                         RowLayout

@@ -87,15 +87,17 @@ ToolButton
         RowLayout
         {
             id: _weatherValueRow
+            Layout.minimumWidth: implicitWidth
             Layout.fillWidth: true
             Layout.row: 0
             Layout.column: 1
             Layout.alignment: Qt.AlignVCenter
-            spacing: Maui.Style.space.tiny / 2
+            spacing: Maui.Style.space.small
 
             Label
             {
                 Layout.alignment: Qt.AlignVCenter
+                Layout.minimumWidth: implicitWidth
                 Layout.fillWidth: true
                 text: weatherClock.weatherTemperature
                 color: weatherClock.icon.color
@@ -106,8 +108,10 @@ ToolButton
             Label
             {
                 Layout.alignment: Qt.AlignVCenter
+                Layout.minimumWidth: implicitWidth
                 Layout.fillWidth: true
-                text: weatherClock.weatherTemperatureTrend > 0 ? "↑" : weatherClock.weatherTemperatureTrend < 0 ? "↓" : ""
+                text: weatherClock.weatherTemperatureTrend > 0 ? "↑" : weatherClock.weatherTemperatureTrend < 0 ? "↓" : "↔"
+                font.pointSize: Maui.Style.fontSizes.big
                 horizontalAlignment: Text.AlignHCenter
                 color: weatherClock.weatherTemperatureTrend > 0
                        ? Qt.rgba(Maui.Theme.highlightColor.r, Maui.Theme.highlightColor.g, Maui.Theme.highlightColor.b, 1)
