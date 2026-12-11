@@ -18,6 +18,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: TolkTolk\n"
 
+#: src/modules/CalendarPopup.qml:741
+msgid "%1 %2"
+msgstr "%1 %2"
+
+#: src/modules/CalendarPopup.qml:828
+msgid "%1 event"
+msgid_plural "%1 events"
+msgstr[0] "%1 evento"
+msgstr[1] "%1 eventi"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["7cefc37e6866273242e4359d6346f4ac7d04de5891bfd63c813c451c7d5b8285",
@@ -37,9 +47,9 @@ msgstr "1 notifica"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["68606946102f8a7b4ed171e0fd25f65b0aca14c50d3c3519f83d95b614209244",
-# "contextual:e01a9a7b99187195a61c658a466408fa7e503307bd526dedb3148001f074ebb0"]]
+# "contextual:e513702520fe7d7ed42eb7ebbaf683242c8c37c12ddc5c9c20cd715e477ebb9b"]]
 #: src/modules/CalendarPopup.qml:60 src/modules/CalendarPopup.qml:64
-#: src/modules/CalendarPopup.qml:840
+#: src/modules/CalendarPopup.qml:861
 msgid "All day"
 msgstr "Tutto il giorno"
 
@@ -116,6 +126,10 @@ msgstr "Cattura della finestra"
 msgid "Capture your screen as an image."
 msgstr "Cattura lo schermo come immagine."
 
+#: src/modules/CalendarPopup.qml:304
+msgid "Clear"
+msgstr "Sereno"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ff5f45478751226da8221fb64df044c908e2c0097d8efc9882ecfdde0ac0d0db",
@@ -172,11 +186,15 @@ msgstr "Disco"
 msgid "Do Not Disturb"
 msgstr "Non disturbare"
 
+#: src/modules/CalendarPopup.qml:309
+msgid "Drizzle"
+msgstr "Pioviggine"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4ee1a4bd1bc1828f4c50123a80771663d16b9535f33046bd71b63df13e4bd281",
-# "contextual:fb4bd615f0b6d11afe98050576a400278a2546398679b1111cfe633f73c4be3d"]]
-#: src/modules/CalendarPopup.qml:788
+# "contextual:bb56d41cd85883f97f926f4499f865eaae4a26a2862ef460a865389a1e069c1f"]]
+#: src/modules/CalendarPopup.qml:809
 msgid "Events"
 msgstr "Eventi"
 
@@ -187,6 +205,18 @@ msgstr "Eventi"
 #: src/modules/CalendarPopup.qml:71
 msgid "Feels like"
 msgstr "Come si sente"
+
+#: src/modules/CalendarPopup.qml:308
+msgid "Fog"
+msgstr "Nebbia"
+
+#: src/modules/CalendarPopup.qml:310
+msgid "Freezing drizzle"
+msgstr "Pioviggine gelata"
+
+#: src/modules/CalendarPopup.qml:312
+msgid "Freezing rain"
+msgstr "Pioggia gelata"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -212,6 +242,10 @@ msgstr "Nascondi"
 msgid "Humidity"
 msgstr "Umidità"
 
+#: src/modules/CalendarPopup.qml:305
+msgid "Mainly clear"
+msgstr "Prevalentemente sereno"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["8ca8159fccdd37736ccb61ab4465e319299b09e083c0933866033ae6d10b17c5",
@@ -225,7 +259,6 @@ msgstr "Muoversi in un ambiente di lavoro"
 # [["e2f79e5b60330bba4c289962231b6ba2957d0b14e7deb3110417003c79dea635",
 # "contextual:af26d5f7b5e3f94b2f5dc7ee8139b9805d253ffc77f87c64ba17fcc685f310f0"]]
 #: src/modules/ControlCenter.qml:309
-#, fuzzy
 msgid "N/A"
 msgstr "N/A"
 
@@ -248,8 +281,8 @@ msgstr "Luce Notturna"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2155eab7309560f45df1de1e7b144559dbb7906b4a6c6165f52442565ffdf443",
-# "contextual:d0239cd74e287cf5f67e5c60dcc01c0b6aef2f70407be10b2dd2a88af68c7ac7"]]
-#: src/modules/CalendarPopup.qml:821
+# "contextual:7941fab94a6cdf7d120ebfc9adc926fa8fa6bee63eeb63f3c41b5206971f5a79"]]
+#: src/modules/CalendarPopup.qml:842
 msgid "No events scheduled for this day."
 msgstr "Non sono previsti eventi per oggi."
 
@@ -322,11 +355,19 @@ msgstr "Acceso"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e20e82e0991622557f5661dd9dfca2d61aacdbd484799fb7303752edf1741f89",
-# "contextual:874c99f1f0dd78e960ff614233f6b35927c0ac440c18bea1bf03755e1a6e376d"]]
-#: src/modules/CalendarPopup.qml:904
+# [["6edddea690034b7fb557b40534fe2e5103346027082b28897a4ca72e4637e231",
+# "contextual:b963448e2019c1c423fa321b75c2502c88fb065518483bb47c9ce0ae1536332d"]]
+#: src/modules/CalendarPopup.qml:925
 msgid "Open Agenda"
-msgstr "Apri Agendae"
+msgstr "Apri Agendario"
+
+#: src/modules/CalendarPopup.qml:307
+msgid "Overcast"
+msgstr "Coperto"
+
+#: src/modules/CalendarPopup.qml:306
+msgid "Partly cloudy"
+msgstr "Parzialmente nuvoloso"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -359,6 +400,14 @@ msgstr "Risparmio energetico"
 #: src/modules/ControlCenter.qml:1773
 msgid "RAM"
 msgstr "RAM"
+
+#: src/modules/CalendarPopup.qml:311
+msgid "Rain"
+msgstr "Pioggia"
+
+#: src/modules/CalendarPopup.qml:314
+msgid "Rain showers"
+msgstr "Rovesci"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -403,8 +452,8 @@ msgstr "Registra lo schermo come video."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a65055b03fa2dbc5aad3061be04dd66e249b1d45dbe0dd8c9764fe440a2b2736",
-# "contextual:c7a64e16b01f251c8665ca2a1740094fa1469bb86f7e0d38c7a6c260d1604bab"]]
-#: src/main.qml:799
+# "contextual:538f52535e15cb6e478a0b82aee820e89ca82793924aeaaa1282b292c048c826"]]
+#: src/main.qml:806
 msgid "Screen Capture"
 msgstr "Cattura dello schermo"
 
@@ -458,6 +507,14 @@ msgstr "Mostra di più"
 msgid "Shutdown"
 msgstr "Spegni"
 
+#: src/modules/CalendarPopup.qml:313
+msgid "Snow"
+msgstr "Neve"
+
+#: src/modules/CalendarPopup.qml:315
+msgid "Snow showers"
+msgstr "Rovesci di neve"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0342eb94545552cb85a97e979ac514c4a06b1bde2ac5730a15d628b925628c3c",
@@ -465,6 +522,10 @@ msgstr "Spegni"
 #: src/main.cpp:192
 msgid "Status bar for Nitrux built with MauiKit."
 msgstr "Barra di stato per Nitrux realizzata con MauiKit."
+
+#: src/modules/CalendarPopup.qml:316
+msgid "Thunderstorm"
+msgstr "Temporale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -495,8 +556,8 @@ msgstr "Non disponibile"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["db43c1cdd23fdab40df6673f8c0e5b97510486315d6a929ca02b74a746c0ed42",
-# "contextual:8b8ec594c9edda426099bdcc793734119ee241546e528280fe7ee8a43b4735e8"]]
-#: src/modules/CalendarPopup.qml:839
+# "contextual:266c59bf52622f5aa90fe34e82d4f56920c6adb038aba546f7930e10a675740d"]]
+#: src/modules/CalendarPopup.qml:860
 msgid "Untitled event"
 msgstr "Event senza titolo"
 
@@ -527,24 +588,24 @@ msgstr "Valenz"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e9256ae106b970a2348b1d5dd5a985c9b86edd513d21bdbefa98db076a2e62d0",
-# "contextual:84e7dc23ef1aa516224d047b1f0bd0e289838eba778afbd2dc96699d0e1bb716"]]
-#: src/main.qml:829
+# "contextual:7a2723557a9463db78963a5da942ecc066c68c247f0fdd071e0c59f556419cd5"]]
+#: src/main.qml:836
 msgid "Valenz Calendar"
 msgstr "Calendario Valenz"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["28274f5ed8fe70c061e006f81a5f59be93a3364888fde387ae72d21f2af7b14b",
-# "contextual:c730ec4b7e5e5ff6edcdd05c7db1723cda980a09efa194866166f8dda5292cb7"]]
-#: src/main.qml:612
+# "contextual:a31b46c89f013d8ce74d1fca462f5e1862e870495ea93d597b35fb15ea86d52e"]]
+#: src/main.qml:619
 msgid "Valenz Control Center"
 msgstr "Centro di controllo Valenz"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e07f64699fc93d067bac163d883c8e2ef186c8bd7360f1a21091ff2e10d603ed",
-# "contextual:5607b3623f78edfe47ca219745d5ca67e25322955eed21932f3943951bb9eca2"]]
-#: src/main.qml:811
+# "contextual:c354b334a45c46c11d0c4f911884ca3b366edbe9b0bb4b53a0a1f1cd14d55f5f"]]
+#: src/main.qml:818
 msgid "Valenz MPRIS Controls"
 msgstr "Controlli MPRIS di Valenz"
 
@@ -596,55 +657,8 @@ msgstr "Non ci sono notifiche da visualizzare."
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 Realizzato da Nitrux | Costruito con MauiKit"
 
-msgid "Mexico City"
-msgstr "Città del Messico"
+#~ msgid "Mexico City"
+#~ msgstr "Città del Messico"
 
-msgid "%1 %2"
-msgstr "%1 %2"
-
-msgid "Clear"
-msgstr "Sereno"
-
-msgid "Mainly clear"
-msgstr "Prevalentemente sereno"
-
-msgid "Partly cloudy"
-msgstr "Parzialmente nuvoloso"
-
-msgid "Overcast"
-msgstr "Coperto"
-
-msgid "Fog"
-msgstr "Nebbia"
-
-msgid "Drizzle"
-msgstr "Pioviggine"
-
-msgid "Freezing drizzle"
-msgstr "Pioviggine gelata"
-
-msgid "Rain"
-msgstr "Pioggia"
-
-msgid "Freezing rain"
-msgstr "Pioggia gelata"
-
-msgid "Snow"
-msgstr "Neve"
-
-msgid "Rain showers"
-msgstr "Rovesci"
-
-msgid "Snow showers"
-msgstr "Rovesci di neve"
-
-msgid "Thunderstorm"
-msgstr "Temporale"
-
-msgid "Unknown"
-msgstr "Sconosciuto"
-
-msgid "%1 event"
-msgid_plural "%1 events"
-msgstr[0] "%1 evento"
-msgstr[1] "%1 eventi"
+#~ msgid "Unknown"
+#~ msgstr "Sconosciuto"

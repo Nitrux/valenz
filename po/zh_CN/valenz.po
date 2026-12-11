@@ -18,6 +18,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: TolkTolk\n"
 
+#: src/modules/CalendarPopup.qml:741
+msgid "%1 %2"
+msgstr "%2年%1月"
+
+#: src/modules/CalendarPopup.qml:828
+msgid "%1 event"
+msgid_plural "%1 events"
+msgstr[0] "%1 个事件"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["08fa595d5f2147f8bc3fe1d0dafc3fc6df24a7a8ea5702d46e0ca41899673334",
@@ -37,9 +46,9 @@ msgstr "1条通知"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0b97c851e4a7738669ccb55fda702ea8744a8eacf6a9e07c691532ababd263d2",
-# "contextual:b175a353acab978e20a751976771bde479ab486657ee7f9de47a894dde112001"]]
+# "contextual:c75ed40250b10a1fa4dc8dd913bd661eaa70116629f104286db6f8f01fcf179a"]]
 #: src/modules/CalendarPopup.qml:60 src/modules/CalendarPopup.qml:64
-#: src/modules/CalendarPopup.qml:840
+#: src/modules/CalendarPopup.qml:861
 msgid "All day"
 msgstr "全天"
 
@@ -116,6 +125,10 @@ msgstr "捕获窗口"
 msgid "Capture your screen as an image."
 msgstr "将您的屏幕截图为图片。"
 
+#: src/modules/CalendarPopup.qml:304
+msgid "Clear"
+msgstr "晴朗"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["55f1033fab69984267136ea40166c5b9c59286af0d1de3ca8e98300816fd2337",
@@ -172,11 +185,15 @@ msgstr "磁盘"
 msgid "Do Not Disturb"
 msgstr "请勿打扰"
 
+#: src/modules/CalendarPopup.qml:309
+msgid "Drizzle"
+msgstr "毛毛雨"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9e9bead81498b8980af6092ce91f0161f6b1eea4d1836b3fdc1338e140b7a481",
-# "contextual:1175a2b174b4e1d6f1ebdbb0ea8a0b6fabf4ead2d50c5478248d1a0e33f8297a"]]
-#: src/modules/CalendarPopup.qml:788
+# "contextual:84daf99c0d690de4b1ed248efed34d7052385921c238d25a6c9200687a328786"]]
+#: src/modules/CalendarPopup.qml:809
 msgid "Events"
 msgstr "活动"
 
@@ -187,6 +204,18 @@ msgstr "活动"
 #: src/modules/CalendarPopup.qml:71
 msgid "Feels like"
 msgstr "体感温度"
+
+#: src/modules/CalendarPopup.qml:308
+msgid "Fog"
+msgstr "雾"
+
+#: src/modules/CalendarPopup.qml:310
+msgid "Freezing drizzle"
+msgstr "冻毛毛雨"
+
+#: src/modules/CalendarPopup.qml:312
+msgid "Freezing rain"
+msgstr "冻雨"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -212,6 +241,10 @@ msgstr "隐藏"
 msgid "Humidity"
 msgstr "湿度"
 
+#: src/modules/CalendarPopup.qml:305
+msgid "Mainly clear"
+msgstr "大部晴朗"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5c427c6e1e1264844e9306637df3b9198836b051671e97bd9b10c9ec24fae429",
@@ -225,7 +258,6 @@ msgstr "移动到工作区"
 # [["e2f79e5b60330bba4c289962231b6ba2957d0b14e7deb3110417003c79dea635",
 # "contextual:4f484f967ff2e5c9d04eddab23844dcdee4ac52acc71c5f39135b700eab80dec"]]
 #: src/modules/ControlCenter.qml:309
-#, fuzzy
 msgid "N/A"
 msgstr "N/A"
 
@@ -248,8 +280,8 @@ msgstr "夜间模式"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a279de84802d8acfb36659f3e9bed5ae979b425b19abf776b91f3b7b85d58e67",
-# "contextual:7ce0fd3f7da42ef200e3cb42b10539fb58f2590835d1919312ecc8429177e254"]]
-#: src/modules/CalendarPopup.qml:821
+# "contextual:a0012b8b1819f31a41e71c04a2ffd3cb6801c21d6c682c68510bc0064d2a70c6"]]
+#: src/modules/CalendarPopup.qml:842
 msgid "No events scheduled for this day."
 msgstr "今天没有安排任何活动。"
 
@@ -323,10 +355,18 @@ msgstr "开启"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2a429a24ee581678c37e47eccb89b402004a1a644f6914f23ec65e7abab1f405",
-# "contextual:820147dd46b0d74bb81f2f1272794499002a74924382ea147a6c979d556f22f3"]]
-#: src/modules/CalendarPopup.qml:904
+# "contextual:15761ee5611830ab3b721dc32243ecee59456c39aa277cabb87fe63632d374e0"]]
+#: src/modules/CalendarPopup.qml:925
 msgid "Open Agenda"
 msgstr "打开日程"
+
+#: src/modules/CalendarPopup.qml:307
+msgid "Overcast"
+msgstr "阴天"
+
+#: src/modules/CalendarPopup.qml:306
+msgid "Partly cloudy"
+msgstr "局部多云"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -359,6 +399,14 @@ msgstr "节能模式"
 #: src/modules/ControlCenter.qml:1773
 msgid "RAM"
 msgstr "内存"
+
+#: src/modules/CalendarPopup.qml:311
+msgid "Rain"
+msgstr "雨"
+
+#: src/modules/CalendarPopup.qml:314
+msgid "Rain showers"
+msgstr "阵雨"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -403,8 +451,8 @@ msgstr "将您的屏幕录制为视频。"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["8f67c0380c6de519017dd6e8e8b74a26b14f07914c96e0e239beacf30dcda8f8",
-# "contextual:357f9264fabe532f195e44f6d53c73c47f8731483953e32e7d46bf740dce0531"]]
-#: src/main.qml:799
+# "contextual:c737cf274b3b4339946b1f2831ea8417cdd214487cf74a42c72b330ab6915444"]]
+#: src/main.qml:806
 msgid "Screen Capture"
 msgstr "屏幕截图"
 
@@ -458,6 +506,14 @@ msgstr "显示更多"
 msgid "Shutdown"
 msgstr "关闭"
 
+#: src/modules/CalendarPopup.qml:313
+msgid "Snow"
+msgstr "雪"
+
+#: src/modules/CalendarPopup.qml:315
+msgid "Snow showers"
+msgstr "阵雪"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5f8e7440f306215e0c47a1eefc2f8d5ce01d89c7a30b6cce8b5f700d5646a9cb",
@@ -465,6 +521,10 @@ msgstr "关闭"
 #: src/main.cpp:192
 msgid "Status bar for Nitrux built with MauiKit."
 msgstr "基于MauiKit为Nitrux打造的状态栏。"
+
+#: src/modules/CalendarPopup.qml:316
+msgid "Thunderstorm"
+msgstr "雷暴"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -495,8 +555,8 @@ msgstr "不可用"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4c02d62258e91bda6eb07c60a944d9e330a150ec17d16bb4d572a485556e54e0",
-# "contextual:a7c86603aa3b755ec8dede151a5e8dcb26efbfafebbe890029b24da27b33ba98"]]
-#: src/modules/CalendarPopup.qml:839
+# "contextual:bc8a7b0162169d4921b2ce7e93db338f277f9b85ee883ff299b012023c0cae22"]]
+#: src/modules/CalendarPopup.qml:860
 msgid "Untitled event"
 msgstr "未命名事件"
 
@@ -527,24 +587,24 @@ msgstr "Valenz"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["6fc4dd1c783a6d39b63e02ca2ddb3f25df8c3a5bce2e41e35d03bd3aaa164f85",
-# "contextual:cc85f2bba88c072f0a18a32ef8b0fa773dc55ec6ff907e1bb7fa552873c69fc4"]]
-#: src/main.qml:829
+# "contextual:e06423e996fbb368f8ce02161b9a5407ea77eb9c3e2b30a5ea3347824148cc48"]]
+#: src/main.qml:836
 msgid "Valenz Calendar"
 msgstr "Valenz日历"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f41f4a90ec85675df49a6ce28ef0a9e7cff300beb16773bd996d1303b2776cd9",
-# "contextual:8e22adf7f13f350119082c7f3c70761842b577838e0da250ce512d0e1d0ee68c"]]
-#: src/main.qml:612
+# "contextual:e6f739c6c94fe16fd9c4893ac67e4c81cb257260e0ab114587040a8d71d394d0"]]
+#: src/main.qml:619
 msgid "Valenz Control Center"
 msgstr "Valenz控制中心"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c8cf8d2f15734037203e9963791b061e42a3d2ec4a8124d67e8e43bef12df896",
-# "contextual:8075ff41e6f34d364e309f7d7a3e6128e9c6e577253096184aa22bcf9296b7a2"]]
-#: src/main.qml:811
+# "contextual:b2cff4aa1e1da656cebd880f32b663c2ff995b04c93e3c5a8b616ffb9e0f30a6"]]
+#: src/main.qml:818
 msgid "Valenz MPRIS Controls"
 msgstr "Valenz MPRIS控制"
 
@@ -596,54 +656,8 @@ msgstr "您所有的通知都已处理完毕。"
 msgid "© %1 Made by Nitrux | Built with MauiKit"
 msgstr "© %1 由 Nitrux 开发 | 使用 MauiKit 构建"
 
-msgid "Mexico City"
-msgstr "墨西哥城"
+#~ msgid "Mexico City"
+#~ msgstr "墨西哥城"
 
-msgid "%1 %2"
-msgstr "%2年%1月"
-
-msgid "Clear"
-msgstr "晴朗"
-
-msgid "Mainly clear"
-msgstr "大部晴朗"
-
-msgid "Partly cloudy"
-msgstr "局部多云"
-
-msgid "Overcast"
-msgstr "阴天"
-
-msgid "Fog"
-msgstr "雾"
-
-msgid "Drizzle"
-msgstr "毛毛雨"
-
-msgid "Freezing drizzle"
-msgstr "冻毛毛雨"
-
-msgid "Rain"
-msgstr "雨"
-
-msgid "Freezing rain"
-msgstr "冻雨"
-
-msgid "Snow"
-msgstr "雪"
-
-msgid "Rain showers"
-msgstr "阵雨"
-
-msgid "Snow showers"
-msgstr "阵雪"
-
-msgid "Thunderstorm"
-msgstr "雷暴"
-
-msgid "Unknown"
-msgstr "未知"
-
-msgid "%1 event"
-msgid_plural "%1 events"
-msgstr[0] "%1 个事件"
+#~ msgid "Unknown"
+#~ msgstr "未知"
