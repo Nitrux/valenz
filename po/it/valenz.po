@@ -198,13 +198,10 @@ msgstr "Pioviggine"
 msgid "Events"
 msgstr "Eventi"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["e24c4411cecb65f3ab747fed5091deb63b9307c2ad1fe6fe8b0d15d1d45ad261",
-# "contextual:f8458916843b524aee3d53ac029ad68c8c1d65e78726ddd5b6b25b84583d5680"]]
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
-msgstr "Come si sente"
+msgstr "Temperatura percepita"
 
 #: src/modules/CalendarPopup.qml:308
 msgid "Fog"

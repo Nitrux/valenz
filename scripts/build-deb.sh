@@ -31,6 +31,8 @@ cmake -S "$source_dir" -B "$cmake_dir" "${cmake_args[@]}"
 cmake --build "$cmake_dir" --parallel "$(nproc)"
 DESTDIR="$stage_dir" cmake --install "$cmake_dir"
 
+icu_package="libicu$(pkg-config --modversion icu-i18n | cut -d. -f1)"
+
 mkdir -p "$stage_dir/DEBIAN"
 cat > "$stage_dir/DEBIAN/control" <<CONTROL
 Package: valenz
@@ -40,7 +42,7 @@ Priority: optional
 Architecture: ${TARGET_ARCH}
 Maintainer: uri_herrera@nxos.org
 Provides: valenz
-Depends: libkf6configcore6,libkf6coreaddons6,libkf6i18n6,libqt6core6t64,libqt6dbus6,libqt6gui6,libqt6network6,libqt6qml6,libqt6quick6,libqt6quickcontrols2-6,fonts-nitrux-desktop,hyprland,layer-shell-qt,v4l-utils,libkf6bluezqt6,libkf6colorscheme6,libqt6svg6,mauikit (>= 4.0.5),mauikit-calendar (>= 4.0.5),mauikit-system (>= 4.0.5),qml6-module-org-kde-bluezqt,qml6-module-qtquick,qml6-module-qtquick-controls,qml6-module-qtquick-layouts,qml6-module-qtquick-effects,qml6-module-qtquick-window,toma
+Depends: ${icu_package},libkf6configcore6,libkf6coreaddons6,libkf6i18n6,libqt6core6t64,libqt6dbus6,libqt6gui6,libqt6network6,libqt6qml6,libqt6quick6,libqt6quickcontrols2-6,fonts-nitrux-desktop,hyprland,layer-shell-qt,v4l-utils,libkf6bluezqt6,libkf6colorscheme6,libqt6svg6,mauikit (>= 4.0.5),mauikit-calendar (>= 4.0.5),mauikit-system (>= 4.0.5),qml6-module-org-kde-bluezqt,qml6-module-qtquick,qml6-module-qtquick-controls,qml6-module-qtquick-layouts,qml6-module-qtquick-effects,qml6-module-qtquick-window,toma
 Description: valenz
  valenz
 CONTROL

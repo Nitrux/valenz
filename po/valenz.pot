@@ -118,6 +118,7 @@ msgid "Events"
 msgstr ""
 
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
 msgstr ""
 

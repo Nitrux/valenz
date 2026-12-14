@@ -198,13 +198,10 @@ msgstr "Bruine"
 msgid "Events"
 msgstr "Événements"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["42fbf856eb3ba07e9a85358f6e83a76fd576c9b10d9f7e1d69eee14be8fc5117",
-# "contextual:d99ef680583bcadaabc7749c061331ed8e6a4c6028b4342aeb6ddba74dc9010c"]]
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
-msgstr "Il fait..."
+msgstr "Température ressentie"
 
 #: src/modules/CalendarPopup.qml:308
 msgid "Fog"

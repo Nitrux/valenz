@@ -198,13 +198,10 @@ msgstr "Nieselregen"
 msgid "Events"
 msgstr "Veranstaltungen"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["0c9e78b02507d4c5175b53d5375ab111c7993ea35640f3368fda0de3b3b58ef2",
-# "contextual:6d1eb5e50a7f7c80c81143099618443aaaea18f40a7c8235f82588843c5adf8a"]]
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
-msgstr "Wetterempfindung"
+msgstr "Gefühlte Temperatur"
 
 #: src/modules/CalendarPopup.qml:308
 msgid "Fog"

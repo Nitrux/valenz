@@ -197,11 +197,8 @@ msgstr "毛毛雨"
 msgid "Events"
 msgstr "活动"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["280d8bfba9a689cdff44aa959850c239423acef2e78db23f22374c7fd9fff265",
-# "contextual:7a7e4f0a68dc65a4f63ffec5f6001a045f4fd45eed33ffadea18df991151534a"]]
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
 msgstr "体感温度"
 

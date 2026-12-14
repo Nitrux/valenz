@@ -202,13 +202,10 @@ msgstr "Llovizna"
 msgid "Events"
 msgstr "Eventos"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["82a5a7a17398274665e3c7a8325e59ea1c8d5f6050e2b492bb050b104605d189",
-# "contextual:2140f01e11f3c5abd2007ec8335f74ba1c30628c4cb95b1455f0e1b8d3ce8074"]]
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
-msgstr "Qué tiempo hace"
+msgstr "Sensación térmica"
 
 #: src/modules/CalendarPopup.qml:308
 msgid "Fog"

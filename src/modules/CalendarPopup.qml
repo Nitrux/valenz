@@ -68,7 +68,7 @@ Window
     }
     readonly property int _eventsCount: _eventCountForSelectedDate()
     readonly property var _weatherForecast: calendarPopup.bridge ? calendarPopup.bridge.weatherForecast : []
-    readonly property var _weatherDetailLabels: [i18n("Feels like"), i18n("Humidity"), i18n("UV index"), i18n("Wind")]
+    readonly property var _weatherDetailLabels: [i18nc("Weather apparent temperature", "Feels like"), i18n("Humidity"), i18n("UV index"), i18n("Wind")]
     readonly property var _weatherDetailValues: calendarPopup.bridge ? [calendarPopup.bridge.weatherFeelsLike, calendarPopup.bridge.weatherHumidity, calendarPopup.bridge.weatherUvIndex, calendarPopup.bridge.weatherWindSpeed] : ["--°C", "-- %", "--", "-- km/h"]
     readonly property string _weatherTintKey: _weatherTintKeyForCurrent()
     readonly property color _weatherTintStart: _weatherTintStartForKey(_weatherTintKey)
@@ -1027,7 +1027,7 @@ Window
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
                                 text: calendarPopup.bridge && calendarPopup.bridge.weatherLocationName.length > 0
-                                      ? i18n(calendarPopup.bridge.weatherLocationName) : ""
+                                      ? calendarPopup.bridge.weatherLocationName : ""
                                 visible: text.length > 0
                                 color: Maui.Theme.textColor
                                 font.pointSize: Math.max(17, calendarPopup._baseUnit * 0.8)

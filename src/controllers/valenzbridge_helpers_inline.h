@@ -24,6 +24,7 @@
 #include <QDBusMessage>
 #include <QDBusReply>
 #include <QDBusVariant>
+#include <QLocale>
 #include <QLocalSocket>
 #include <QTimer>
 #include <QProcess>
@@ -36,6 +37,10 @@
 #include <QtGlobal>
 #include <cmath>
 #include <utility>
+#include <memory>
+#include <unicode/locid.h>
+#include <unicode/timezone.h>
+#include <unicode/tznames.h>
 
 inline QString defaultPowerProfileName()
 {
@@ -829,6 +834,24 @@ inline QString weatherLocationFromTimezone(const QString &timezoneName)
         || citySegment.compare(QStringLiteral("UTC"), Qt::CaseInsensitive) == 0)
     {
         return QString();
+    }
+
+    UErrorCode status = U_ZERO_ERROR;
+    icu::UnicodeString canonicalId;
+    icu::TimeZone::getCanonicalID(
+        icu::UnicodeString::fromUTF8(trimmed.toStdString()), canonicalId, status);
+    if (U_SUCCESS(status))
+    {
+        const auto locale = icu::Locale::createCanonical(QLocale().name().toUtf8().constData());
+        const std::unique_ptr<icu::TimeZoneNames> names(
+            icu::TimeZoneNames::createInstance(locale, status));
+        if (U_SUCCESS(status) && names)
+        {
+            icu::UnicodeString location;
+            names->getExemplarLocationName(canonicalId, location);
+            if (!location.isBogus() && !location.isEmpty())
+                return QString::fromUtf16(location.getBuffer(), location.length());
+        }
     }
 
     return citySegment;

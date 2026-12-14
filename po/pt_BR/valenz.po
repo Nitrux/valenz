@@ -198,13 +198,10 @@ msgstr "Garoa"
 msgid "Events"
 msgstr "Eventos"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["ad0e79485b8098f9172574295b08f5ba42320b71fcffc2c4fee250d75147fb25",
-# "contextual:9370f35206755628b9578273dee40e57f7edcfc505f9e30070b80ff3113ef951"]]
 #: src/modules/CalendarPopup.qml:71
+msgctxt "Weather apparent temperature"
 msgid "Feels like"
-msgstr "Como está o tempo?"
+msgstr "Sensação térmica"
 
 #: src/modules/CalendarPopup.qml:308
 msgid "Fog"

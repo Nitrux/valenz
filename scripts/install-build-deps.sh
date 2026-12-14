@@ -45,6 +45,7 @@ $APT_COMMAND install -y --no-install-recommends \
     libkf6calendarcore-dev \
     libkf6coreaddons-dev \
     libkf6i18n-dev \
+    libicu-dev \
     libkf6notifications-dev \
     libkf6windowsystem-dev \
     liblayershellqtinterface-dev \
