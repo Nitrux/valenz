@@ -32,8 +32,10 @@ msgid "(No details)"
 msgstr ""
 
 #: src/modules/NotificationsCenter.qml:778
-msgid "1 notification"
-msgstr ""
+msgid "%1 notification"
+msgid_plural "%1 notifications"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/modules/CalendarPopup.qml:60 src/modules/CalendarPopup.qml:64
 #: src/modules/CalendarPopup.qml:861
@@ -192,6 +194,9 @@ msgstr ""
 
 #: src/modules/NotificationsBubble.qml:26
 #: src/modules/NotificationsBubble.qml:296
+#: src/controllers/valenzbridge_notifications.cpp:301
+#: src/controllers/valenzbridge_notifications.cpp:607
+#: src/controllers/valenzbridge_notifications.cpp:611
 msgid "Now"
 msgstr ""
 
@@ -371,4 +376,16 @@ msgstr ""
 
 #: src/main.cpp:194
 msgid "© %1 Made by Nitrux | Built with MauiKit"
+msgstr ""
+
+#: src/controllers/valenzbridge_notifications.cpp:615
+msgid "%1 min ago"
+msgstr ""
+
+#: src/controllers/valenzbridge_notifications.cpp:619
+msgid "%1 h ago"
+msgstr ""
+
+#: src/controllers/valenzbridge_notifications.cpp:622
+msgid "%1 d ago"
 msgstr ""

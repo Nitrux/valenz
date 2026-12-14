@@ -15,6 +15,8 @@
 #include <QVariant>
 #include <QtGlobal>
 
+#include <KLocalizedString>
+
 #include <algorithm>
 
 namespace
@@ -296,7 +298,7 @@ QVariantList NotificationsController::groupedNotifications() const
         {
             groupMap.insert(QStringLiteral("latestId"), 0);
             groupMap.insert(QStringLiteral("latestMessageText"), QString());
-            groupMap.insert(QStringLiteral("latestTimestampText"), QStringLiteral("Now"));
+            groupMap.insert(QStringLiteral("latestTimestampText"), i18n("Now"));
             groupMap.insert(QStringLiteral("latestIconName"), QString::fromLatin1(kFallbackIcon));
             groupMap.insert(QStringLiteral("latestUrgencyLevel"), 0);
             groupMap.insert(QStringLiteral("latestActionText"), QString());
@@ -602,22 +604,22 @@ int NotificationsController::indexOfId(uint id) const
 QString NotificationsController::relativeTimestamp(const QDateTime &createdAt) const
 {
     if (!createdAt.isValid())
-        return QStringLiteral("Now");
+        return i18n("Now");
 
     const qint64 seconds = createdAt.secsTo(QDateTime::currentDateTime());
     if (seconds < 60)
-        return QStringLiteral("Now");
+        return i18n("Now");
 
     const qint64 minutes = seconds / 60;
     if (minutes < 60)
-        return QStringLiteral("%1 min ago").arg(minutes);
+        return i18n("%1 min ago", minutes);
 
     const qint64 hours = minutes / 60;
     if (hours < 24)
-        return QStringLiteral("%1 h ago").arg(hours);
+        return i18n("%1 h ago", hours);
 
     const qint64 days = hours / 24;
-    return QStringLiteral("%1 d ago").arg(days);
+    return i18n("%1 d ago", days);
 }
 
 QString NotificationsController::normalizedGroupKey(const QString &sourceName)

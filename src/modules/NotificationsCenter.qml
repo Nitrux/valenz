@@ -775,7 +775,7 @@ Item
                                                 Label
                                                 {
                                                     Layout.fillWidth: true
-                                                    text: count > 1 ? String(count) + " notifications" : i18n("1 notification")
+                                                    text: i18np("%1 notification", "%1 notifications", count)
                                                     color: Qt.alpha(Maui.Theme.textColor, 0.72)
                                                     elide: Text.ElideRight
                                                 }

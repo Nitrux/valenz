@@ -113,11 +113,13 @@ ToolButton
                 text: weatherClock.weatherTemperatureTrend > 0 ? "↑" : weatherClock.weatherTemperatureTrend < 0 ? "↓" : "↔"
                 font.pointSize: Maui.Style.fontSizes.big
                 horizontalAlignment: Text.AlignHCenter
-                color: weatherClock.weatherTemperatureTrend > 0
-                       ? Qt.rgba(Maui.Theme.highlightColor.r, Maui.Theme.highlightColor.g, Maui.Theme.highlightColor.b, 1)
-                       : weatherClock.weatherTemperatureTrend < 0
-                         ? Qt.rgba(Maui.Theme.positiveBackgroundColor.r, Maui.Theme.positiveBackgroundColor.g, Maui.Theme.positiveBackgroundColor.b, 1)
-                         : weatherClock.icon.color
+                color: weatherClock.pressed || weatherClock.down || weatherClock.checked
+                       ? Maui.ColorUtils.contrastingTextColor(weatherClock.Maui.Theme.highlightColor)
+                       : weatherClock.weatherTemperatureTrend > 0
+                         ? Qt.rgba(Maui.Theme.highlightColor.r, Maui.Theme.highlightColor.g, Maui.Theme.highlightColor.b, 1)
+                         : weatherClock.weatherTemperatureTrend < 0
+                           ? Qt.rgba(Maui.Theme.positiveBackgroundColor.r, Maui.Theme.positiveBackgroundColor.g, Maui.Theme.positiveBackgroundColor.b, 1)
+                           : weatherClock.icon.color
             }
 
             Maui.Icon

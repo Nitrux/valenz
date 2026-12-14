@@ -36,13 +36,11 @@ msgstr[1] "%1 événements"
 msgid "(No details)"
 msgstr "(Aucun détail disponible)"
 
-# Machine translated by TolkTolk.
-# TolkTolk records:
-# [["5116a8a0e46192fdb462a1118b6055d19965851c6c0057feec47449c2a51d935",
-# "contextual:26be954da49547a0b6c17a9f2eb3948beb330b3294e156b0eb043bd09024c72a"]]
 #: src/modules/NotificationsCenter.qml:778
-msgid "1 notification"
-msgstr "1 notification"
+msgid "%1 notification"
+msgid_plural "%1 notifications"
+msgstr[0] "%1 notification"
+msgstr[1] "%1 notifications"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
@@ -329,6 +327,9 @@ msgstr "Notifications"
 # "contextual:5b0e59ce997682a2a6356b5bf60bfabd97997f2621407a793dd3d5eb1ce0a9d1"]]
 #: src/modules/NotificationsBubble.qml:26
 #: src/modules/NotificationsBubble.qml:296
+#: src/controllers/valenzbridge_notifications.cpp:301
+#: src/controllers/valenzbridge_notifications.cpp:607
+#: src/controllers/valenzbridge_notifications.cpp:611
 msgid "Now"
 msgstr "Maintenant"
 
@@ -659,3 +660,15 @@ msgstr "© %1 Créé par Nitrux | Construit avec MauiKit"
 
 #~ msgid "Unknown"
 #~ msgstr "Inconnu"
+
+#: src/controllers/valenzbridge_notifications.cpp:615
+msgid "%1 min ago"
+msgstr "Il y a %1 min"
+
+#: src/controllers/valenzbridge_notifications.cpp:619
+msgid "%1 h ago"
+msgstr "Il y a %1 h"
+
+#: src/controllers/valenzbridge_notifications.cpp:622
+msgid "%1 d ago"
+msgstr "Il y a %1 j"
