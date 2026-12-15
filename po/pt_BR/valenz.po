@@ -672,3 +672,19 @@ msgstr "Há %1 h"
 #: src/controllers/valenzbridge_notifications.cpp:622
 msgid "%1 d ago"
 msgstr "Há %1 d"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Input Methods"
+msgstr "Métodos de entrada"
+
+#: src/modules/InputMethodsButton.qml
+msgid "No input methods enabled"
+msgstr "Nenhum método de entrada habilitado"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Input methods unavailable"
+msgstr "Métodos de entrada indisponíveis"
+
+#: src/controllers/inputmethodsclient.cpp
+msgid "Input method selection failed"
+msgstr "Falha ao selecionar o método de entrada"

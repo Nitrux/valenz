@@ -85,6 +85,7 @@ private:
         QString menu;
         QString status;
         bool itemIsMenu = false;
+        bool hidden = false;
     };
 
     static bool parseItemId(const QString &itemId, QString *service, QString *objectPath, const QString &senderService = {});

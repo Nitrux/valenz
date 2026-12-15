@@ -42,6 +42,7 @@
 #include "controllers/valenzbridge_notifications.h"
 #include "controllers/valenzbridge_systray.h"
 #include "controllers/valenzbridge.h"
+#include "controllers/inputmethodsclient.h"
 
 class LayerShellPopupHelper : public QObject
 {
@@ -248,6 +249,8 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(QStringLiteral("layerShellHelper"), &layerShellPopupHelper);
     LegacyTrayProxyHelper legacyTrayProxyHelper;
     legacyTrayProxyHelper.start();
+    InputMethodsClient inputMethodsClient;
+    engine.rootContext()->setContextProperty(QStringLiteral("inputMethodsClient"), &inputMethodsClient);
     ValenzBridge valenzBridge;
     SystemTrayController systemTrayController;
     NotificationsController notificationsController;

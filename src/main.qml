@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
+import QtQuick.Effects
 
 import org.mauikit.controls as Maui
 
@@ -298,6 +299,9 @@ Window
 
     function closeTransientPopups(fromNotificationBubble)
     {
+        if (_inputMethodsPopup.visible)
+            _inputMethodsPopup.forceClose()
+
         if (_systemTray && _systemTray.closeTrayMenu)
             _systemTray.closeTrayMenu()
 
@@ -410,7 +414,8 @@ Window
 
     function _isPopupToggleArea(x, y)
     {
-        return _pointInsideItem(_weatherClock, x, y)
+        return _pointInsideItem(_inputMethodsButton, x, y)
+                || _pointInsideItem(_weatherClock, x, y)
                 || _pointInsideItem(_notificationsCenterButton, x, y)
                 || _pointInsideItem(_controlCenterButton, x, y)
                 || _pointInsideItem(_screenCaptureButton, x, y)
@@ -830,6 +835,407 @@ Window
         overlayItem: root.contentItem
     }
 
+    Window
+    {
+        id: _inputMethodsPopup
+
+        property Item anchorItem
+        property QtObject rootWindow: root
+        property QtObject bridge: inputMethodsClient
+        property Item overlayItem: root.contentItem
+        property int reopenGuardMs: 180
+        property double _lastClosedAtMs: -1
+        property int _geometryRevision: 0
+        property bool _fadeOutPending: false
+        property bool _panelOpen: false
+
+        readonly property int _fadeInDurationMs: 25
+        readonly property int _fadeOutDurationMs: 100
+        readonly property int _baseUnit: Maui.Style.units.gridUnit
+        readonly property int _margin: Math.max(Maui.Style.contentMargins, Maui.Style.space.medium)
+        readonly property int _dropOffset: Maui.Style.space.small * 2
+        readonly property int _panelInsetX: Maui.Style.space.small
+        readonly property int _panelInsetY: Maui.Style.space.small
+        readonly property color _panelColor: rootWindow ? rootWindow.popupSurfaceColor : Maui.Theme.backgroundColor
+        readonly property int _preferredPanelWidth: Maui.Handy.isMobile ? _baseUnit * 12 : _baseUnit * 14
+        readonly property int _rowHeight: Maui.Style.rowHeight
+        readonly property int _availableHeightFromAnchor:
+        {
+            const screenGeometry = _screenGeometry()
+            if (!screenGeometry || screenGeometry.height <= 0)
+                return _preferredPanelHeight
+
+            let targetY = Math.max(Maui.Style.toolBarHeightAlt, Maui.Style.units.gridUnit * 2) + _margin
+            const popupTargetY = rootWindow && rootWindow.popupTargetY ? rootWindow.popupTargetY() : null
+            if (popupTargetY !== null)
+                targetY = popupTargetY
+            else if (anchorItem)
+            {
+                const point = _anchorPointInScreen(0, 0)
+                if (point)
+                    targetY = point.y + _dropOffset
+            }
+
+            return Math.max(0, screenGeometry.height - Math.max(_margin, targetY) - _margin)
+        }
+        readonly property int _preferredPanelHeight:
+            Math.min(Math.max(_rowHeight, bridge ? Math.max(1, bridge.methods.length) * _rowHeight : 0) + (_panelInsetY * 2), _baseUnit * 20)
+        readonly property var methodsModel: bridge && bridge.methods.length ? bridge.methods : [{ id: "", name: bridge && bridge.available ? i18n("No input methods enabled") : i18n("Input methods unavailable") }]
+
+        Maui.Theme.colorSet: Maui.Theme.View
+
+        color: "transparent"
+        visible: false
+        flags: Qt.FramelessWindowHint | Qt.Popup
+        transientParent: rootWindow
+
+        Shortcut
+        {
+            sequences: [ StandardKey.Cancel ]
+            onActivated: _inputMethodsPopup.close()
+        }
+
+        onClosing: function(closeEvent)
+        {
+            if (_fadeOutPending)
+                return
+
+            closeEvent.accepted = false
+            close()
+        }
+
+        function _touchGeometryRevision()
+        {
+            _geometryRevision += 1
+        }
+
+        function _anchorPointInScreen(offsetX, offsetY)
+        {
+            if (!anchorItem || !anchorItem.mapToGlobal)
+                return null
+
+            const point = anchorItem.mapToGlobal(offsetX, offsetY)
+            return point && isFinite(point.x) && isFinite(point.y) ? point : null
+        }
+
+        function _screenGeometry()
+        {
+            const screen = rootWindow ? rootWindow.screen : null
+            if (screen && screen.availableGeometry && screen.availableGeometry.width > 0 && screen.availableGeometry.height > 0)
+                return screen.availableGeometry
+            if (screen && screen.geometry && screen.geometry.width > 0 && screen.geometry.height > 0)
+                return screen.geometry
+            if (screen && screen.width > 0 && screen.height > 0)
+                return Qt.rect(0, 0, screen.width, screen.height)
+            if (screen && screen.virtualGeometry && screen.virtualGeometry.width > 0 && screen.virtualGeometry.height > 0)
+                return screen.virtualGeometry
+
+            return Qt.rect(0, 0, 0, 0)
+        }
+
+        function toggleFromAnchor(item)
+        {
+            if (visible && anchorItem === item)
+            {
+                close()
+                return
+            }
+
+            if (_lastClosedAtMs >= 0 && (Date.now() - _lastClosedAtMs) < reopenGuardMs)
+                return
+
+            if (visible)
+                forceClose()
+
+            anchorItem = item
+            open()
+        }
+
+        function open()
+        {
+            if (visible)
+                return
+
+            if (rootWindow && rootWindow.closeTransientPopups)
+                rootWindow.closeTransientPopups()
+
+            _fadeOutPending = false
+            _panelOpen = false
+            visible = true
+            requestActivate()
+            Qt.callLater(function()
+            {
+                if (visible)
+                    _panelOpen = true
+            })
+        }
+
+        function close()
+        {
+            if (!visible)
+                return
+
+            _fadeOutPending = true
+            _panelOpen = false
+            _inputMethodsFadeouttimer.restart()
+        }
+
+        function forceClose()
+        {
+            _inputMethodsFadeouttimer.stop()
+            _fadeOutPending = false
+            _panelOpen = false
+            visible = false
+        }
+
+        Timer
+        {
+            id: _inputMethodsFadeouttimer
+            interval: _inputMethodsPopup._fadeOutDurationMs
+            repeat: false
+            onTriggered:
+            {
+                if (_inputMethodsPopup._fadeOutPending)
+                {
+                    _inputMethodsPopup._fadeOutPending = false
+                    visible = false
+                }
+            }
+        }
+
+        width:
+        {
+            const screenGeometry = _screenGeometry()
+            if (!screenGeometry || screenGeometry.width <= 0)
+                return _preferredPanelWidth
+
+            return Math.min(_preferredPanelWidth, Math.max(0, screenGeometry.width - (_margin * 2)))
+        }
+
+        height: Math.min(_inputMethodsWorkspacelist.contentHeight + (_panelInsetY * 2), _availableHeightFromAnchor)
+
+        onVisibleChanged:
+        {
+            if (visible)
+            {
+                _touchGeometryRevision()
+                Qt.callLater(_touchGeometryRevision)
+                _inputMethodsDeferredgeometryrefreshtimer.restart()
+            }
+            else
+            {
+                _inputMethodsFadeouttimer.stop()
+                _panelOpen = false
+                _lastClosedAtMs = Date.now()
+            }
+        }
+
+        x:
+        {
+            const revision = _geometryRevision
+            const screenGeometry = _screenGeometry()
+            if (!screenGeometry || screenGeometry.width <= 0)
+                return 0
+
+            let targetX = _margin
+            if (anchorItem)
+            {
+                const point = _anchorPointInScreen(0, 0)
+                if (point)
+                    targetX = point.x - (width / 2)
+            }
+
+            return Math.max(_margin, Math.min(screenGeometry.width - width - _margin, targetX))
+        }
+
+        y:
+        {
+            const revision = _geometryRevision
+            const popupTargetY = rootWindow && rootWindow.popupTargetY ? rootWindow.popupTargetY() : null
+            if (popupTargetY !== null)
+                return Math.max(_margin, popupTargetY)
+
+            const point = _anchorPointInScreen(0, 0)
+            return point ? Math.max(_margin, point.y + _dropOffset) : _margin
+        }
+
+        Connections
+        {
+            target: _inputMethodsPopup.anchorItem
+            function onXChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onYChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onWidthChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onHeightChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onVisibleChanged() { _inputMethodsPopup._touchGeometryRevision() }
+        }
+
+        Connections
+        {
+            target: _inputMethodsPopup.overlayItem
+            function onWidthChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onHeightChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onXChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onYChanged() { _inputMethodsPopup._touchGeometryRevision() }
+        }
+
+        Connections
+        {
+            target: _inputMethodsPopup.rootWindow
+            function onWidthChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onHeightChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onVisibilityChanged() { _inputMethodsPopup._touchGeometryRevision() }
+            function onWindowStateChanged() { _inputMethodsPopup._touchGeometryRevision() }
+        }
+
+        Timer
+        {
+            id: _inputMethodsDeferredgeometryrefreshtimer
+            interval: 32
+            repeat: false
+            onTriggered:
+            {
+                if (visible)
+                    _touchGeometryRevision()
+            }
+        }
+
+        Rectangle
+        {
+            id: _inputMethodsPanel
+            anchors.fill: parent
+            opacity: 0
+            scale: 0.97
+            transformOrigin: Item.Center
+            clip: true
+            implicitWidth: _inputMethodsPopup.width
+            implicitHeight: _inputMethodsWorkspacelist.contentHeight + (_inputMethodsPopup._panelInsetY * 2)
+            radius: root.popupSurfaceRadius
+            color: _inputMethodsPopup._panelColor
+            border.width: Maui.Style.units.gridUnit / 20
+            border.color: Qt.alpha(Maui.Theme.textColor, 0.10)
+            states: [
+                State
+                {
+                    name: "open"
+                    when: _inputMethodsPopup._panelOpen
+                    PropertyChanges { target: _inputMethodsPanel; opacity: 1; scale: 1 }
+                },
+                State
+                {
+                    name: "closed"
+                    when: !_inputMethodsPopup._panelOpen
+                    PropertyChanges { target: _inputMethodsPanel; opacity: 0; scale: 0.97 }
+                }
+            ]
+            transitions: Transition
+            {
+                reversible: true
+                NumberAnimation
+                {
+                    properties: "opacity,scale"
+                    duration: _inputMethodsPopup._panelOpen ? _inputMethodsPopup._fadeInDurationMs : _inputMethodsPopup._fadeOutDurationMs
+                    easing.type: Easing.InOutCubic
+                }
+            }
+            layer.enabled: visible && GraphicsInfo.api !== GraphicsInfo.Software
+            layer.effect: MultiEffect
+            {
+                autoPaddingEnabled: true
+                shadowEnabled: false
+                shadowColor: "#80000000"
+            }
+
+            Flickable
+            {
+                anchors.fill: parent
+                anchors.leftMargin: _inputMethodsPopup._panelInsetX
+                anchors.rightMargin: _inputMethodsPopup._panelInsetX
+                anchors.topMargin: _inputMethodsPopup._panelInsetY
+                anchors.bottomMargin: _inputMethodsPopup._panelInsetY
+                contentWidth: width
+                contentHeight: _inputMethodsWorkspacelist.contentHeight
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+                interactive: contentHeight > height
+
+                ListView
+                {
+                    id: _inputMethodsWorkspacelist
+                    width: parent.width
+                    model: _inputMethodsPopup.methodsModel
+                    clip: true
+                    height: contentHeight
+                    spacing: Maui.Style.space.small
+                    boundsBehavior: Flickable.StopAtBounds
+                    interactive: false
+                    implicitHeight: contentHeight
+
+                    delegate: Rectangle
+                    {
+                        required property var modelData
+                        width: ListView.view ? ListView.view.width : _inputMethodsPopup._preferredPanelWidth
+                        height: Math.max(_inputMethodsPopup._rowHeight, _inputMethodRowLayout.implicitHeight + Maui.Style.space.tiny * 2)
+                        radius: Maui.Style.radiusV
+                        color: modelData.id === _inputMethodsPopup.bridge.current
+                               ? Qt.alpha(Maui.Theme.highlightColor, 0.22)
+                               : hoveredArea.containsMouse ? Qt.alpha(Maui.Theme.hoverColor, 0.7)
+                                                           : Maui.Theme.alternateBackgroundColor
+                        border.width: Maui.Style.units.gridUnit / 20
+                        border.color: modelData.id === _inputMethodsPopup.bridge.current
+                                      ? Qt.alpha(Maui.Theme.highlightColor, 0.65)
+                                      : Qt.alpha(Maui.Theme.textColor, 0.10)
+
+                        MouseArea
+                        {
+                            id: hoveredArea
+                            anchors.fill: parent
+                            z: 1
+                            hoverEnabled: true
+                            enabled: modelData.id.length > 0 && modelData.id !== _inputMethodsPopup.bridge.current
+                            onClicked:
+                            {
+                                _inputMethodsPopup.bridge.select(modelData.id)
+                                _inputMethodsPopup.close()
+                            }
+                        }
+
+                        RowLayout
+                        {
+                            id: _inputMethodRowLayout
+                            anchors.fill: parent
+                            anchors.leftMargin: Maui.Style.space.medium
+                            anchors.rightMargin: Maui.Style.space.medium
+                            anchors.topMargin: Maui.Style.space.tiny
+                            anchors.bottomMargin: Maui.Style.space.tiny
+                            spacing: Maui.Style.space.small
+
+                            Label
+                            {
+                                Layout.fillWidth: true
+                                text: modelData.name
+                                color: Maui.Theme.textColor
+                                font.weight: Font.DemiBold
+                                elide: Text.ElideNone
+                                wrapMode: Text.Wrap
+                                Layout.minimumWidth: 0
+                            }
+
+                            RadioButton
+                            {
+                                checked: modelData.id.length > 0 && modelData.id === _inputMethodsPopup.bridge.current
+                                enabled: false
+                                text: ""
+                                padding: 0
+                                implicitWidth: Maui.Style.iconSize + (Maui.Style.space.tiny * 2)
+                                implicitHeight: Maui.Style.iconSize + (Maui.Style.space.tiny * 2)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     CalendarPopup
     {
         id: _calendarPopup
@@ -995,14 +1401,8 @@ Window
                         id: _weatherBlock
                         spacing: Maui.Style.space.medium
                         anchors.verticalCenter: parent.verticalCenter
-                        x:
-                        {
-                            const centeredX = (parent.width - width) / 2
-                            const shiftedX = centeredX + _middleContentArea.globalCenterOffset
-                            const minX = 0
-                            const maxX = Math.max(0, parent.width - width)
-                            return Math.min(maxX, Math.max(minX, shiftedX))
-                        }
+                        x: _barInner.width / 2 - _barLayout.x - _middleContentArea.x
+                           - _weatherClock.x - _weatherClock.width / 2
 
                         Item
                         {
@@ -1040,7 +1440,7 @@ Window
                     MouseArea
                     {
                         anchors.fill: parent
-                        enabled: _controlCenterPopup.visible || _notificationsCenterPopup.visible || _notificationsBubble.visible || _notificationsBubbleSecondary.visible || _notificationsBubbleTertiary.visible || _calendarPopup.visible || _mprisSourcesPopup.visible || _screenCapturePopup.visible || _workspaceMovePopup.visible
+                        enabled: _inputMethodsPopup.visible || _controlCenterPopup.visible || _notificationsCenterPopup.visible || _notificationsBubble.visible || _notificationsBubbleSecondary.visible || _notificationsBubbleTertiary.visible || _calendarPopup.visible || _mprisSourcesPopup.visible || _screenCapturePopup.visible || _workspaceMovePopup.visible
                         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                         hoverEnabled: false
                         propagateComposedEvents: true
@@ -1109,6 +1509,12 @@ Window
                         {
                             Layout.preferredHeight: 8
                             height: 8
+                        }
+
+                        InputMethodsButton
+                        {
+                            id: _inputMethodsButton
+                            popup: _inputMethodsPopup
                         }
 
                         VicinaeButton

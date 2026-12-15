@@ -1,5 +1,7 @@
 set(valenz_SRCS
     main.cpp
+    controllers/inputmethodsclient.cpp
+    controllers/inputmethodsclient.h
     controllers/valenzbridge.cpp
     controllers/valenzbridge_properties.cpp
     controllers/valenzbridge_controlcenter.cpp
@@ -50,6 +52,7 @@ qt_add_qml_module(${PROJECT_NAME}
     modules/SystemTray.qml
     modules/ScreenCapturePopup.qml
     modules/ScreenCaptureButton.qml
+    modules/InputMethodsButton.qml
     modules/VicinaeButton.qml
     modules/ControlCenterButton.qml
     modules/NotificationsCenter.qml

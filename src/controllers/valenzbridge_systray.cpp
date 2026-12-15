@@ -415,8 +415,8 @@ void SystemTrayController::refresh()
         if (shouldHideAnonymousTrayItem(entry.service, entry.title, entry.iconName, entry.menu))
             continue;
 
-        rebuilt.push_back(entry);
         validIds.push_back(itemId);
+        if (!entry.hidden) rebuilt.push_back(entry);
     }
 
     if (m_ownsWatcher && validIds != m_registeredItemIds)
@@ -470,6 +470,8 @@ void SystemTrayController::onStatusNotifierItemRegistered(const QString &itemId)
 
     if (shouldHideAnonymousTrayItem(entry.service, entry.title, entry.iconName, entry.menu))
         return;
+
+    if (entry.hidden) return;
 
     const int insertRow = m_items.size();
     beginInsertRows(QModelIndex(), insertRow, insertRow);
@@ -771,6 +773,8 @@ SystemTrayController::TrayItemEntry SystemTrayController::buildItem(const QStrin
     entry.title = properties.value(QStringLiteral("Title")).toString().trimmed();
     const QString itemIdProperty = properties.value(QStringLiteral("Id")).toString().trimmed();
     const QString desktopEntryProperty = properties.value(QStringLiteral("DesktopEntry")).toString().trimmed();
+    entry.hidden = itemIdProperty.compare(QStringLiteral("Fcitx"), Qt::CaseInsensitive) == 0
+        || desktopEntryProperty == QStringLiteral("org.fcitx.Fcitx5");
 
     if (entry.title.isEmpty() || entry.title.startsWith(QLatin1Char(':')))
     {

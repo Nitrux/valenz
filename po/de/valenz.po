@@ -672,3 +672,19 @@ msgstr "vor %1 Std."
 #: src/controllers/valenzbridge_notifications.cpp:622
 msgid "%1 d ago"
 msgstr "vor %1 Tg."
+
+#: src/modules/InputMethodsButton.qml
+msgid "Input Methods"
+msgstr "Eingabemethoden"
+
+#: src/modules/InputMethodsButton.qml
+msgid "No input methods enabled"
+msgstr "Keine Eingabemethoden aktiviert"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Input methods unavailable"
+msgstr "Eingabemethoden nicht verfügbar"
+
+#: src/controllers/inputmethodsclient.cpp
+msgid "Input method selection failed"
+msgstr "Auswahl der Eingabemethode fehlgeschlagen"

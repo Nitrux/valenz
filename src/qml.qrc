@@ -13,6 +13,7 @@
         <file>modules/SystemTray.qml</file>
         <file>modules/ScreenCapturePopup.qml</file>
         <file>modules/ScreenCaptureButton.qml</file>
+        <file>modules/InputMethodsButton.qml</file>
         <file>modules/VicinaeButton.qml</file>
         <file>modules/ControlCenterButton.qml</file>
         <file>modules/NotificationsCenter.qml</file>
