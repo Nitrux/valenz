@@ -63,7 +63,7 @@ public Q_SLOTS:
     void setDndEnabled(bool enabled);
     void toggleDnd();
 
-    uint Notify(const QString &appName,
+    Q_SCRIPTABLE uint Notify(const QString &appName,
                 uint replacesId,
                 const QString &appIcon,
                 const QString &summary,
@@ -71,9 +71,9 @@ public Q_SLOTS:
                 const QStringList &actions,
                 const QVariantMap &hints,
                 int timeout);
-    void CloseNotification(uint id);
-    QStringList GetCapabilities() const;
-    QString GetServerInformation(QString &vendor, QString &version, QString &specVersion) const;
+    Q_SCRIPTABLE void CloseNotification(uint id);
+    Q_SCRIPTABLE QStringList GetCapabilities() const;
+    Q_SCRIPTABLE QString GetServerInformation(QString &vendor, QString &version, QString &specVersion) const;
 
 Q_SIGNALS:
     void countChanged(int count);

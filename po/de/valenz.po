@@ -688,3 +688,16 @@ msgstr "Eingabemethoden nicht verfügbar"
 #: src/controllers/inputmethodsclient.cpp
 msgid "Input method selection failed"
 msgstr "Auswahl der Eingabemethode fehlgeschlagen"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Input Method"
+msgstr "Eingabemethode"
+
+#: src/controllers/valenzbridge_notifications.cpp
+#, kde-format
+msgid "Switched group to %1"
+msgstr "Zur Gruppe %1 gewechselt"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Do not show again"
+msgstr "Nicht erneut anzeigen"

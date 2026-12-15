@@ -535,10 +535,6 @@ ControlCenterRuntimeSnapshot collectControlCenterRuntimeSnapshot(const QString &
 
     collectControlCenterNetworkState(&snapshot);
 
-    snapshot.bluetoothAvailable = MauiKitSystem::controlCenterBluetoothAvailable();
-    snapshot.bluetoothConnectedDeviceCount = MauiKitSystem::controlCenterBluetoothConnectedDeviceCount();
-    snapshot.bluetoothEnabled = snapshot.bluetoothAvailable && MauiKitSystem::controlCenterBluetoothEnabled();
-
     if (!MauiKitSystem::currentControlCenterVolumeState(&snapshot.volumePercentage, &snapshot.volumeMuted))
     {
         snapshot.volumePercentage = QStringLiteral("0%");
@@ -658,11 +654,17 @@ void ValenzBridge::refreshControlCenterRuntimeState()
     QPointer<ValenzBridge> bridge(this);
 
     QThreadPool::globalInstance()->start([bridge, preferredMicrophoneSource]() {
-        const ControlCenterRuntimeSnapshot snapshot = collectControlCenterRuntimeSnapshot(preferredMicrophoneSource);
+        ControlCenterRuntimeSnapshot snapshot = collectControlCenterRuntimeSnapshot(preferredMicrophoneSource);
         if (!bridge)
             return;
 
-        QMetaObject::invokeMethod(bridge.data(), [bridge, snapshot]() {
+        QMetaObject::invokeMethod(bridge.data(), [bridge, snapshot]() mutable {
+            if (!bridge)
+                return;
+
+            snapshot.bluetoothAvailable = MauiKitSystem::controlCenterBluetoothAvailable();
+            snapshot.bluetoothConnectedDeviceCount = MauiKitSystem::controlCenterBluetoothConnectedDeviceCount();
+            snapshot.bluetoothEnabled = snapshot.bluetoothAvailable && MauiKitSystem::controlCenterBluetoothEnabled();
             if (!bridge)
                 return;
 

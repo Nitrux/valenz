@@ -187,6 +187,8 @@ int main(int argc, char *argv[])
     QSurfaceFormat::setDefaultFormat(format);
     QImageReader::setAllocationLimit(64);
 
+    QGuiApplication app(argc, argv);
+
     KAboutData aboutData(QStringLiteral("valenz"),
                          i18n("Valenz"),
                          QStringLiteral("0.0.2"),
@@ -197,7 +199,6 @@ int main(int argc, char *argv[])
     aboutData.setHomepage(QStringLiteral("https://github.com/Nitrux/valenz"));
     aboutData.setBugAddress(QByteArrayLiteral("https://github.com/Nitrux/valenz/issues"));
     aboutData.addAuthor(QStringLiteral("Uri Herrera"), i18n("Developer"), QStringLiteral("uri_herrera@nxos.org"));
-    QGuiApplication app(argc, argv);
     app.setQuitOnLastWindowClosed(false);
     app.setApplicationName(QStringLiteral("valenz"));
     app.setApplicationDisplayName(QStringLiteral("Valenz"));

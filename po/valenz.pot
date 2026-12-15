@@ -405,3 +405,16 @@ msgstr ""
 #: src/controllers/inputmethodsclient.cpp
 msgid "Input method selection failed"
 msgstr ""
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Input Method"
+msgstr ""
+
+#: src/controllers/valenzbridge_notifications.cpp
+#, kde-format
+msgid "Switched group to %1"
+msgstr ""
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Do not show again"
+msgstr ""

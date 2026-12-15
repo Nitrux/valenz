@@ -56,16 +56,16 @@ public:
     Q_INVOKABLE void refresh();
 
 public Q_SLOTS:
-    void RegisterStatusNotifierItem(const QString &service);
-    void RegisterStatusNotifierHost(const QString &service);
+    Q_SCRIPTABLE void RegisterStatusNotifierItem(const QString &service);
+    Q_SCRIPTABLE void RegisterStatusNotifierHost(const QString &service);
 
 Q_SIGNALS:
     void countChanged();
     void availableChanged(bool available);
     void registeredStatusNotifierItemsChanged();
     void isStatusNotifierHostRegisteredChanged();
-    void StatusNotifierItemRegistered(const QString &itemId);
-    void StatusNotifierItemUnregistered(const QString &itemId);
+    Q_SCRIPTABLE void StatusNotifierItemRegistered(const QString &itemId);
+    Q_SCRIPTABLE void StatusNotifierItemUnregistered(const QString &itemId);
 
 private Q_SLOTS:
     void onWatcherServiceOwnerChanged(const QString &service, const QString &oldOwner, const QString &newOwner);

@@ -688,3 +688,16 @@ msgstr "Métodos de entrada indisponíveis"
 #: src/controllers/inputmethodsclient.cpp
 msgid "Input method selection failed"
 msgstr "Falha ao selecionar o método de entrada"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Input Method"
+msgstr "Método de entrada"
+
+#: src/controllers/valenzbridge_notifications.cpp
+#, kde-format
+msgid "Switched group to %1"
+msgstr "Grupo alterado para %1"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Do not show again"
+msgstr "Não mostrar novamente"

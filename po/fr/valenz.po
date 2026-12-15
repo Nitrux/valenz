@@ -688,3 +688,16 @@ msgstr "Méthodes de saisie indisponibles"
 #: src/controllers/inputmethodsclient.cpp
 msgid "Input method selection failed"
 msgstr "Échec de la sélection de la méthode de saisie"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Input Method"
+msgstr "Méthode de saisie"
+
+#: src/controllers/valenzbridge_notifications.cpp
+#, kde-format
+msgid "Switched group to %1"
+msgstr "Passage au groupe %1"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Do not show again"
+msgstr "Ne plus afficher"

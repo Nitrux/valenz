@@ -825,7 +825,7 @@ Window
                             Label
                             {
                                 Layout.alignment: Qt.AlignTop | Qt.AlignRight
-                                text: i18np("%1 event", "%1 events", calendarPopup._eventsCount).arg(calendarPopup._eventsCount)
+                                text: i18np("%1 event", "%1 events", calendarPopup._eventsCount)
                                 color: Qt.alpha(Maui.Theme.textColor, 0.72)
                             }
                         }

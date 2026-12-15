@@ -148,7 +148,7 @@ NotificationsController::NotificationsController(QObject *parent)
     const bool objectRegistered = bus.registerObject(QString::fromLatin1(kNotificationPath),
                                                      QStringLiteral("org.freedesktop.Notifications"),
                                                      this,
-                                                     QDBusConnection::ExportAllSlots);
+                                                     QDBusConnection::ExportScriptableSlots);
 
     const bool serviceRegistered = bus.registerService(QString::fromLatin1(kNotificationService));
     setAvailable(objectRegistered && serviceRegistered);
@@ -492,6 +492,16 @@ uint NotificationsController::Notify(const QString &appName,
     entry.iconName = normalizeIconName(appIcon, appName, hints);
     entry.urgencyLevel = parseUrgency(hints);
     entry.actions = parseActions(actions);
+    const QString groupSwitchPrefix = QStringLiteral("Switched group to ");
+    if (appName == QLatin1String("Input Method") && summary == QLatin1String("Switch group")
+        && body.startsWith(groupSwitchPrefix))
+    {
+        entry.sourceName = i18n("Input Method");
+        entry.messageText = boundedNotificationText(i18n("Switched group to %1", body.mid(groupSwitchPrefix.size())), kMaximumMessageLength);
+        for (auto &action : entry.actions)
+            if (action.key == QLatin1String("dont-show") && action.text == QLatin1String("Do not show again"))
+                action.text = i18n("Do not show again");
+    }
     const NotificationAction primaryAction = preferredAction(entry.actions);
     entry.actionText = primaryAction.text;
     entry.actionKey = primaryAction.key;

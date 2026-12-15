@@ -686,3 +686,16 @@ msgstr "输入法不可用"
 #: src/controllers/inputmethodsclient.cpp
 msgid "Input method selection failed"
 msgstr "输入法选择失败"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Input Method"
+msgstr "输入法"
+
+#: src/controllers/valenzbridge_notifications.cpp
+#, kde-format
+msgid "Switched group to %1"
+msgstr "已切换到分组 %1"
+
+#: src/controllers/valenzbridge_notifications.cpp
+msgid "Do not show again"
+msgstr "不再显示"

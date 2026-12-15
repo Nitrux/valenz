@@ -578,8 +578,8 @@ bool SystemTrayController::ensureLocalWatcher()
 
     const bool objectRegistered = bus.registerObject(QString::fromLatin1(kWatcherPath),
                                                      this,
-                                                     QDBusConnection::ExportAllSlots
-                                                         | QDBusConnection::ExportAllSignals
+                                                     QDBusConnection::ExportScriptableSlots
+                                                         | QDBusConnection::ExportScriptableSignals
                                                          | QDBusConnection::ExportAllProperties);
     if (!objectRegistered)
     {

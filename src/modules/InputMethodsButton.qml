@@ -25,6 +25,8 @@ ToolButton
     icon.name: "maui-settings-input"
     text: currentLabel
     display: ToolButton.TextBesideIcon
+    font.pointSize: Maui.Style.fontSizes.small
+    font.weight: Maui.Style.defaultFont.weight
     padding: Maui.Style.space.small
     Accessible.name: i18n("Input Methods")
     ToolTip.visible: false

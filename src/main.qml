@@ -1094,8 +1094,8 @@ Window
             repeat: false
             onTriggered:
             {
-                if (visible)
-                    _touchGeometryRevision()
+                if (_inputMethodsPopup.visible)
+                    _inputMethodsPopup._touchGeometryRevision()
             }
         }
 
@@ -1402,7 +1402,7 @@ Window
                         spacing: Maui.Style.space.medium
                         anchors.verticalCenter: parent.verticalCenter
                         x: _barInner.width / 2 - _barLayout.x - _middleContentArea.x
-                           - _weatherClock.x - _weatherClock.width / 2
+                           - (implicitWidth + Maui.Style.space.small + spacing) / 2
 
                         Item
                         {
@@ -1507,6 +1507,7 @@ Window
 
                         Maui.Separator
                         {
+                            id: _inputMethodsLeadingSeparator
                             Layout.preferredHeight: 8
                             height: 8
                         }
@@ -1515,6 +1516,12 @@ Window
                         {
                             id: _inputMethodsButton
                             popup: _inputMethodsPopup
+                        }
+
+                        Maui.Separator
+                        {
+                            Layout.preferredHeight: _inputMethodsLeadingSeparator.height
+                            height: _inputMethodsLeadingSeparator.height
                         }
 
                         VicinaeButton
