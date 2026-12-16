@@ -6,4 +6,4 @@ Exec=valenz
 Icon=preferences-system-windows
 Terminal=false
 Categories=System;Utility;
-StartupWMClass=org.maui.valenz
+StartupWMClass=org.nitrux.valenz

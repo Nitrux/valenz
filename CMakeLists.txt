@@ -59,25 +59,25 @@ find_package(LayerShellQt 6.0 REQUIRED)
 qt_policy(SET QTP0004 NEW)
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/org.maui.valenz.desktop.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/org.maui.valenz.desktop"
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/org.nitrux.valenz.desktop.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/org.nitrux.valenz.desktop"
     @ONLY
 )
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/data/polkit/org.nx.valenz.policy.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/org.nx.valenz.policy"
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/polkit/org.nitrux.valenz.policy.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/org.nitrux.valenz.policy"
     @ONLY
 )
 
 add_subdirectory(src)
 
 install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/org.maui.valenz.desktop"
+    "${CMAKE_CURRENT_BINARY_DIR}/org.nitrux.valenz.desktop"
     DESTINATION share/applications)
 
 install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/org.nx.valenz.policy"
+    "${CMAKE_CURRENT_BINARY_DIR}/org.nitrux.valenz.policy"
     DESTINATION share/polkit-1/actions)
 
 if(NOT TARGET uninstall)

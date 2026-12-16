@@ -5,7 +5,7 @@
 <policyconfig>
   <vendor>Nitrux</vendor>
   <vendor_url>https://nxos.org/</vendor_url>
-  <action id="org.nx.valenz.gpu-power-lease">
+  <action id="org.nitrux.valenz.gpu-power-lease">
     <description>Wake the selected AMD GPU for temperature monitoring</description>
     <message>Authentication is required to wake the selected AMD GPU while Control Center is open</message>
     <defaults>

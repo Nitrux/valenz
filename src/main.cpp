@@ -128,7 +128,7 @@ static void configureLayerShellWindow(QWindow *window, bool wantsActiveScreen)
     if (!layerShellWindow)
         return;
 
-    layerShellWindow->setScope(QStringLiteral("org.maui.valenz"));
+    layerShellWindow->setScope(QStringLiteral("org.nitrux.valenz"));
     layerShellWindow->setLayer(LayerShellQt::Window::LayerOverlay);
     layerShellWindow->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
     const int barHeight = window->property("barHeight").toInt();
@@ -161,7 +161,7 @@ static void configureLayerShellWindow(QWindow *window, bool wantsActiveScreen)
 
 static QString desktopFileNameForPortal()
 {
-    return QStringLiteral("org.maui.valenz");
+    return QStringLiteral("org.nitrux.valenz");
 }
 
 static bool isUsableScreen(const QScreen *screen)
@@ -204,7 +204,7 @@ int main(int argc, char *argv[])
     app.setApplicationDisplayName(QStringLiteral("Valenz"));
     app.setApplicationVersion(QStringLiteral("0.0.2"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("preferences-system-windows")));
-    app.setOrganizationName(QStringLiteral("Maui"));
+    app.setOrganizationName(QStringLiteral("Nitrux"));
 
     QString instanceDirectory =
         QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
@@ -217,7 +217,7 @@ int main(int argc, char *argv[])
     }
 
     QLockFile instanceLock(
-        QDir(instanceDirectory).filePath(QStringLiteral("org.maui.valenz.lock")));
+        QDir(instanceDirectory).filePath(QStringLiteral("org.nitrux.valenz.lock")));
     if (!instanceLock.tryLock()) {
         if (instanceLock.error() == QLockFile::LockFailedError) {
             qInfo() << "Valenz is already running.";
@@ -233,7 +233,7 @@ int main(int argc, char *argv[])
         app.setDesktopFileName(desktopFileName);
 
     aboutData.setProductName(QByteArrayLiteral("nitrux/valenz"));
-    aboutData.setOrganizationDomain(QByteArrayLiteral("org.maui.valenz"));
+    aboutData.setOrganizationDomain(QByteArrayLiteral("org.nitrux.valenz"));
     if (!desktopFileName.isEmpty())
         aboutData.setDesktopFileName(desktopFileName.toUtf8());
     aboutData.setProgramLogo(app.windowIcon());
