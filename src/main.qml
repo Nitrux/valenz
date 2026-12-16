@@ -842,12 +842,16 @@ Window
         property Item anchorItem
         property QtObject rootWindow: root
         property QtObject bridge: inputMethodsClient
+        property bool keyboardLayoutsOnly: false
+        readonly property string currentSelection: keyboardLayoutsOnly ? valenzBridge.currentKeyboardLayout : bridge.current
+        readonly property var entries: keyboardLayoutsOnly ? valenzBridge.keyboardLayouts : bridge.methods
         property Item overlayItem: root.contentItem
         property int reopenGuardMs: 180
         property double _lastClosedAtMs: -1
         property int _geometryRevision: 0
         property bool _fadeOutPending: false
         property bool _panelOpen: false
+        property string _pendingInputMethod: ""
 
         readonly property int _fadeInDurationMs: 25
         readonly property int _fadeOutDurationMs: 100
@@ -879,8 +883,9 @@ Window
             return Math.max(0, screenGeometry.height - Math.max(_margin, targetY) - _margin)
         }
         readonly property int _preferredPanelHeight:
-            Math.min(Math.max(_rowHeight, bridge ? Math.max(1, bridge.methods.length) * _rowHeight : 0) + (_panelInsetY * 2), _baseUnit * 20)
-        readonly property var methodsModel: bridge && bridge.methods.length ? bridge.methods : [{ id: "", name: bridge && bridge.available ? i18n("No input methods enabled") : i18n("Input methods unavailable") }]
+            Math.min(Math.max(_rowHeight, Math.max(1, entries.length) * _rowHeight) + (_panelInsetY * 2), _baseUnit * 20)
+        readonly property var methodsModel: entries.length ? entries : [{ id: "", name: keyboardLayoutsOnly
+            ? i18n("No keyboard layouts available") : bridge && bridge.available ? i18n("No input methods enabled") : i18n("Input methods unavailable") }]
 
         Maui.Theme.colorSet: Maui.Theme.View
 
@@ -933,9 +938,9 @@ Window
             return Qt.rect(0, 0, 0, 0)
         }
 
-        function toggleFromAnchor(item)
+        function toggleFromAnchor(item, layoutsOnly)
         {
-            if (visible && anchorItem === item)
+            if (visible && anchorItem === item && keyboardLayoutsOnly === layoutsOnly)
             {
                 close()
                 return
@@ -948,6 +953,7 @@ Window
                 forceClose()
 
             anchorItem = item
+            keyboardLayoutsOnly = layoutsOnly
             open()
         }
 
@@ -1027,6 +1033,13 @@ Window
                 _inputMethodsFadeouttimer.stop()
                 _panelOpen = false
                 _lastClosedAtMs = Date.now()
+                if (_pendingInputMethod.length)
+                {
+                    const id = _pendingInputMethod
+                    _pendingInputMethod = ""
+                    // Select after the popup releases focus to the previous input context.
+                    Qt.callLater(function() { bridge.select(id) })
+                }
             }
         }
 
@@ -1176,12 +1189,12 @@ Window
                         width: ListView.view ? ListView.view.width : _inputMethodsPopup._preferredPanelWidth
                         height: Math.max(_inputMethodsPopup._rowHeight, _inputMethodRowLayout.implicitHeight + Maui.Style.space.tiny * 2)
                         radius: Maui.Style.radiusV
-                        color: modelData.id === _inputMethodsPopup.bridge.current
+                        color: modelData.id === _inputMethodsPopup.currentSelection
                                ? Qt.alpha(Maui.Theme.highlightColor, 0.22)
                                : hoveredArea.containsMouse ? Qt.alpha(Maui.Theme.hoverColor, 0.7)
                                                            : Maui.Theme.alternateBackgroundColor
                         border.width: Maui.Style.units.gridUnit / 20
-                        border.color: modelData.id === _inputMethodsPopup.bridge.current
+                        border.color: modelData.id === _inputMethodsPopup.currentSelection
                                       ? Qt.alpha(Maui.Theme.highlightColor, 0.65)
                                       : Qt.alpha(Maui.Theme.textColor, 0.10)
 
@@ -1191,10 +1204,13 @@ Window
                             anchors.fill: parent
                             z: 1
                             hoverEnabled: true
-                            enabled: modelData.id.length > 0 && modelData.id !== _inputMethodsPopup.bridge.current
+                            enabled: modelData.id.length > 0 && modelData.id !== _inputMethodsPopup.currentSelection
                             onClicked:
                             {
-                                _inputMethodsPopup.bridge.select(modelData.id)
+                                if (_inputMethodsPopup.keyboardLayoutsOnly)
+                                    valenzBridge.selectKeyboardLayout(modelData.id)
+                                else
+                                    _inputMethodsPopup._pendingInputMethod = modelData.id
                                 _inputMethodsPopup.close()
                             }
                         }
@@ -1222,7 +1238,7 @@ Window
 
                             RadioButton
                             {
-                                checked: modelData.id.length > 0 && modelData.id === _inputMethodsPopup.bridge.current
+                                checked: modelData.id.length > 0 && modelData.id === _inputMethodsPopup.currentSelection
                                 enabled: false
                                 text: ""
                                 padding: 0

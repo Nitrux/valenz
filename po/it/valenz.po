@@ -701,3 +701,11 @@ msgstr "Passaggio al gruppo %1"
 #: src/controllers/valenzbridge_notifications.cpp
 msgid "Do not show again"
 msgstr "Non mostrare più"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Keyboard layouts"
+msgstr "Disposizioni della tastiera"
+
+#: src/main.qml
+msgid "No keyboard layouts available"
+msgstr "Nessuna disposizione della tastiera disponibile"

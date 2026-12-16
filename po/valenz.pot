@@ -418,3 +418,11 @@ msgstr ""
 #: src/controllers/valenzbridge_notifications.cpp
 msgid "Do not show again"
 msgstr ""
+
+#: src/modules/InputMethodsButton.qml
+msgid "Keyboard layouts"
+msgstr ""
+
+#: src/main.qml
+msgid "No keyboard layouts available"
+msgstr ""

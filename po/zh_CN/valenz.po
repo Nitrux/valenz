@@ -699,3 +699,11 @@ msgstr "已切换到分组 %1"
 #: src/controllers/valenzbridge_notifications.cpp
 msgid "Do not show again"
 msgstr "不再显示"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Keyboard layouts"
+msgstr "键盘布局"
+
+#: src/main.qml
+msgid "No keyboard layouts available"
+msgstr "没有可用的键盘布局"

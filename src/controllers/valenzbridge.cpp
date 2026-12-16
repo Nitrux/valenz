@@ -84,6 +84,7 @@ ValenzBridge::ValenzBridge(QObject *parent)
     m_weatherRefreshTimer->setTimerType(Qt::CoarseTimer);
     connect(m_weatherRefreshTimer, &QTimer::timeout, this, &ValenzBridge::refreshWeather);
     updateWeatherRefreshTimerInterval();
+    refreshKeyboardLayouts();
     refreshWorkspaceState();
     refreshFocusedWindowState();
     connectHyprlandEventSocket();

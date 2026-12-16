@@ -12,6 +12,81 @@ constexpr qsizetype kMaximumHyprlandEventLineBytes = 16 * 1024;
 constexpr qint64 kHyprlandReadChunkBytes = 4096;
 }
 
+void ValenzBridge::refreshKeyboardLayouts()
+{
+    QJsonValue devices;
+    QVariantList layouts;
+    QString current;
+    if (runHyprctlJson(QStringList { QStringLiteral("-j"), QStringLiteral("devices") }, &devices))
+    {
+        const auto keyboards = devices.toObject().value(QStringLiteral("keyboards")).toArray();
+        QJsonObject keyboard;
+        for (const auto &value : keyboards)
+        {
+            if (keyboard.isEmpty() || value.toObject().value(QStringLiteral("main")).toBool())
+                keyboard = value.toObject();
+            if (value.toObject().value(QStringLiteral("main")).toBool())
+                break;
+        }
+        const auto codes = keyboard.value(QStringLiteral("layout")).toString().split(QLatin1Char(','));
+        const auto variants = keyboard.value(QStringLiteral("variant")).toString().split(QLatin1Char(','));
+        const int active = keyboard.value(QStringLiteral("active_layout_index")).toInt(-1);
+        for (int index = 0; index < codes.size(); ++index)
+        {
+            const QString code = codes.at(index).trimmed();
+            if (code.isEmpty())
+                continue;
+            const QString variant = variants.value(index).trimmed();
+            const QString id = QString::number(index);
+            QString label = code == QLatin1String("latam") ? QStringLiteral("LatAm") : code.toUpper();
+            if (!variant.isEmpty())
+                label += QStringLiteral(" (%1)").arg(QString(variant).replace(QLatin1Char('_'), QLatin1Char(' ')));
+            layouts.append(QVariantMap {{QStringLiteral("id"), id}, {QStringLiteral("name"), label},
+                                        {QStringLiteral("layout"), code}, {QStringLiteral("variant"), variant}});
+            if (index == active)
+                current = id;
+        }
+    }
+    if (layouts != m_keyboardLayouts || current != m_currentKeyboardLayout)
+    {
+        m_keyboardLayouts = layouts;
+        m_currentKeyboardLayout = current;
+        Q_EMIT keyboardLayoutsChanged();
+    }
+}
+
+void ValenzBridge::selectKeyboardLayout(const QString &id)
+{
+    QVariantMap selected;
+    for (const auto &layout : std::as_const(m_keyboardLayouts))
+        if (layout.toMap().value(QStringLiteral("id")).toString() == id)
+            selected = layout.toMap();
+    if (selected.isEmpty())
+        return;
+
+    QJsonValue devices;
+    if (!runHyprctlJson(QStringList { QStringLiteral("-j"), QStringLiteral("devices") }, &devices))
+        return;
+    for (const auto &value : devices.toObject().value(QStringLiteral("keyboards")).toArray())
+    {
+        const auto keyboard = value.toObject();
+        const QString name = keyboard.value(QStringLiteral("name")).toString();
+        if (name.isEmpty())
+            continue;
+        const auto codes = keyboard.value(QStringLiteral("layout")).toString().split(QLatin1Char(','));
+        const auto variants = keyboard.value(QStringLiteral("variant")).toString().split(QLatin1Char(','));
+        for (int index = 0; index < codes.size(); ++index)
+        {
+            if (codes.at(index).trimmed() != selected.value(QStringLiteral("layout")).toString()
+                || variants.value(index).trimmed() != selected.value(QStringLiteral("variant")).toString())
+                continue;
+            runHyprctlDispatch(QStringList { QStringLiteral("switchxkblayout"), name, QString::number(index) });
+            break;
+        }
+    }
+    refreshKeyboardLayouts();
+}
+
 void ValenzBridge::goToPreviousWorkspace()
 {
     if (!dispatchWorkspaceFocus(QStringLiteral("-1")))
@@ -326,6 +401,7 @@ void ValenzBridge::connectHyprlandEventSocket()
     {
         m_hyprlandEventSocket = new QLocalSocket(this);
 
+        connect(m_hyprlandEventSocket, &QLocalSocket::connected, this, &ValenzBridge::refreshKeyboardLayouts);
         connect(m_hyprlandEventSocket, &QLocalSocket::readyRead, this, &ValenzBridge::handleHyprlandEventData);
 
         connect(m_hyprlandEventSocket, &QLocalSocket::disconnected, this,
@@ -415,6 +491,9 @@ void ValenzBridge::handleHyprlandEventLine(const QString &line)
         return;
 
     const QString eventName = line.left(separatorIndex).trimmed();
+
+    if (eventName == QLatin1String("activelayout") || eventName == QLatin1String("configreloaded"))
+        refreshKeyboardLayouts();
 
     if (isWorkspaceRelatedHyprlandEvent(eventName))
         scheduleWorkspaceStateRefresh(50);

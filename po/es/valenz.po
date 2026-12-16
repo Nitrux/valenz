@@ -720,3 +720,11 @@ msgstr "Se cambió al grupo %1"
 #: src/controllers/valenzbridge_notifications.cpp
 msgid "Do not show again"
 msgstr "No volver a mostrar"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Keyboard layouts"
+msgstr "Distribuciones de teclado"
+
+#: src/main.qml
+msgid "No keyboard layouts available"
+msgstr "No hay distribuciones de teclado disponibles"

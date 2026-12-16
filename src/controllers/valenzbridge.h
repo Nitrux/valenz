@@ -24,6 +24,8 @@ class QTimer;
 class ValenzBridge : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QVariantList keyboardLayouts READ keyboardLayouts NOTIFY keyboardLayoutsChanged FINAL)
+    Q_PROPERTY(QString currentKeyboardLayout READ currentKeyboardLayout NOTIFY keyboardLayoutsChanged FINAL)
     Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged FINAL)
     Q_PROPERTY(int currentWorkspace READ currentWorkspace WRITE setCurrentWorkspace NOTIFY currentWorkspaceChanged FINAL)
     Q_PROPERTY(int workspaceCount READ workspaceCount WRITE setWorkspaceCount NOTIFY workspaceCountChanged FINAL)
@@ -283,6 +285,10 @@ public:
     Q_INVOKABLE void goToPreviousWorkspace();
     Q_INVOKABLE void goToNextWorkspace();
     Q_INVOKABLE void moveWindowToWorkspace(const QString &address, int workspace);
+    QVariantList keyboardLayouts() const { return m_keyboardLayouts; }
+    QString currentKeyboardLayout() const { return m_currentKeyboardLayout; }
+    Q_INVOKABLE void refreshKeyboardLayouts();
+    Q_INVOKABLE void selectKeyboardLayout(const QString &id);
     Q_INVOKABLE bool refreshWorkspaceState();
     Q_INVOKABLE void focusWindow(const QString &address);
     Q_INVOKABLE void refreshSharedSettings();
@@ -299,6 +305,7 @@ public:
     Q_INVOKABLE void openAgenda();
 
 Q_SIGNALS:
+    void keyboardLayoutsChanged();
     void enabledChanged(bool enabled);
     void currentWorkspaceChanged(int currentWorkspace);
     void workspaceCountChanged(int workspaceCount);
@@ -564,6 +571,8 @@ private:
     QFileSystemWatcher *m_kdeGlobalsWatcher = nullptr;
     QTimer *m_kdeGlobalsReloadTimer = nullptr;
     QTimer *m_configReloadTimer = nullptr;
+    QVariantList m_keyboardLayouts;
+    QString m_currentKeyboardLayout;
     QLocalSocket *m_hyprlandEventSocket = nullptr;
     QByteArray m_hyprlandEventBuffer;
     bool m_discardOversizedHyprlandEvent = false;

@@ -13,6 +13,7 @@ ToolButton
     readonly property color activeContentColor: vicinaeButton.icon.color
 
     display: ToolButton.IconOnly
+    down: pressed || _leftClickArea.pressed || _rightClickArea.pressed
     padding: Maui.Style.space.small
     ToolTip.visible: false
     ToolTip.text: ""
@@ -23,6 +24,36 @@ ToolButton
             valenzBridge.toggleVicinae()
     }
 
+
+    MouseArea
+    {
+        id: _leftClickArea
+        parent: vicinaeButton
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: parent.width / 2
+        z: vicinaeButton.contentItem.z + 1
+        preventStealing: true
+        onClicked: vicinaeButton.clicked()
+    }
+
+    MouseArea
+    {
+        id: _rightClickArea
+        parent: vicinaeButton
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: parent.width / 2
+        z: vicinaeButton.contentItem.z + 1
+        preventStealing: true
+        onClicked:
+        {
+            if (valenzBridge)
+                valenzBridge.openVicinaeClipboard()
+        }
+    }
 
     contentItem: RowLayout
     {
@@ -57,15 +88,6 @@ ToolButton
                 textFormat: Text.PlainText
                 renderType: Text.QtRendering
             }
-
-            TapHandler
-            {
-                onTapped:
-                {
-                    if (valenzBridge)
-                        valenzBridge.toggleVicinae()
-                }
-            }
         }
 
         Item
@@ -96,15 +118,6 @@ ToolButton
                 font.pointSize: Math.max(7, Math.round(parent.height * 0.65 * 0.75))
                 textFormat: Text.PlainText
                 renderType: Text.QtRendering
-            }
-
-            TapHandler
-            {
-                onTapped:
-                {
-                    if (valenzBridge)
-                        valenzBridge.openVicinaeClipboard()
-                }
             }
         }
     }

@@ -1,38 +1,93 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
+
 import org.mauikit.controls as Maui
 
 ToolButton
 {
     id: control
+
     property var popup
     readonly property var client: inputMethodsClient
-    readonly property string currentLabel: {
-        for (const method of client.methods)
-        {
-            if (method.id !== client.current) continue
-            if (!method.id.startsWith("keyboard-")) return method.label || ""
+    readonly property color activeContentColor: control.icon.color
 
-            const parts = method.id.substring("keyboard-".length).split("-")
-            const layout = parts.shift()
-            const abbreviation = layout === "latam" ? "LatAm" : layout.toUpperCase()
-            const variant = parts.join(" ").replace(/_/g, " ").split(" ")
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
-            return variant.length ? abbreviation + " " + variant : abbreviation
-        }
-        return ""
-    }
-    icon.name: "maui-settings-input"
-    text: currentLabel
-    display: ToolButton.TextBesideIcon
-    font.pointSize: Maui.Style.fontSizes.small
-    font.weight: Maui.Style.defaultFont.weight
+    display: ToolButton.IconOnly
+    down: pressed || _leftClickArea.pressed || _rightClickArea.pressed
     padding: Maui.Style.space.small
-    Accessible.name: i18n("Input Methods")
     ToolTip.visible: false
     ToolTip.text: ""
-    onClicked: {
-        client.refresh()
-        if (popup) popup.toggleFromAnchor(control)
+
+    onClicked:
+    {
+        valenzBridge.refreshKeyboardLayouts()
+        if (popup) popup.toggleFromAnchor(control, true)
+    }
+
+    MouseArea
+    {
+        id: _leftClickArea
+        parent: control
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: parent.width / 2
+        z: control.contentItem.z + 1
+        preventStealing: true
+        onClicked: control.clicked()
+    }
+
+    MouseArea
+    {
+        id: _rightClickArea
+        parent: control
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: parent.width / 2
+        z: control.contentItem.z + 1
+        preventStealing: true
+        onClicked:
+        {
+            control.client.refresh()
+            if (control.popup) control.popup.toggleFromAnchor(control, false)
+        }
+    }
+
+    contentItem: RowLayout
+    {
+        spacing: Maui.Style.iconSizes.small
+
+        Item
+        {
+            Layout.alignment: Qt.AlignVCenter
+            implicitWidth: Maui.Style.iconSizes.small
+            implicitHeight: Maui.Style.iconSizes.small
+
+            Maui.Icon
+            {
+                anchors.centerIn: parent
+                width: Maui.Style.iconSizes.small
+                height: Maui.Style.iconSizes.small
+                source: "maui-settings-input"
+                color: control.activeContentColor
+            }
+        }
+
+        Item
+        {
+            Layout.alignment: Qt.AlignVCenter
+            implicitWidth: Maui.Style.iconSizes.small
+            implicitHeight: Maui.Style.iconSizes.small
+
+            Maui.Icon
+            {
+                anchors.centerIn: parent
+                width: Maui.Style.iconSizes.small
+                height: Maui.Style.iconSizes.small
+                source: "valenz-input-method-select"
+                color: control.activeContentColor
+            }
+        }
     }
 }

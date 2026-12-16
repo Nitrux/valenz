@@ -701,3 +701,11 @@ msgstr "Zur Gruppe %1 gewechselt"
 #: src/controllers/valenzbridge_notifications.cpp
 msgid "Do not show again"
 msgstr "Nicht erneut anzeigen"
+
+#: src/modules/InputMethodsButton.qml
+msgid "Keyboard layouts"
+msgstr "Tastaturbelegungen"
+
+#: src/main.qml
+msgid "No keyboard layouts available"
+msgstr "Keine Tastaturbelegungen verfügbar"
