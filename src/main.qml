@@ -998,7 +998,7 @@ Window
                 if (_inputMethodsPopup._fadeOutPending)
                 {
                     _inputMethodsPopup._fadeOutPending = false
-                    visible = false
+                    _inputMethodsPopup.visible = false
                 }
             }
         }
