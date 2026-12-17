@@ -3,9 +3,13 @@
 
 #include "valenzbridge.h"
 #include "valenzbridge_p.h"
+#include "gpuusage.h"
 #include "mauikit_system_control.h"
 
 #include <QElapsedTimer>
+#include <QLibrary>
+#include <QMutex>
+#include <QMutexLocker>
 #include <QDir>
 #include <QFile>
 #include <QTextStream>
@@ -16,6 +20,10 @@
 #include <QSettings>
 #include <QTimer>
 #include <QThreadPool>
+
+#include <chrono>
+#include <limits>
+#include <utility>
 
 namespace
 {
@@ -339,6 +347,82 @@ int readSensorValue(const QString &path, int divisor = 1)
     return ok && value >= 0 ? qRound(double(value) / divisor) : -1;
 }
 
+int readIntelUsage(const QString &device)
+{
+    // Sampling runs in the thread pool; retain counters across refreshes and
+    // serialize access when more than one bridge is collecting resources.
+    static QMutex mutex;
+    const QMutexLocker locker(&mutex);
+    struct Sample
+    {
+        GpuUsage::Clients clients;
+        std::chrono::steady_clock::time_point time;
+    };
+    static std::map<std::string, Sample> samples;
+    const auto pciId = QDir(device).canonicalPath().section(QLatin1Char('/'), -1).toStdString();
+    GpuUsage::Clients clients;
+    const QDir proc(QStringLiteral("/proc"));
+    for (const QString &pid : proc.entryList(QDir::Dirs | QDir::NoDotAndDotDot))
+    {
+        bool numeric = false;
+        pid.toUInt(&numeric);
+        if (!numeric)
+            continue;
+        const QDir fdinfo(proc.filePath(pid + QStringLiteral("/fdinfo")));
+        for (const QString &fd : fdinfo.entryList(QDir::Files))
+        {
+            std::istringstream input(readSensorText(fdinfo.filePath(fd)).toStdString());
+            auto client = GpuUsage::readClient(input);
+            if (client.device == pciId && !client.id.empty() && !client.counters.empty())
+            {
+                // Shared descriptors in the same or different processes refer
+                // to one DRM client and must only be counted once.
+                const auto id = client.id;
+                clients.emplace(id, std::move(client));
+            }
+        }
+    }
+    const auto now = std::chrono::steady_clock::now();
+    auto &previous = samples[pciId];
+    const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(now - previous.time).count();
+    const int usage = GpuUsage::percentage(clients, previous.clients, elapsed > 0 ? elapsed : 0);
+    previous = {std::move(clients), now};
+    return usage;
+}
+
+void readNvidiaLibraryMetrics(const QString &device, ControlCenterSystemResourcesSnapshot *snapshot)
+{
+    // NVML ships with the driver even when the nvidia-smi utility is absent.
+    // Load it optionally so other GPU vendors require no NVIDIA dependency.
+    QLibrary library(QStringLiteral("libnvidia-ml.so.1"));
+    using Device = struct nvmlDevice_st *;
+    struct Utilization { unsigned int gpu; unsigned int memory; };
+    struct Memory { unsigned long long total; unsigned long long free; unsigned long long used; };
+    const auto init = reinterpret_cast<int (*)()>(library.resolve("nvmlInit_v2"));
+    const auto shutdown = reinterpret_cast<int (*)()>(library.resolve("nvmlShutdown"));
+    const auto findDevice = reinterpret_cast<int (*)(const char *, Device *)>(library.resolve("nvmlDeviceGetHandleByPciBusId_v2"));
+    if (!init || !shutdown || !findDevice || init() != 0)
+        return;
+    Device handle = nullptr;
+    const QByteArray pciId = QDir(device).canonicalPath().section(QLatin1Char('/'), -1).toLatin1();
+    if (findDevice(pciId.constData(), &handle) == 0)
+    {
+        const auto utilization = reinterpret_cast<int (*)(Device, Utilization *)>(library.resolve("nvmlDeviceGetUtilizationRates"));
+        const auto temperature = reinterpret_cast<int (*)(Device, unsigned int, unsigned int *)>(library.resolve("nvmlDeviceGetTemperature"));
+        const auto memory = reinterpret_cast<int (*)(Device, Memory *)>(library.resolve("nvmlDeviceGetMemoryInfo"));
+        Utilization usage = {};
+        unsigned int degrees = 0;
+        Memory vram = {};
+        if (utilization && utilization(handle, &usage) == 0 && usage.gpu <= 100)
+            snapshot->gpuPercentage = int(usage.gpu);
+        if (temperature && temperature(handle, 0, &degrees) == 0)
+            snapshot->gpuTemperature = int(degrees);
+        if (memory && memory(handle, &vram) == 0 && vram.total > 0)
+            snapshot->vramPercentage = qRound(qBound(0.0, 100.0 * double(vram.used) / double(vram.total), 100.0));
+    }
+    shutdown();
+}
+
 void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, const QString &gpuTemperatureDevice)
 {
     const QDir hwmon(QStringLiteral("/sys/class/hwmon"));
@@ -369,6 +453,26 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
         else
             devices.append(device);
     }
+    // NVIDIA may be present without a DRM card (for example with modesetting
+    // disabled). Include PCI display controllers that DRM did not enumerate.
+    const QDir pci(QStringLiteral("/sys/bus/pci/devices"));
+    for (const QString &entry : pci.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
+    {
+        const QString device = pci.filePath(entry);
+        bool ok = false;
+        const uint deviceClass = readSensorText(device + QStringLiteral("/class")).toUInt(&ok, 16);
+        if (!ok || (deviceClass >> 16) != 0x03)
+            continue;
+        bool found = false;
+        for (const QString &candidate : devices)
+            found = found || QDir(candidate).canonicalPath() == QDir(device).canonicalPath();
+        if (found)
+            continue;
+        if (readSensorText(device + QStringLiteral("/boot_vga")) == QStringLiteral("1"))
+            devices.prepend(device);
+        else
+            devices.append(device);
+    }
     if (devices.isEmpty())
         return;
 
@@ -385,6 +489,10 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
         }
     }
 
+    const QString vendor = readSensorText(selectedDevice + QStringLiteral("/vendor"));
+    if (vendor == QStringLiteral("0x10de"))
+        readNvidiaLibraryMetrics(selectedDevice, snapshot);
+
     const auto readNvidiaMetric = [](const QString &devicePath, const QString &metric, int *value) {
         if (readSensorText(devicePath + QStringLiteral("/vendor")) != QStringLiteral("0x10de"))
             return false;
@@ -396,26 +504,29 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
                  QStringLiteral("--format=csv,noheader,nounits")}, &output, 1000))
             return false;
         bool ok = false;
-        const int parsed = output.trimmed().toInt(&ok);
-        if (!ok || parsed < 0)
+        const double parsed = output.trimmed().toDouble(&ok);
+        if (!ok || !qIsFinite(parsed) || parsed < 0 || parsed > std::numeric_limits<int>::max())
             return false;
-        *value = parsed;
+        *value = qRound(parsed);
         return true;
     };
 
     int usage = -1;
-    if (readNvidiaMetric(selectedDevice, QStringLiteral("utilization.gpu"), &usage))
+    if (snapshot->gpuPercentage < 0
+        && readNvidiaMetric(selectedDevice, QStringLiteral("utilization.gpu"), &usage) && usage <= 100)
         snapshot->gpuPercentage = usage;
-    else if (readSensorText(selectedDevice + QStringLiteral("/vendor")) != QStringLiteral("0x10de"))
+    if (snapshot->gpuPercentage < 0)
     {
         usage = readSensorValue(selectedDevice + QStringLiteral("/gpu_busy_percent"));
-        if (usage <= 100)
+        if (usage >= 0 && usage <= 100)
             snapshot->gpuPercentage = usage;
+        else if (vendor == QStringLiteral("0x8086"))
+            snapshot->gpuPercentage = readIntelUsage(selectedDevice);
     }
 
     quint64 vramUsed = 0;
     quint64 vramTotal = 0;
-    if (readSensorText(selectedDevice + QStringLiteral("/vendor")) == QStringLiteral("0x10de"))
+    if (vendor == QStringLiteral("0x10de") && snapshot->vramPercentage < 0)
     {
         int used = -1;
         int total = -1;
@@ -426,7 +537,7 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
             vramTotal = total;
         }
     }
-    else
+    if (snapshot->vramPercentage < 0 && vramTotal == 0)
     {
         bool usedOk = false;
         bool totalOk = false;
@@ -438,7 +549,8 @@ void collectHardwareMetrics(ControlCenterSystemResourcesSnapshot *snapshot, cons
     if (vramTotal > 0)
         snapshot->vramPercentage = qRound(qBound(0.0, 100.0 * double(vramUsed) / double(vramTotal), 100.0));
 
-    if (readNvidiaMetric(selectedDevice, QStringLiteral("temperature.gpu"), &snapshot->gpuTemperature))
+    if (snapshot->gpuTemperature >= 0
+        || readNvidiaMetric(selectedDevice, QStringLiteral("temperature.gpu"), &snapshot->gpuTemperature))
         return;
 
     const QDir gpuHwmon(selectedDevice + QStringLiteral("/hwmon"));
