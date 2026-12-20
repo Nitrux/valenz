@@ -252,6 +252,31 @@ SystemTrayController::SystemTrayController(QObject *parent)
     connect(m_watcherServiceWatcher, &QDBusServiceWatcher::serviceOwnerChanged,
             this, &SystemTrayController::onWatcherServiceOwnerChanged);
 
+    auto *itemWatcher = new QDBusServiceWatcher(this);
+    itemWatcher->setConnection(QDBusConnection::sessionBus());
+    itemWatcher->setWatchMode(QDBusServiceWatcher::WatchForUnregistration);
+    connect(this, &SystemTrayController::registeredStatusNotifierItemsChanged, itemWatcher, [this, itemWatcher]() {
+        QStringList services;
+        for (const QString &itemId : std::as_const(m_registeredItemIds))
+        {
+            const QString service = itemId.section(QLatin1Char('/'), 0, 0);
+            if (!service.isEmpty() && !services.contains(service))
+                services.append(service);
+        }
+        itemWatcher->setWatchedServices(services);
+    });
+    connect(itemWatcher, &QDBusServiceWatcher::serviceUnregistered, this, [this](const QString &service) {
+        if (!m_ownsWatcher)
+            return;
+
+        const QStringList itemIds = m_registeredItemIds;
+        for (const QString &itemId : itemIds)
+        {
+            if (itemId.section(QLatin1Char('/'), 0, 0) == service)
+                onStatusNotifierItemUnregistered(itemId);
+        }
+    });
+
     m_refreshTimer = new QTimer(this);
     m_refreshTimer->setTimerType(Qt::CoarseTimer);
     m_refreshTimer->setInterval(15000);
@@ -483,22 +508,18 @@ void SystemTrayController::onStatusNotifierItemRegistered(const QString &itemId)
 void SystemTrayController::onStatusNotifierItemUnregistered(const QString &itemId)
 {
     const int row = indexOfItemId(itemId);
-    if (row < 0)
-        return;
-
-    beginRemoveRows(QModelIndex(), row, row);
-    m_items.removeAt(row);
-    endRemoveRows();
-    Q_EMIT countChanged();
-
-    if (m_ownsWatcher)
+    if (row >= 0)
     {
-        const int idIndex = m_registeredItemIds.indexOf(itemId);
-        if (idIndex >= 0)
-        {
-            m_registeredItemIds.removeAt(idIndex);
-            Q_EMIT registeredStatusNotifierItemsChanged();
-        }
+        beginRemoveRows(QModelIndex(), row, row);
+        m_items.removeAt(row);
+        endRemoveRows();
+        Q_EMIT countChanged();
+    }
+
+    if (m_ownsWatcher && m_registeredItemIds.removeOne(itemId))
+    {
+        Q_EMIT registeredStatusNotifierItemsChanged();
+        Q_EMIT StatusNotifierItemUnregistered(itemId);
     }
 }
 

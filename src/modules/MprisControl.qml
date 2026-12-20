@@ -11,12 +11,53 @@ Item
 
     property QtObject bridge
     property var popup
+    property real availableWidth: Number.POSITIVE_INFINITY
+    readonly property bool minimal: !!popup && availableWidth < _mediaControls.implicitWidth
+    readonly property real detailsWidth: _artFrame.implicitWidth + _mediaPrimaryTextWrap.implicitWidth
+                                         + 2 * _mediaGrid.columnSpacing
+    readonly property bool showDetails: availableWidth >= detailsWidth + _mediaControls.implicitWidth
     property Item popupAnchorMarker: _popupAnchorMarker
     readonly property int actionsButtonHeight: _mediaControls.implicitHeight
 
     Layout.fillWidth: false
-    implicitHeight: visible ? Math.max(_artFrame.implicitHeight, _mediaGrid.implicitHeight) : 0
-    implicitWidth: visible ? _mediaGrid.implicitWidth : 0
+    implicitHeight: visible ? Math.max(_artFrame.implicitHeight, _mediaGrid.implicitHeight, _mediaControls.implicitHeight) : 0
+    implicitWidth:
+    {
+        if (!visible)
+            return 0
+
+        const expandedWidth = _mediaControls.implicitWidth + detailsOpacity * detailsWidth
+        const animatedWidth = expandedWidth + buttonOpacity * (_mediaButton.implicitWidth - expandedWidth)
+        return transitioning ? Math.min(animatedWidth, Math.max(_mediaButton.implicitWidth, availableWidth))
+                             : animatedWidth
+    }
+    clip: transitioning
+
+    property real detailsOpacity: showDetails ? 1 : 0
+    property real buttonOpacity: minimal ? 1 : 0
+    readonly property bool transitioning: _detailsAnimation.running || _buttonAnimation.running
+
+    Behavior on detailsOpacity
+    {
+        enabled: !!mprisControl.popup && Maui.Style.enableEffects
+        NumberAnimation
+        {
+            id: _detailsAnimation
+            duration: Maui.Style.units.shortDuration
+            easing.type: Easing.InOutCubic
+        }
+    }
+
+    Behavior on buttonOpacity
+    {
+        enabled: !!mprisControl.popup && Maui.Style.enableEffects
+        NumberAnimation
+        {
+            id: _buttonAnimation
+            duration: Maui.Style.units.shortDuration
+            easing.type: Easing.InOutCubic
+        }
+    }
 
     function cleanText(value)
     {
@@ -34,17 +75,38 @@ Item
             mprisControl.popup.open()
     }
 
+    ToolButton
+    {
+        id: _mediaButton
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        opacity: mprisControl.buttonOpacity
+        visible: opacity > 0
+        enabled: mprisControl.minimal
+        icon.name: "multimedia-player"
+        text: i18n("Media controls")
+        display: ToolButton.IconOnly
+        onClicked: mprisControl.toggleSourcesPopup()
+    }
+
     GridLayout
     {
         id: _mediaGrid
-        anchors.fill: parent
-        columns: 3
+        opacity: 1 - mprisControl.buttonOpacity
+        visible: opacity > 0
+        enabled: !mprisControl.minimal
+        anchors.right: _mediaControls.left
+        anchors.rightMargin: columnSpacing
+        anchors.verticalCenter: parent.verticalCenter
+        height: parent.height
+        columns: 2
         columnSpacing: Maui.Style.space.medium
         rowSpacing: 0
 
         Rectangle
         {
             id: _artFrame
+            opacity: mprisControl.detailsOpacity
             Layout.row: 0
             Layout.column: 0
             Layout.rowSpan: 2
@@ -96,6 +158,7 @@ Item
         Item
         {
             id: _mediaPrimaryTextWrap
+            opacity: mprisControl.detailsOpacity
             Layout.row: 0
             Layout.column: 1
             Layout.preferredWidth: implicitWidth
@@ -110,6 +173,7 @@ Item
             HoverHandler
             {
                 id: _mediaPrimaryHover
+                enabled: mprisControl.detailsOpacity > 0
             }
 
             onScrollingChanged:
@@ -197,6 +261,7 @@ Item
         Item
         {
             id: _mediaSecondaryTextWrap
+            opacity: mprisControl.detailsOpacity
             Layout.row: 1
             Layout.column: 1
             Layout.preferredWidth: _mediaPrimaryTextWrap.implicitWidth
@@ -226,49 +291,53 @@ Item
                 }
             }
         }
+    }
 
-        Maui.ToolActions
+    Maui.ToolActions
+    {
+        id: _mediaControls
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        opacity: _mediaGrid.opacity
+        visible: _mediaGrid.visible
+        enabled: _mediaGrid.enabled
+        display: ToolButton.IconOnly
+        checkable: false
+        autoExclusive: false
+        expanded: true
+
+        actions: mprisControl.popup ? [sourcesAction, previousAction, playPauseAction, nextAction]
+                                    : [previousAction, playPauseAction, nextAction]
+
+        readonly property Action sourcesAction: Action
         {
-            id: _mediaControls
-            Layout.row: 0
-            Layout.column: 2
-            Layout.rowSpan: 2
-            Layout.alignment: Qt.AlignVCenter
-            display: ToolButton.IconOnly
-            checkable: false
-            autoExclusive: false
-            expanded: true
+            icon.name: "application-menu"
+            onTriggered: mprisControl.toggleSourcesPopup()
+        }
 
-            Action
-            {
-                icon.name: "application-menu"
-                onTriggered: mprisControl.toggleSourcesPopup()
-            }
+        readonly property Action previousAction: Action
+        {
+            icon.name: "media-skip-backward"
+            onTriggered: mprisControl.bridge.mediaPreviousTrack()
+        }
 
-            Action
-            {
-                icon.name: "media-skip-backward"
-                onTriggered: mprisControl.bridge.mediaPreviousTrack()
-            }
+        readonly property Action playPauseAction: Action
+        {
+            icon.name: mprisControl.bridge && mprisControl.bridge.mediaPlaying ? "media-playback-pause" : "media-playback-start"
+            onTriggered: mprisControl.bridge.mediaTogglePlayPause()
+        }
 
-            Action
-            {
-                icon.name: mprisControl.bridge && mprisControl.bridge.mediaPlaying ? "media-playback-pause" : "media-playback-start"
-                onTriggered: mprisControl.bridge.mediaTogglePlayPause()
-            }
-
-            Action
-            {
-                icon.name: "media-skip-forward"
-                onTriggered: mprisControl.bridge.mediaNextTrack()
-            }
+        readonly property Action nextAction: Action
+        {
+            icon.name: "media-skip-forward"
+            onTriggered: mprisControl.bridge.mediaNextTrack()
         }
     }
 
     Item
     {
         id: _popupAnchorMarker
-        x: _mediaControls.x + (_mediaControls.width / 2)
+        x: parent.width - (mprisControl.minimal ? _mediaButton.width : _mediaControls.width) / 2
         y: parent.height
         width: 1
         height: 1

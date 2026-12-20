@@ -11,6 +11,7 @@ Window
 {
     id: mprisSourcesPopup
 
+    property bool showPlaybackControls: false
     property Item anchorItem
     property QtObject rootWindow
     property QtObject bridge
@@ -258,7 +259,7 @@ Window
     {
         const sourceCount = _cardList ? _cardList.count : 0
         const contentHeight = sourceCount > 0
-                ? ((_cardList.contentHeight || 0) + (_panelInsetY * 2))
+                ? (_contentColumn.implicitHeight + (_panelInsetY * 2))
                 : _preferredPanelHeight
         return Math.min(contentHeight, _availableHeightFromAnchor())
     }
@@ -431,6 +432,14 @@ Window
                 id: _contentColumn
                 width: _contentFlick.width
                 spacing: Maui.Style.space.small
+
+                MprisControl
+                {
+                    Layout.alignment: Qt.AlignHCenter
+                    bridge: mprisSourcesPopup.bridge
+                    availableWidth: _contentFlick.width
+                    visible: mprisSourcesPopup.showPlaybackControls
+                }
 
                 ListView
                 {

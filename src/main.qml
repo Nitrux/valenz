@@ -825,6 +825,7 @@ Window
         bridge: valenzBridge
         overlayItem: root.contentItem
         anchorItem: _mprisControl.popupAnchorMarker
+        showPlaybackControls: _mprisControl.visible && _mprisControl.minimal
     }
 
     WorkspaceMovePopup
@@ -1476,41 +1477,81 @@ Window
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillHeight: true
                     implicitWidth: _rightSectionRow.implicitWidth
-                    implicitHeight: _rightSectionRow.implicitHeight
+                                   + (_mprisControl.visible ? _mprisControl.implicitWidth + _rightSectionRow.spacing : 0)
+
+                    MprisControl
+                    {
+                        id: _mprisControl
+                        anchors.right: _rightSectionRow.left
+                        anchors.rightMargin: _rightSectionRow.spacing
+                        anchors.verticalCenter: parent.verticalCenter
+                        bridge: valenzBridge
+                        popup: _mprisSourcesPopup
+                        visible: root.mprisModuleVisible
+                        availableWidth: _barLayout.width - _middleContentArea.x - _weatherBlock.x
+                                        - _weatherBlock.implicitWidth - _rightSectionRow.implicitWidth
+                                        - 2 * _rightSectionRow.spacing
+                    }
 
                     RowLayout
                     {
                         id: _rightSectionRow
+                        anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Maui.Style.space.medium
 
-                        MprisControl
+                        Item
                         {
-                            id: _mprisControl
-                            bridge: valenzBridge
-                            popup: _mprisSourcesPopup
-                            visible: root.mprisModuleVisible
-                        }
+                            // Include the tray's separator and both gaps in the animated width.
+                            property real trayWidth: systemTrayController && systemTrayController.count > 0
+                                                     ? _systemTray.implicitWidth + _traySeparator.implicitWidth + 2 * _trayRow.spacing
+                                                     : 0
+                            implicitWidth: trayWidth + (root.mprisModuleVisible ? _traySeparator.implicitWidth : 0)
+                            implicitHeight: _trayRow.implicitHeight
+                            Layout.rightMargin: root.mprisModuleVisible ? 0 : -_trayRow.spacing
+                            visible: root.mprisModuleVisible || trayWidth > 0
+                            clip: true
 
-                        Maui.Separator
-                        {
-                            Layout.preferredHeight: 8
-                            height: 8
-                            visible: root.mprisModuleVisible && (systemTrayController && systemTrayController.count > 0)
-                        }
+                            Behavior on trayWidth
+                            {
+                                enabled: Maui.Style.enableEffects
+                                NumberAnimation
+                                {
+                                    duration: 220
+                                    easing.type: Easing.InOutCubic
+                                }
+                            }
 
-                        SystemTray
-                        {
-                            id: _systemTray
-                            controller: systemTrayController
-                            rootWindow: root
-                        }
+                            RowLayout
+                            {
+                                id: _trayRow
+                                anchors.right: parent.right
+                                anchors.rightMargin: root.mprisModuleVisible ? 0 : spacing
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: _rightSectionRow.spacing
 
-                        Maui.Separator
-                        {
-                            Layout.preferredHeight: 8
-                            height: 8
-                            visible: root.mprisModuleVisible || (systemTrayController && systemTrayController.count > 0)
+                                Maui.Separator
+                                {
+                                    id: _traySeparator
+                                    Layout.preferredHeight: 8
+                                    height: 8
+                                    visible: root.mprisModuleVisible && (systemTrayController && systemTrayController.count > 0)
+                                }
+
+                                SystemTray
+                                {
+                                    id: _systemTray
+                                    controller: systemTrayController
+                                    rootWindow: root
+                                }
+
+                                Maui.Separator
+                                {
+                                    Layout.preferredHeight: 8
+                                    height: 8
+                                    visible: root.mprisModuleVisible || (systemTrayController && systemTrayController.count > 0)
+                                }
+                            }
                         }
 
                         ScreenCaptureButton
