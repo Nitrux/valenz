@@ -925,7 +925,7 @@ Window
                                 }
                                 Label
                                 {
-                                    text: controlCenter.bridge && !controlCenter.bridge.controlCenterBluetoothAvailable ? "Unavailable" : (controlCenter.bridge && controlCenter.bridge.controlCenterBluetoothState === "off" ? "Off" : "On")
+                                    text: controlCenter.bridge && !controlCenter.bridge.controlCenterBluetoothAvailable ? i18n("Unavailable") : (controlCenter.bridge && controlCenter.bridge.controlCenterBluetoothState === "off" ? i18n("Off") : i18n("On"))
                                     color: Maui.Theme.disabledTextColor
                                 }
                             }
@@ -1112,7 +1112,7 @@ Window
                             {
                                 spacing: 0
                                 Label { text: i18n("Night Light"); color: Maui.Theme.textColor; font.weight: Font.DemiBold }
-                                Label { text: controlCenter._nightLightAvailable ? (controlCenter._nightLightEnabled ? "On" : "Off") : "Unavailable"; color: Maui.Theme.disabledTextColor }
+                                Label { text: controlCenter._nightLightAvailable ? (controlCenter._nightLightEnabled ? i18n("On") : i18n("Off")) : i18n("Unavailable"); color: Maui.Theme.disabledTextColor }
                             }
 
                             Item { Layout.fillWidth: true }
@@ -1171,7 +1171,7 @@ Window
                             {
                                 spacing: 0
                                 Label { text: i18n("Do Not Disturb"); color: Maui.Theme.textColor; font.weight: Font.DemiBold }
-                                Label { text: controlCenter._dndEnabled ? "On" : "Off"; color: Maui.Theme.disabledTextColor }
+                                Label { text: controlCenter._dndEnabled ? i18n("On") : i18n("Off"); color: Maui.Theme.disabledTextColor }
                             }
 
                             Item { Layout.fillWidth: true }
