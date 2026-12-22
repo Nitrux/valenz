@@ -874,6 +874,7 @@ Item
 
                                                             ToolButton
                                                             {
+                                                                id: _olderNotificationDismissButton
                                                                 display: ToolButton.IconOnly
                                                                 padding: 0
                                                                 implicitWidth: 16
@@ -885,7 +886,7 @@ Item
                                                                 background: Rectangle
                                                                 {
                                                                     radius: Maui.Style.radiusV
-                                                                    color: hovered || down ? Maui.Theme.negativeBackgroundColor : "transparent"
+                                                                    color: _olderNotificationDismissButton.hovered || _olderNotificationDismissButton.down ? Maui.Theme.negativeBackgroundColor : "transparent"
                                                                 }
                                                                 enabled: !notificationsCenter._clearingAll
                                                                 onClicked:
@@ -901,7 +902,7 @@ Item
                                                             Layout.fillWidth: true
                                                             text: modelData.messageText
                                                             color: Qt.alpha(Maui.Theme.textColor, 0.87)
-                                                            wrapMode: Text.WordWrap
+                                                            wrapMode: Text.Wrap
                                                         }
 
                                                         RowLayout
