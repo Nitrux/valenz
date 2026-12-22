@@ -819,166 +819,186 @@ Item
                                             wrapMode: Text.WordWrap
                                         }
 
-                                        ColumnLayout
+                                        Item
                                         {
+                                            property real expansion: _groupCard._expanded ? 1 : 0
+
                                             Layout.fillWidth: true
-                                            visible: _groupCard._expanded && _groupCard._olderNotifications.length > 0
-                                            spacing: Maui.Style.space.small
+                                            Layout.topMargin: (expansion - 1) * Maui.Style.space.small
+                                            implicitHeight: _olderNotificationsLayout.implicitHeight * expansion
+                                            visible: expansion > 0 && _groupCard._olderNotifications.length > 0
+                                            clip: true
 
-                                            Repeater
+                                            Behavior on expansion
                                             {
-                                                model: _groupCard._olderNotifications
-
-                                                delegate: Maui.SectionItem
+                                                NumberAnimation
                                                 {
-                                                    id: _olderNotificationCard
-                                                    required property var modelData
-                                                    readonly property bool _replyExpanded: notificationsCenter._replyNotificationId === Number(modelData.notificationId)
+                                                    duration: Maui.Style.units.shortDuration
+                                                    easing.type: Easing.InOutCubic
+                                                }
+                                            }
 
-                                                    width: _groupCard.width - (notificationsCenter._cardPadding * 2)
-                                                    flat: false
-                                                    clip: true
-                                                    padding: notificationsCenter._cardPadding
-                                                    text: ""
-                                                    label2.text: ""
-                                                    template.visible: false
-                                                    background: Rectangle
+                                            ColumnLayout
+                                            {
+                                                id: _olderNotificationsLayout
+                                                width: parent.width
+                                                spacing: Maui.Style.space.small
+
+                                                Repeater
+                                                {
+                                                    model: _groupCard._olderNotifications
+
+                                                    delegate: Maui.SectionItem
                                                     {
-                                                        color: Maui.Theme.alternateBackgroundColor
-                                                        radius: Maui.Style.radiusV
-                                                        border.width: 1
-                                                        border.color: Qt.alpha(Maui.Theme.textColor, 0.10)
-                                                    }
+                                                        id: _olderNotificationCard
+                                                        required property var modelData
+                                                        readonly property bool _replyExpanded: notificationsCenter._replyNotificationId === Number(modelData.notificationId)
 
-                                                    ColumnLayout
-                                                    {
-                                                        Layout.fillWidth: true
-                                                        spacing: Maui.Style.space.small
+                                                        width: _groupCard.width - (notificationsCenter._cardPadding * 2)
+                                                        flat: false
+                                                        clip: true
+                                                        padding: notificationsCenter._cardPadding
+                                                        text: ""
+                                                        label2.text: ""
+                                                        template.visible: false
+                                                        background: Rectangle
+                                                        {
+                                                            color: Maui.Theme.alternateBackgroundColor
+                                                            radius: Maui.Style.radiusV
+                                                            border.width: 1
+                                                            border.color: Qt.alpha(Maui.Theme.textColor, 0.10)
+                                                        }
 
-                                                        RowLayout
+                                                        ColumnLayout
                                                         {
                                                             Layout.fillWidth: true
                                                             spacing: Maui.Style.space.small
 
-                                                            Label
-                                                            {
-                                                                Layout.alignment: Qt.AlignVCenter
-                                                                text: modelData.timestampText
-                                                                color: Qt.alpha(Maui.Theme.textColor, 0.7)
-                                                            }
-
-                                                            Item
+                                                            RowLayout
                                                             {
                                                                 Layout.fillWidth: true
-                                                            }
+                                                                spacing: Maui.Style.space.small
 
-                                                            ToolButton
-                                                            {
-                                                                id: _olderNotificationDismissButton
-                                                                display: ToolButton.IconOnly
-                                                                padding: 0
-                                                                implicitWidth: 16
-                                                                implicitHeight: 16
-                                                                icon.name: "window-close"
-                                                                icon.width: 16
-                                                                icon.height: 16
-                                                                icon.color: hovered || down ? Maui.Theme.negativeTextColor : Maui.Theme.textColor
-                                                                background: Rectangle
+                                                                Label
                                                                 {
-                                                                    radius: Maui.Style.radiusV
-                                                                    color: _olderNotificationDismissButton.hovered || _olderNotificationDismissButton.down ? Maui.Theme.negativeBackgroundColor : "transparent"
+                                                                    Layout.alignment: Qt.AlignVCenter
+                                                                    text: modelData.timestampText
+                                                                    color: Qt.alpha(Maui.Theme.textColor, 0.7)
                                                                 }
-                                                                enabled: !notificationsCenter._clearingAll
-                                                                onClicked:
+
+                                                                Item
                                                                 {
-                                                                    if (notificationsCenter.controller && notificationsCenter.controller.dismissById)
-                                                                        notificationsCenter.controller.dismissById(modelData.notificationId)
+                                                                    Layout.fillWidth: true
                                                                 }
-                                                            }
-                                                        }
 
-                                                        Label
-                                                        {
-                                                            Layout.fillWidth: true
-                                                            text: modelData.messageText
-                                                            color: Qt.alpha(Maui.Theme.textColor, 0.87)
-                                                            wrapMode: Text.Wrap
-                                                        }
-
-                                                        RowLayout
-                                                        {
-                                                            Layout.fillWidth: true
-
-                                                            Item
-                                                            {
-                                                                Layout.fillWidth: true
-                                                            }
-
-                                                            Repeater
-                                                            {
-                                                                model: notificationsCenter._visibleActions(modelData.actions)
-
-                                                                delegate: Button
+                                                                ToolButton
                                                                 {
-                                                                    required property var modelData
-                                                                    text: String(modelData.text || "")
+                                                                    id: _olderNotificationDismissButton
+                                                                    display: ToolButton.IconOnly
+                                                                    padding: 0
+                                                                    implicitWidth: 16
+                                                                    implicitHeight: 16
+                                                                    icon.name: "window-close"
+                                                                    icon.width: 16
+                                                                    icon.height: 16
+                                                                    icon.color: hovered || down ? Maui.Theme.negativeTextColor : Maui.Theme.textColor
+                                                                    background: Rectangle
+                                                                    {
+                                                                        radius: Maui.Style.radiusV
+                                                                        color: _olderNotificationDismissButton.hovered || _olderNotificationDismissButton.down ? Maui.Theme.negativeBackgroundColor : "transparent"
+                                                                    }
                                                                     enabled: !notificationsCenter._clearingAll
                                                                     onClicked:
                                                                     {
-                                                                        const key = String(modelData.key || "")
-                                                                        if (key === "inline-reply")
-                                                                        {
-                                                                            notificationsCenter.openReply(_olderNotificationCard.modelData.notificationId)
-                                                                            return
-                                                                        }
-
-                                                                        notificationsCenter._invokeAction(_olderNotificationCard.modelData.notificationId, key)
+                                                                        if (notificationsCenter.controller && notificationsCenter.controller.dismissById)
+                                                                            notificationsCenter.controller.dismissById(modelData.notificationId)
                                                                     }
                                                                 }
                                                             }
-                                                        }
 
-                                                        RowLayout
-                                                        {
-                                                            Layout.fillWidth: true
-                                                            visible: _olderNotificationCard._replyExpanded
-                                                            spacing: Maui.Style.space.small
-                                                            onVisibleChanged:
+                                                            Label
                                                             {
-                                                                if (visible)
-                                                                    Qt.callLater(function() { _olderReplyField.forceActiveFocus() })
+                                                                Layout.fillWidth: true
+                                                                text: modelData.messageText
+                                                                color: Qt.alpha(Maui.Theme.textColor, 0.87)
+                                                                wrapMode: Text.Wrap
                                                             }
 
-                                                            Maui.TextField
+                                                            RowLayout
                                                             {
-                                                                id: _olderReplyField
                                                                 Layout.fillWidth: true
-                                                                placeholderText: String(_olderNotificationCard.modelData.replyPlaceholderText || "").length > 0
-                                                                                 ? String(_olderNotificationCard.modelData.replyPlaceholderText)
-                                                                                 : i18n("Type a reply…")
-                                                                Component.onCompleted:
+
+                                                                Item
                                                                 {
-                                                                    if (_olderNotificationCard._replyExpanded)
+                                                                    Layout.fillWidth: true
+                                                                }
+
+                                                                Repeater
+                                                                {
+                                                                    model: notificationsCenter._visibleActions(modelData.actions)
+
+                                                                    delegate: Button
+                                                                    {
+                                                                        required property var modelData
+                                                                        text: String(modelData.text || "")
+                                                                        enabled: !notificationsCenter._clearingAll
+                                                                        onClicked:
+                                                                        {
+                                                                            const key = String(modelData.key || "")
+                                                                            if (key === "inline-reply")
+                                                                            {
+                                                                                notificationsCenter.openReply(_olderNotificationCard.modelData.notificationId)
+                                                                                return
+                                                                            }
+
+                                                                            notificationsCenter._invokeAction(_olderNotificationCard.modelData.notificationId, key)
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            RowLayout
+                                                            {
+                                                                Layout.fillWidth: true
+                                                                visible: _olderNotificationCard._replyExpanded
+                                                                spacing: Maui.Style.space.small
+                                                                onVisibleChanged:
+                                                                {
+                                                                    if (visible)
                                                                         Qt.callLater(function() { _olderReplyField.forceActiveFocus() })
                                                                 }
-                                                                onAccepted: _olderSubmitReplyButton.clicked()
-                                                            }
 
-                                                            Button
-                                                            {
-                                                                id: _olderSubmitReplyButton
-                                                                text: String(_olderNotificationCard.modelData.replySubmitButtonText || "").length > 0
-                                                                      ? String(_olderNotificationCard.modelData.replySubmitButtonText)
-                                                                      : i18n("Send")
-                                                                enabled: _olderReplyField.text.trim().length > 0 && !notificationsCenter._clearingAll
-                                                                onClicked:
+                                                                Maui.TextField
                                                                 {
-                                                                    if (!enabled)
-                                                                        return
+                                                                    id: _olderReplyField
+                                                                    Layout.fillWidth: true
+                                                                    placeholderText: String(_olderNotificationCard.modelData.replyPlaceholderText || "").length > 0
+                                                                                     ? String(_olderNotificationCard.modelData.replyPlaceholderText)
+                                                                                     : i18n("Type a reply…")
+                                                                    Component.onCompleted:
+                                                                    {
+                                                                        if (_olderNotificationCard._replyExpanded)
+                                                                            Qt.callLater(function() { _olderReplyField.forceActiveFocus() })
+                                                                    }
+                                                                    onAccepted: _olderSubmitReplyButton.clicked()
+                                                                }
 
-                                                                    const replyText = _olderReplyField.text
-                                                                    notificationsCenter._replyNotificationId = -1
-                                                                    notificationsCenter.controller.replyById(_olderNotificationCard.modelData.notificationId, replyText)
+                                                                Button
+                                                                {
+                                                                    id: _olderSubmitReplyButton
+                                                                    text: String(_olderNotificationCard.modelData.replySubmitButtonText || "").length > 0
+                                                                          ? String(_olderNotificationCard.modelData.replySubmitButtonText)
+                                                                          : i18n("Send")
+                                                                    enabled: _olderReplyField.text.trim().length > 0 && !notificationsCenter._clearingAll
+                                                                    onClicked:
+                                                                    {
+                                                                        if (!enabled)
+                                                                            return
+
+                                                                        const replyText = _olderReplyField.text
+                                                                        notificationsCenter._replyNotificationId = -1
+                                                                        notificationsCenter.controller.replyById(_olderNotificationCard.modelData.notificationId, replyText)
+                                                                    }
                                                                 }
                                                             }
                                                         }
