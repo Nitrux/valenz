@@ -45,6 +45,7 @@ qt_add_qml_module(${PROJECT_NAME}
     modules/WorkspaceNavigation.qml
     modules/MprisControl.qml
     modules/MprisSourcesPopup.qml
+    modules/PanelPopup.qml
     modules/WorkspaceMovePopup.qml
     modules/WindowTitle.qml
     modules/WeatherClock.qml

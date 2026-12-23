@@ -7,7 +7,7 @@ import QtQuick.Window
 
 import org.mauikit.controls as Maui
 
-Window
+PanelPopup
 {
 
     id: controlCenter
@@ -20,13 +20,8 @@ Window
     property QtObject notificationsControllerRef
     property Item overlayItem
 
-    Maui.Theme.colorSet: Maui.Theme.View
-
     Component.onCompleted: { }
-    color: "transparent"
 
-    visible: false
-    flags: Qt.FramelessWindowHint | Qt.Popup
     transientParent: rootWindow
 
     Shortcut
@@ -47,17 +42,6 @@ Window
             controlCenter.close()
         }
     }
-
-    onClosing: function(closeEvent)
-    {
-        if (_fadeOutPending)
-            return
-
-        closeEvent.accepted = false
-        close()
-    }
-
-
 
     readonly property int _baseUnit: Math.max(20, Maui.Style.units.gridUnit)
     readonly property int _margin: Math.max(Maui.Style.contentMargins, Maui.Style.space.medium)
@@ -126,14 +110,9 @@ Window
             default: return "power-profile-balanced"
         }
     }
-    property int _geometryRevision: 0
     property bool _systemResourcesRefreshActive: false
-    property bool _fadeOutPending: false
-    property bool _panelOpen: false
     property int _microphonePendingPercentage: -1
 
-    readonly property int _fadeInDurationMs: 25
-    readonly property int _fadeOutDurationMs: 100
     readonly property real _targetY:
     {
         const overlayItem = controlCenter.overlayItem
@@ -175,11 +154,6 @@ Window
         return Math.max(0, screenGeometry.height - startY - _margin)
     }
 
-    function _touchGeometryRevision()
-    {
-        _geometryRevision += 1
-    }
-
     function _anchorPointInScreen(offsetX, offsetY)
     {
         if (!anchorButton || !anchorButton.mapToGlobal)
@@ -193,21 +167,6 @@ Window
             return globalPoint
         }
         return null
-    }
-
-    function _screenGeometry()
-    {
-        const screen = controlCenter.rootWindow ? controlCenter.rootWindow.screen : null
-        if (screen && screen.availableGeometry && screen.availableGeometry.width > 0 && screen.availableGeometry.height > 0)
-            return screen.availableGeometry
-        if (screen && screen.geometry && screen.geometry.width > 0 && screen.geometry.height > 0)
-            return screen.geometry
-        if (screen && screen.width > 0 && screen.height > 0)
-            return Qt.rect(0, 0, screen.width, screen.height)
-        if (screen && screen.virtualGeometry && screen.virtualGeometry.width > 0 && screen.virtualGeometry.height > 0)
-            return screen.virtualGeometry
-
-        return Qt.rect(0, 0, 0, 0)
     }
 
     function _powerProfileLabel(profileName)
@@ -406,46 +365,8 @@ Window
         }
     }
 
-    signal aboutToShow()
     signal opened()
     signal closed()
-
-    function open()
-    {
-        if (visible)
-            return
-
-        if (rootWindow && rootWindow.closeTransientPopups)
-            rootWindow.closeTransientPopups()
-        aboutToShow()
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = true
-        requestActivate()
-        Qt.callLater(function()
-        {
-            if (visible)
-                _panelOpen = true
-        })
-    }
-
-    function close()
-    {
-        if (!visible)
-            return
-
-        _fadeOutPending = true
-        _panelOpen = false
-        _fadeOutTimer.restart()
-    }
-
-    function forceClose()
-    {
-        _fadeOutTimer.stop()
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = false
-    }
 
     Timer
     {
@@ -472,21 +393,6 @@ Window
             {
                 bridge.refreshControlCenterSystemResources()
                 bridge.refreshControlCenterRuntimeState()
-            }
-        }
-    }
-
-    Timer
-    {
-        id: _fadeOutTimer
-        interval: controlCenter._fadeOutDurationMs
-        repeat: false
-        onTriggered:
-        {
-            if (controlCenter._fadeOutPending)
-            {
-                controlCenter._fadeOutPending = false
-                visible = false
             }
         }
     }
@@ -518,8 +424,7 @@ Window
         }
         else
         {
-            _fadeOutTimer.stop()
-            _panelOpen = false
+            _resetPanel()
             closed()
             _networkUploadHistory = []
             _networkDownloadHistory = []

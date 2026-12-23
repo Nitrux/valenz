@@ -6,7 +6,7 @@ import QtQuick.Window
 
 import org.mauikit.controls as Maui
 
-Window
+PanelPopup
 {
     id: screenCapturePopup
 
@@ -18,15 +18,10 @@ Window
     property var glyphForIcon
     property int reopenGuardMs: 180
     property double _lastClosedAtMs: -1
-    property int _geometryRevision: 0
-    property bool _fadeOutPending: false
-    property bool _panelOpen: false
     property bool recordingActive: false
     property int recordingElapsedSeconds: 0
     property double _recordingStartedAtMs: -1
 
-    readonly property int _fadeInDurationMs: 25
-    readonly property int _fadeOutDurationMs: 100
     readonly property int _baseUnit: Math.max(20, Maui.Style.units.gridUnit)
     readonly property int _margin: Math.max(Maui.Style.contentMargins, Maui.Style.space.medium)
     readonly property int _dropOffset: 6
@@ -60,11 +55,6 @@ Window
         return Math.max(0, screenGeometry.height - startY - _margin)
     }
 
-    Maui.Theme.colorSet: Maui.Theme.View
-
-    color: "transparent"
-    visible: false
-    flags: Qt.FramelessWindowHint | Qt.Popup
     transientParent: rootWindow
 
     Shortcut
@@ -77,20 +67,6 @@ Window
 
     signal closed()
 
-    onClosing: function(closeEvent)
-    {
-        if (_fadeOutPending)
-            return
-
-        closeEvent.accepted = false
-        close()
-    }
-
-    function _touchGeometryRevision()
-    {
-        _geometryRevision += 1
-    }
-
     function _anchorPointInScreen(offsetX, offsetY)
     {
         if (!anchorButton || !anchorButton.mapToGlobal)
@@ -101,21 +77,6 @@ Window
             return point
 
         return null
-    }
-
-    function _screenGeometry()
-    {
-        const screen = screenCapturePopup.rootWindow ? screenCapturePopup.rootWindow.screen : null
-        if (screen && screen.availableGeometry && screen.availableGeometry.width > 0 && screen.availableGeometry.height > 0)
-            return screen.availableGeometry
-        if (screen && screen.geometry && screen.geometry.width > 0 && screen.geometry.height > 0)
-            return screen.geometry
-        if (screen && screen.width > 0 && screen.height > 0)
-            return Qt.rect(0, 0, screen.width, screen.height)
-        if (screen && screen.virtualGeometry && screen.virtualGeometry.width > 0 && screen.virtualGeometry.height > 0)
-            return screen.virtualGeometry
-
-        return Qt.rect(0, 0, 0, 0)
     }
 
     function toggleCapture(captureType, mode)
@@ -201,52 +162,9 @@ Window
         if (_lastClosedAtMs >= 0 && (Date.now() - _lastClosedAtMs) < reopenGuardMs)
             return
 
-        if (rootWindow && rootWindow.closeTransientPopups)
-            rootWindow.closeTransientPopups()
-
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = true
-        requestActivate()
-        Qt.callLater(function()
-        {
-            if (visible)
-                _panelOpen = true
-        })
+        _preparePanel()
+        _showPanel()
         _touchGeometryRevision()
-    }
-
-    function close()
-    {
-        if (!visible)
-            return
-
-        _fadeOutPending = true
-        _panelOpen = false
-        _fadeOutTimer.restart()
-    }
-
-    function forceClose()
-    {
-        _fadeOutTimer.stop()
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = false
-    }
-
-    Timer
-    {
-        id: _fadeOutTimer
-        interval: screenCapturePopup._fadeOutDurationMs
-        repeat: false
-        onTriggered:
-        {
-            if (screenCapturePopup._fadeOutPending)
-            {
-                screenCapturePopup._fadeOutPending = false
-                visible = false
-            }
-        }
     }
 
     Timer
@@ -271,8 +189,7 @@ Window
         }
         else
         {
-            _fadeOutTimer.stop()
-            _panelOpen = false
+            _resetPanel()
             _lastClosedAtMs = Date.now()
             closed()
         }

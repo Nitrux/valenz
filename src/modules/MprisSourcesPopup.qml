@@ -7,7 +7,7 @@ import QtQuick.Effects
 
 import org.mauikit.controls as Maui
 
-Window
+PanelPopup
 {
     id: mprisSourcesPopup
 
@@ -18,12 +18,6 @@ Window
     property Item overlayItem
     property int reopenGuardMs: 180
     property double _lastClosedAtMs: -1
-    property int _geometryRevision: 0
-    property bool _fadeOutPending: false
-    property bool _panelOpen: false
-
-    readonly property int _fadeInDurationMs: 25
-    readonly property int _fadeOutDurationMs: 100
 
     readonly property int _baseUnit: Math.max(20, Maui.Style.units.gridUnit)
     readonly property int _margin: Math.max(Maui.Style.contentMargins, Maui.Style.space.medium)
@@ -40,33 +34,14 @@ Window
     readonly property var sourcesModel: bridge ? bridge.mprisSources : []
     readonly property bool _hasSources: sourcesModel && sourcesModel.length > 0
 
-    Maui.Theme.colorSet: Maui.Theme.View
-
     Component.onCompleted: { }
-    color: "transparent"
 
-    visible: false
-    flags: Qt.FramelessWindowHint | Qt.Popup
     transientParent: rootWindow
 
     Shortcut
     {
         sequences: [ StandardKey.Cancel ]
         onActivated: mprisSourcesPopup.close()
-    }
-
-    onClosing: function(closeEvent)
-    {
-        if (_fadeOutPending)
-            return
-
-        closeEvent.accepted = false
-        close()
-    }
-
-    function _touchGeometryRevision()
-    {
-        _geometryRevision += 1
     }
 
     function _sourceLabel(source)
@@ -121,21 +96,6 @@ Window
         return null
     }
 
-    function _screenGeometry()
-    {
-        const screen = mprisSourcesPopup.rootWindow ? mprisSourcesPopup.rootWindow.screen : null
-        if (screen && screen.availableGeometry && screen.availableGeometry.width > 0 && screen.availableGeometry.height > 0)
-            return screen.availableGeometry
-        if (screen && screen.geometry && screen.geometry.width > 0 && screen.geometry.height > 0)
-            return screen.geometry
-        if (screen && screen.width > 0 && screen.height > 0)
-            return Qt.rect(0, 0, screen.width, screen.height)
-        if (screen && screen.virtualGeometry && screen.virtualGeometry.width > 0 && screen.virtualGeometry.height > 0)
-            return screen.virtualGeometry
-
-        return Qt.rect(0, 0, 0, 0)
-    }
-
     function _availableHeightFromAnchor()
     {
         const screenGeometry = mprisSourcesPopup._screenGeometry()
@@ -172,46 +132,8 @@ Window
         open()
     }
 
-    signal aboutToShow()
     signal opened()
     signal closed()
-
-    function open()
-    {
-        if (visible)
-            return
-
-        if (rootWindow && rootWindow.closeTransientPopups)
-            rootWindow.closeTransientPopups()
-        aboutToShow()
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = true
-        requestActivate()
-        Qt.callLater(function()
-        {
-            if (visible)
-                _panelOpen = true
-        })
-    }
-
-    function close()
-    {
-        if (!visible)
-            return
-
-        _fadeOutPending = true
-        _panelOpen = false
-        _fadeOutTimer.restart()
-    }
-
-    function forceClose()
-    {
-        _fadeOutTimer.stop()
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = false
-    }
 
     Timer
     {
@@ -223,21 +145,6 @@ Window
             if (visible)
             {
                 _touchGeometryRevision()
-            }
-        }
-    }
-
-    Timer
-    {
-        id: _fadeOutTimer
-        interval: mprisSourcesPopup._fadeOutDurationMs
-        repeat: false
-        onTriggered:
-        {
-            if (mprisSourcesPopup._fadeOutPending)
-            {
-                mprisSourcesPopup._fadeOutPending = false
-                visible = false
             }
         }
     }
@@ -275,8 +182,7 @@ Window
         }
         else
         {
-            _fadeOutTimer.stop()
-            _panelOpen = false
+            _resetPanel()
             closed()
             _lastClosedAtMs = Date.now()
         }

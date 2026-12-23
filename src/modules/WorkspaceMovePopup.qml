@@ -6,7 +6,7 @@ import QtQuick.Effects
 
 import org.mauikit.controls as Maui
 
-Window
+PanelPopup
 {
     id: workspaceMovePopup
 
@@ -17,12 +17,7 @@ Window
     property string windowAddress: ""
     property int reopenGuardMs: 180
     property double _lastClosedAtMs: -1
-    property int _geometryRevision: 0
-    property bool _fadeOutPending: false
-    property bool _panelOpen: false
 
-    readonly property int _fadeInDurationMs: 25
-    readonly property int _fadeOutDurationMs: 100
     readonly property int _baseUnit: Maui.Style.units.gridUnit
     readonly property int _margin: Math.max(Maui.Style.contentMargins, Maui.Style.space.medium)
     readonly property int _dropOffset: Maui.Style.space.small * 2
@@ -54,31 +49,12 @@ Window
         Math.min(Math.max(_rowHeight, bridge ? bridge.workspaceCount * _rowHeight : 0) + (_panelInsetY * 2), _baseUnit * 20)
     readonly property var workspacesModel: bridge ? bridge.workspaceCount : 0
 
-    Maui.Theme.colorSet: Maui.Theme.View
-
-    color: "transparent"
-    visible: false
-    flags: Qt.FramelessWindowHint | Qt.Popup
     transientParent: rootWindow
 
     Shortcut
     {
         sequences: [ StandardKey.Cancel ]
         onActivated: workspaceMovePopup.close()
-    }
-
-    onClosing: function(closeEvent)
-    {
-        if (_fadeOutPending)
-            return
-
-        closeEvent.accepted = false
-        close()
-    }
-
-    function _touchGeometryRevision()
-    {
-        _geometryRevision += 1
     }
 
     function _anchorPointInScreen(offsetX, offsetY)
@@ -88,21 +64,6 @@ Window
 
         const point = anchorItem.mapToGlobal(offsetX, offsetY)
         return point && isFinite(point.x) && isFinite(point.y) ? point : null
-    }
-
-    function _screenGeometry()
-    {
-        const screen = rootWindow ? rootWindow.screen : null
-        if (screen && screen.availableGeometry && screen.availableGeometry.width > 0 && screen.availableGeometry.height > 0)
-            return screen.availableGeometry
-        if (screen && screen.geometry && screen.geometry.width > 0 && screen.geometry.height > 0)
-            return screen.geometry
-        if (screen && screen.width > 0 && screen.height > 0)
-            return Qt.rect(0, 0, screen.width, screen.height)
-        if (screen && screen.virtualGeometry && screen.virtualGeometry.width > 0 && screen.virtualGeometry.height > 0)
-            return screen.virtualGeometry
-
-        return Qt.rect(0, 0, 0, 0)
     }
 
     function toggleFromAnchor(item, address)
@@ -122,58 +83,6 @@ Window
         anchorItem = item
         windowAddress = address
         open()
-    }
-
-    function open()
-    {
-        if (visible)
-            return
-
-        if (rootWindow && rootWindow.closeTransientPopups)
-            rootWindow.closeTransientPopups()
-
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = true
-        requestActivate()
-        Qt.callLater(function()
-        {
-            if (visible)
-                _panelOpen = true
-        })
-    }
-
-    function close()
-    {
-        if (!visible)
-            return
-
-        _fadeOutPending = true
-        _panelOpen = false
-        _fadeOutTimer.restart()
-    }
-
-    function forceClose()
-    {
-        _fadeOutTimer.stop()
-        _fadeOutPending = false
-        _panelOpen = false
-        visible = false
-    }
-
-    Timer
-    {
-        id: _fadeOutTimer
-        interval: workspaceMovePopup._fadeOutDurationMs
-        repeat: false
-        onTriggered:
-        {
-            if (workspaceMovePopup._fadeOutPending)
-            {
-                workspaceMovePopup._fadeOutPending = false
-                visible = false
-            }
-        }
     }
 
     width:
@@ -197,8 +106,7 @@ Window
         }
         else
         {
-            _fadeOutTimer.stop()
-            _panelOpen = false
+            _resetPanel()
             _lastClosedAtMs = Date.now()
         }
     }
