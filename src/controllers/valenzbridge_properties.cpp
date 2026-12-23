@@ -10,7 +10,10 @@
 #include <KCalendarCore/FileStorage>
 #include <KCalendarCore/MemoryCalendar>
 #include <KCalendarCore/OccurrenceIterator>
+#include <QColor>
 #include <QDateTime>
+#include <QHash>
+#include <QSettings>
 #include <QFile>
 #include <QSet>
 #include <QSharedPointer>
@@ -41,10 +44,33 @@ bool readAgendaCalendarEvents(const QString &filePath, const QDate &selectedDate
         return false;
     }
 
+    QSettings settings(QStringLiteral("Maui"), QStringLiteral("agenda"));
+    QHash<qint64, QColor> colors;
+    for (const auto &entry : settings.value(QStringLiteral("Agenda/calendarColors")).toStringList()) {
+        const auto separator = entry.indexOf(QLatin1Char(9));
+        if (separator <= 0) continue;
+        const QColor color(entry.mid(separator + 1));
+        if (color.isValid()) colors.insert(entry.left(separator).toLongLong(), color);
+    }
+
+    // Match MauiKit Calendar's incidenceColor and collectionColor for local events.
+    const auto eventColor = [&colors](const KCalendarCore::Event::Ptr &event) {
+        const QColor color(event->customProperty("MauiCalendar", "Color"));
+        if (color.isValid()) return color;
+        const auto id = event->customProperty("MauiCalendar", "CollectionId").toLongLong();
+        if (colors.contains(id)) return colors.value(id);
+        switch (id) {
+        case 0: return QColor(0x1d, 0x99, 0xf3);
+        case 1: return QColor(0x52, 0xb7, 0x88);
+        case 2: return QColor(0xd8, 0x9b, 0x4a);
+        default: return QColor::fromHsv(static_cast<int>((id % 360) * 83 % 360), 160, 220);
+        }
+    };
+
     const QDateTime dayStart(selectedDate, QTime(0, 0), QTimeZone::systemTimeZone());
     const QDateTime dayEnd(selectedDate.addDays(1), QTime(0, 0), QTimeZone::systemTimeZone());
     QSet<QString> seen;
-    const auto appendEvent = [&events, &seen, &selectedDate, &dayStart, &dayEnd](const KCalendarCore::Event::Ptr &event,
+    const auto appendEvent = [&events, &eventColor, &seen, &selectedDate, &dayStart, &dayEnd](const KCalendarCore::Event::Ptr &event,
                                                                                  const QDateTime &start) {
         if (!event || !start.isValid()) return;
         const auto end = event->endDateForStart(start);
@@ -59,6 +85,7 @@ bool readAgendaCalendarEvents(const QString &filePath, const QDate &selectedDate
             {QStringLiteral("start"), start.toString(Qt::ISODate)},
             {QStringLiteral("end"), end.toString(Qt::ISODate)},
             {QStringLiteral("title"), event->summary()},
+            {QStringLiteral("color"), eventColor(event)},
             {QStringLiteral("location"), event->location()},
             {QStringLiteral("description"), event->description()},
             {QStringLiteral("allDay"), event->allDay()}

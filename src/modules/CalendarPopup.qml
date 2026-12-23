@@ -745,6 +745,7 @@ PanelPopup
                         Item
                         {
                             Layout.fillWidth: true
+                            visible: calendarPopup._eventsCount === 0
                             Layout.preferredHeight: Maui.Style.space.medium
                         }
 
@@ -760,10 +761,11 @@ PanelPopup
                         {
                             model: calendarPopup._eventsModel
 
-                            delegate: RowLayout
+                            delegate: Control
                             {
                                 id: eventRow
                                 required property var modelData
+                                required property int index
 
                                 readonly property bool _hasPassed: {
                                     const end = new Date(modelData.end)
@@ -772,52 +774,54 @@ PanelPopup
                                 readonly property string dateKey: modelData.dateKey || ""
                                 readonly property string titleText: modelData.title || i18n("Untitled event")
                                 readonly property string timeText: modelData.allDay ? i18n("All day") : new Date(modelData.start).toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
-                                readonly property string detailsText: {
-                                    const details = []
-                                    if (modelData.location) details.push(modelData.location)
-                                    if (modelData.description) details.push(modelData.description)
-                                    return details.join(" • ")
-                                }
 
                                 readonly property bool _isForSelectedDate: dateKey === calendarPopup._dateKey(calendarPopup.selectedDate)
 
                                 Layout.fillWidth: true
-                                Layout.topMargin: _isForSelectedDate ? Maui.Style.space.small : 0
+                                Layout.topMargin: index === 0 ? Layout.bottomMargin : (_isForSelectedDate ? Maui.Style.space.small : 0)
                                 Layout.bottomMargin: _isForSelectedDate ? Maui.Style.space.tiny : 0
-                                spacing: Maui.Style.space.small
+                                readonly property color eventColor: modelData.color || "transparent"
+                                padding: Maui.Style.space.tiny
                                 visible: _isForSelectedDate
                                 height: _isForSelectedDate ? implicitHeight : 0
+                                implicitHeight: Math.max(Maui.Style.rowHeight, contentItem.implicitHeight + topPadding + bottomPadding)
 
-                                Label
+                                background: Rectangle
                                 {
-                                    Layout.alignment: Qt.AlignTop
-                                    text: timeText
-                                    font.strikeout: eventRow._hasPassed
-                                    Layout.preferredWidth: calendarPopup._eventTimeColumnWidth
-                                    horizontalAlignment: Text.AlignRight
-                                    color: Qt.alpha(Maui.Theme.textColor, 0.72)
+                                    radius: Maui.Style.radiusV
+                                    color: eventRow.modelData.color ? Qt.alpha(eventRow.eventColor, 0.18) : "transparent"
                                 }
 
-                                ColumnLayout
+                                contentItem: RowLayout
                                 {
-                                    Layout.fillWidth: true
-                                    spacing: 1
+                                    spacing: Maui.Style.space.tiny
+
+                                    Rectangle
+                                    {
+                                        Layout.preferredWidth: Maui.Style.space.tiny / 2
+                                        Layout.preferredHeight: Maui.Style.space.medium
+                                        Layout.alignment: Qt.AlignVCenter
+                                        radius: Maui.Style.radiusV
+                                        color: eventRow.eventColor
+                                    }
 
                                     Label
                                     {
-                                        Layout.fillWidth: true
-                                        text: titleText
-                                        elide: Text.ElideRight
-                                        font.weight: Font.Medium
+                                        Layout.alignment: Qt.AlignVCenter
+                                        text: eventRow.timeText
                                         font.strikeout: eventRow._hasPassed
+                                        Layout.preferredWidth: calendarPopup._eventTimeColumnWidth
+                                        horizontalAlignment: Text.AlignRight
+                                        color: Maui.Theme.textColor
                                     }
 
                                     Label
                                     {
                                         Layout.fillWidth: true
-                                        text: detailsText
+                                        text: eventRow.titleText
                                         elide: Text.ElideRight
-                                        color: Qt.alpha(Maui.Theme.textColor, 0.72)
+                                        color: Maui.Theme.textColor
+                                        font.strikeout: eventRow._hasPassed
                                     }
                                 }
                             }
