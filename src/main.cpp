@@ -29,6 +29,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <memory>
 #include <utility>
 
 #include <LayerShellQt/Shell>
@@ -40,6 +41,7 @@
 
 #include <MauiKit4/Core/mauiapp.h>
 #include "controllers/valenzbridge_notifications.h"
+#include "controllers/bluetoothagent.h"
 #include "controllers/valenzbridge_systray.h"
 #include "controllers/valenzbridge.h"
 #include "controllers/inputmethodsclient.h"
@@ -255,6 +257,15 @@ int main(int argc, char *argv[])
     ValenzBridge valenzBridge;
     SystemTrayController systemTrayController;
     NotificationsController notificationsController;
+    BluezQt::Manager bluetoothManager;
+    std::unique_ptr<BluetoothAgent> bluetoothAgent;
+    QObject::connect(&bluetoothManager, &BluezQt::Manager::operationalChanged, &bluetoothManager, [&](bool operational) {
+        if (operational)
+            bluetoothAgent = std::make_unique<BluetoothAgent>(notificationsController, bluetoothManager);
+        else
+            bluetoothAgent.reset();
+    });
+    bluetoothManager.init()->start();
     engine.rootContext()->setContextProperty(QStringLiteral("valenzBridge"), &valenzBridge);
     engine.rootContext()->setContextProperty(QStringLiteral("systemTrayController"), &systemTrayController);
     engine.rootContext()->setContextProperty(QStringLiteral("notificationsController"), &notificationsController);
