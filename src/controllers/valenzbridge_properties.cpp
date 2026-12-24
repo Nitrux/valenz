@@ -74,7 +74,12 @@ bool readAgendaCalendarEvents(const QString &filePath, const QDate &selectedDate
                                                                                  const QDateTime &start) {
         if (!event || !start.isValid()) return;
         const auto end = event->endDateForStart(start);
-        if (!end.isValid() || start >= dayEnd || end <= dayStart) return;
+        if (!end.isValid()) return;
+        if (event->allDay()) {
+            if (start.date() > selectedDate || end.date() < selectedDate) return;
+        } else if (start >= dayEnd || end <= dayStart) {
+            return;
+        }
         const auto key = event->customProperty("MauiCalendar", "CollectionId") + QLatin1Char(39)
             + event->uid() + QLatin1Char(39)
             + (event->allDay() ? start.date().toString(Qt::ISODate) : QString::number(start.toMSecsSinceEpoch()));
