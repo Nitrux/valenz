@@ -42,7 +42,8 @@ Item
 
     readonly property int _baseUnit: Math.max(20, Maui.Style.units.gridUnit)
     readonly property int _fadeInDurationMs: 50
-    readonly property int _fadeOutDurationMs: 100
+    readonly property int _fadeOutDurationMs: 225
+    readonly property int _stackMoveDurationMs: 100
     readonly property int _margin: Math.max(Maui.Style.contentMargins, Maui.Style.space.medium)
     readonly property int _dropOffset: 6
     readonly property int _panelInsetX: 6
@@ -309,8 +310,8 @@ Item
                 _bubbleContentColumn.forceLayout()
 
             notificationsBubble._touchGeometryRevision()
-            _scheduleOpen()
         })
+        _scheduleOpen()
 
         _autoCloseTimer.stop()
         if (urgencyLevel < 2)
@@ -404,7 +405,17 @@ Item
         if (rootWindow && rootWindow._touchNotificationBubbleStackGeometry)
             rootWindow._touchNotificationBubbleStackGeometry()
         _panelOpen = false
-        _fadeOutTimer.restart()
+        if (!_fadeOutTransition.running)
+            _finishFadeOut()
+    }
+
+    function _finishFadeOut()
+    {
+        if (!_fadeOutPending || _panelOpen)
+            return
+
+        _fadeOutPending = false
+        visible = false
     }
 
     function forceClose()
@@ -412,7 +423,6 @@ Item
         if (urgencyLevel >= 2)
             return
 
-        _fadeOutTimer.stop()
         _openPending = false
         _fadeOutPending = false
         _panelOpen = false
@@ -429,21 +439,6 @@ Item
             if (visible)
             {
                 _touchGeometryRevision()
-            }
-        }
-    }
-
-    Timer
-    {
-        id: _fadeOutTimer
-        interval: notificationsBubble._fadeOutDurationMs
-        repeat: false
-        onTriggered:
-        {
-            if (notificationsBubble._fadeOutPending)
-            {
-                notificationsBubble._fadeOutPending = false
-                visible = false
             }
         }
     }
@@ -474,7 +469,6 @@ Item
         }
         else
         {
-            _fadeOutTimer.stop()
             _panelOpen = false
             closed()
             Qt.callLater(function()
@@ -492,7 +486,7 @@ Item
     {
         NumberAnimation
         {
-            duration: notificationsBubble._fadeOutDurationMs
+            duration: notificationsBubble._stackMoveDurationMs
             easing.type: Easing.OutCubic
         }
     }
@@ -604,16 +598,35 @@ Item
                 }
             }
         ]
-        transitions: Transition
-        {
-            reversible: true
-            NumberAnimation
+        transitions: [
+            Transition
             {
-                properties: "opacity"
-                duration: notificationsBubble._panelOpen ? notificationsBubble._fadeInDurationMs : notificationsBubble._fadeOutDurationMs
-                easing.type: Easing.InOutCubic
+                to: "open"
+                NumberAnimation
+                {
+                    properties: "opacity"
+                    duration: notificationsBubble._fadeInDurationMs
+                    easing.type: Easing.InOutCubic
+                }
+            },
+            Transition
+            {
+                id: _fadeOutTransition
+                from: "open"
+                to: "closed"
+                onRunningChanged:
+                {
+                    if (!running)
+                        notificationsBubble._finishFadeOut()
+                }
+                NumberAnimation
+                {
+                    properties: "opacity"
+                    duration: notificationsBubble._fadeOutDurationMs
+                    easing.type: Easing.InOutCubic
+                }
             }
-        }
+        ]
         layer.enabled: visible && GraphicsInfo.api !== GraphicsInfo.Software
         layer.effect: MultiEffect
         {

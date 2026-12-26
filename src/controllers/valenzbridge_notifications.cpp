@@ -9,6 +9,9 @@
 #include <QFileInfo>
 #include <QHash>
 #include <QImageReader>
+#include <QRegularExpression>
+#include <QSettings>
+#include <QStandardPaths>
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
@@ -352,6 +355,12 @@ void NotificationsController::dismiss(int index)
     removeByIndex(index, kCloseReasonDismissedByUser);
 }
 
+QString NotificationsController::waydroidAppId(uint id) const
+{
+    const auto *entry = entryById(id);
+    return entry ? entry->waydroidAppId : QString();
+}
+
 void NotificationsController::dismissById(uint id)
 {
     removeById(id, kCloseReasonDismissedByUser);
@@ -413,11 +422,13 @@ void NotificationsController::invokeActionByIdAndKey(uint id, const QString &act
     if (action == entry.actions.cend())
         return;
 
+    const bool resident = entry.resident;
     Q_EMIT ActionInvoked(entry.id, requestedKey);
     emitNotificationsSignal(QStringLiteral("ActionInvoked"),
                             {QVariant::fromValue(entry.id), QVariant::fromValue(requestedKey)});
 
-    removeById(id, kCloseReasonDismissedByUser);
+    if (!resident)
+        removeById(id, kCloseReasonDismissedByUser);
 }
 
 void NotificationsController::replyById(uint id, const QString &text)
@@ -492,6 +503,30 @@ uint NotificationsController::Notify(const QString &appName,
     entry.iconName = normalizeIconName(appIcon, appName, hints);
     entry.urgencyLevel = parseUrgency(hints);
     entry.actions = parseActions(actions);
+    const QString desktopEntry = hints.value(QStringLiteral("desktop-entry")).toString();
+    static const QRegularExpression waydroidEntry(QStringLiteral(R"(^waydroid\.[A-Za-z0-9_.]+$)"));
+    if (waydroidEntry.match(desktopEntry).hasMatch())
+    {
+        entry.waydroidAppId = desktopEntry;
+        entry.resident = hints.value(QStringLiteral("resident")).toBool();
+        const QString title = boundedNotificationText(summary, kMaximumSourceLength);
+        if (!title.isEmpty() && title != entry.sourceName && title != entry.messageText)
+            entry.messageText = (title + QStringLiteral("\n") + entry.messageText).left(kMaximumMessageLength);
+
+        // Waydroid sends an empty label for the action that opens the app.
+        if (entry.actions.isEmpty() && actions.value(0) == QLatin1String("default"))
+            entry.actions.push_back({QStringLiteral("default"), entry.sourceName});
+
+        // Apps installed after Valenz started are absent from the desktop icon cache.
+        const QString path = QStandardPaths::locate(QStandardPaths::ApplicationsLocation, desktopEntry + QStringLiteral(".desktop"));
+        if (!path.isEmpty() && appIcon.isEmpty())
+        {
+            const QSettings desktop(path, QSettings::IniFormat);
+            const QString icon = safeNotificationIconSource(desktop.value(QStringLiteral("Desktop Entry/Icon")).toString());
+            if (!icon.isEmpty() && (icon.startsWith(QStringLiteral("file:")) || isUsableIconSource(icon)))
+                entry.iconName = icon;
+        }
+    }
     const QString groupSwitchPrefix = QStringLiteral("Switched group to ");
     if (appName == QLatin1String("Input Method") && summary == QLatin1String("Switch group")
         && body.startsWith(groupSwitchPrefix))

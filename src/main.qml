@@ -350,6 +350,8 @@ Window
             _workspaceMovePopup.close()
     }
 
+    readonly property var _waydroidSummaryApps: new Map()
+
     function _showNotificationBubble(id, sourceName, messageText, timestampText, iconName, urgencyLevel, actionText, actionKey, actions, replyPlaceholderText, replySubmitButtonText)
     {
         const values = [id, sourceName, messageText, timestampText, iconName, urgencyLevel, actionText, actionKey, actions, replyPlaceholderText, replySubmitButtonText]
@@ -357,15 +359,36 @@ Window
         const critical = Number(urgencyLevel) >= 2
         const bubbles = _notificationBubbles()
 
-
+        // Waydroid keeps the summary ID when its text changes to an unread count.
+        const appId = notificationsController.waydroidAppId(notificationId)
+        const summaryCandidate = !critical && appId && actions && actions.length === 1
+                && actions[0].key === "default" && actions[0].text === sourceName
+        if (summaryCandidate && _waydroidSummaryApps.get(notificationId) === appId)
+            return
+        _waydroidSummaryApps.delete(notificationId)
 
         for (let index = 0; index < bubbles.length; ++index)
         {
             const bubble = bubbles[index]
-            if (bubble.notificationId === notificationId && bubble.visible)
+            if (bubble.notificationId === notificationId && (bubble.visible || bubble._openPending))
             {
                 bubble.showNotification.apply(bubble, values)
                 return
+            }
+        }
+
+        if (summaryCandidate)
+        {
+            for (const bubble of bubbles)
+            {
+                if ((bubble.visible || bubble._openPending) && !bubble._fadeOutPending
+                        && notificationsController.waydroidAppId(bubble.notificationId) === appId
+                        && bubble.sourceName === sourceName && bubble.messageText === messageText
+                        && bubble.actions.some(function(action) { return action.key !== "default" }))
+                {
+                    _waydroidSummaryApps.set(notificationId, appId)
+                    return
+                }
             }
         }
 
@@ -1174,6 +1197,11 @@ Window
     Connections
     {
         target: notificationsController
+
+        function onNotificationClosed(id, reason)
+        {
+            root._waydroidSummaryApps.delete(Number(id))
+        }
 
         function onTransientNotification(id, sourceName, messageText, timestampText, iconName, urgencyLevel, actionText, actionKey, actions, replyPlaceholderText, replySubmitButtonText)
         {

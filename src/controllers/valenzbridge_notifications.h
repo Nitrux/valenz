@@ -51,6 +51,7 @@ public:
 
     Q_INVOKABLE void clearAllNotifications();
     Q_INVOKABLE void dismiss(int index);
+    Q_INVOKABLE QString waydroidAppId(uint id) const;
     Q_INVOKABLE void dismissById(uint id);
     Q_INVOKABLE void dismissGroup(const QString &sourceName);
     Q_INVOKABLE void invokeAction(int index);
@@ -117,6 +118,8 @@ private:
         QVector<NotificationAction> actions;
         QString replyPlaceholderText;
         QString replySubmitButtonText;
+        QString waydroidAppId;
+        bool resident = false;
         int timeout = 0;
     };
 
