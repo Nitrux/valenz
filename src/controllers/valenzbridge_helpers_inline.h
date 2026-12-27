@@ -711,9 +711,9 @@ inline QHash<QString, QString> buildDesktopIconLookup()
     return iconLookup;
 }
 
-inline const QHash<QString, QString> &desktopIconLookup()
+inline QHash<QString, QString> &desktopIconLookup()
 {
-    static const QHash<QString, QString> lookup = buildDesktopIconLookup();
+    static QHash<QString, QString> lookup = buildDesktopIconLookup();
     return lookup;
 }
 
