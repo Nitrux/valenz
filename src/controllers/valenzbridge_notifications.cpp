@@ -508,6 +508,15 @@ uint NotificationsController::Notify(const QString &appName,
     if (waydroidEntry.match(desktopEntry).hasMatch())
     {
         entry.waydroidAppId = desktopEntry;
+        // Waydroid also forwards Android reply actions with opaque IDs and localized labels.
+        entry.actions.removeIf([](const NotificationAction &action) {
+            static const QRegularExpression replyLabel(
+                QStringLiteral(R"(^(?:Reply|Respond|Responder|Antworten|Répondre|Rispondi|回复)(?:…|\.\.\.)?$)"),
+                QRegularExpression::CaseInsensitiveOption);
+            return action.key == QLatin1String("inline-reply")
+                || action.key == QLatin1String("reply")
+                || (action.key != QLatin1String("default") && replyLabel.match(action.text.trimmed()).hasMatch());
+        });
         entry.resident = hints.value(QStringLiteral("resident")).toBool();
         const QString title = boundedNotificationText(summary, kMaximumSourceLength);
         if (!title.isEmpty() && title != entry.sourceName && title != entry.messageText)
