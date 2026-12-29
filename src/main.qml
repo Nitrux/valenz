@@ -1293,7 +1293,7 @@ Window
                             Action
                             {
                                 icon.name: "go-previous"
-                                enabled: !!valenzBridge
+                                enabled: !!valenzBridge && valenzBridge.currentWorkspace > 1
                                 onTriggered: valenzBridge.goToPreviousWorkspace()
                             }
 
